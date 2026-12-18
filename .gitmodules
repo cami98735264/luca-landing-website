@@ -1,0 +1,3 @@
+[submodule "design"]
+	path = design
+	url = https://github.com/cami98735264/luca-inventory.git

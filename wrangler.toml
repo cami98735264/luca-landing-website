@@ -1,0 +1,25 @@
+# Luca's public site: luca.web-projects.app. Design: design/docs/site/landing-page.md (decision 0018).
+# Static assets (built by `pnpm --filter @luca/site build` into ./dist) + one Worker route: POST /avisame (the waitlist).
+# No cookies, no analytics, no third-party requests. Security headers: dist/_headers (assets) and src/headers.ts (Worker).
+name = "luca-site"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "luca.web-projects.app", custom_domain = true }]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+# The waitlist route always reaches the Worker (also for GET, which answers 405).
+run_worker_first = ["/avisame"]
+
+# Waitlist (email, created_at, consent_version) + the hashed-IP rate-limit table, apart from the app's luca-directory.
+# Created 2026-12-18. Migrations: `wrangler d1 migrations apply luca-site --remote` (local dev: `--local`).
+[[d1_databases]]
+binding = "DB"
+database_name = "luca-site"
+database_id = "9d5ca72d-85dd-4f87-b75c-c84b8deb3a6e"
+migrations_dir = "migrations"
+
+# Secret, never in this file: `openssl rand -base64 48 | wrangler secret put RATE_LIMIT_SECRET` (keys the IP hash).

@@ -1,0 +1,5 @@
+dist/
+.build-report.json
+.wrangler/
+.test-dist/
+node_modules/

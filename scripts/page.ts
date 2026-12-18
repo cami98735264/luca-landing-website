@@ -4,6 +4,7 @@
  * without JS; animations only decorate it.
  */
 import { ALERTS, BANKS, CONTRIBUTIONS_LIVE, DEFAULT_ACCOUNT_BANKS, MONTH, SCHEMES, SHOTS, cop, type Bank } from "./site-data";
+import { RELEASE, versionText } from "./release";
 
 export type Helpers = {
   icon: (name: string, cls?: string) => string;
@@ -380,7 +381,7 @@ export function monthCss(): string {
 }
 
 export function footer(): string {
-  return `<footer class="site-footer"><div class="wrap"><span>Luca</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras de tu banco</a><a href="/ideas">Envíanos una idea</a>' : ""}<a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a><p class="disclaimer">Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.</p></div></footer>`;
+  return `<footer class="site-footer"><div class="wrap"><span>${esc(versionText(RELEASE.current))}</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras de tu banco</a><a href="/ideas">Envíanos una idea</a>' : ""}<a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a><p class="disclaimer">Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.</p></div></footer>`;
 }
 
 /** Shell for the simple pages (privacy, waitlist results, 404). External CSS only. */

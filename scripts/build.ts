@@ -17,6 +17,7 @@ import { indexPage, monthCss, simplePage } from "./page";
 import { BANKS, CONTRIB_API, CONTRIBUTIONS_LIVE, contributionsBuilt, SCHEMES, SHOTS, type Bank } from "./site-data";
 import { markdownToHtml, privacyHtml } from "./markdown";
 import { aportarBody, aportarResultBodies, ideasBody, ideasResultBodies } from "./aportar";
+import { loadRelease, RELEASE } from "./release";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DESIGN = process.env.LUCA_DESIGN_DIR ?? join(SITE, "design");
@@ -61,6 +62,10 @@ const coreFile = `/js/core-${hash(coreJs)}.js`;
 writeFileSync(join(DIST, coreFile), coreJs);
 // Runs before first paint: marks JS (so JS-only controls take their space at once) and the reveal fallback.
 const headScript = `document.documentElement.classList.add("js");if(!(window.CSS&&CSS.supports("animation-timeline: view()")))document.documentElement.classList.add("js-io");`;
+
+/* ---------- App version for the footer (decision 0022): the API on publication builds, else the committed release.json ---------- */
+const release = await loadRelease({ api: CONTRIB_API, ask: process.env.LUCA_POLICY_PUBLISH === "1" && process.env.LUCA_VERSION_FETCH !== "0" });
+RELEASE.current = release.release;
 
 /* ---------- Helpers for the markup ---------- */
 const ICONS = JSON.parse(read(join(SITE, "web/icons.json"))).icons as Record<string, [string, Record<string, string>][]>;
@@ -164,6 +169,7 @@ const report = {
   css: { bytes: css.length, gzip: gz(css) },
   indexHtml: { bytes: html.length, gzip: gz(html) },
   schemes: SCHEMES.length, shots: SHOTS.length, banks: BANKS.length,
+  appVersion: { version: release.release?.version ?? null, source: release.source },
 };
 writeFileSync(join(SITE, ".build-report.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));

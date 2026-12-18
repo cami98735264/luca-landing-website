@@ -219,7 +219,7 @@ export function pruebaloBody(h: Helpers): string {
   <div class="card try-box" data-try>
     <form class="try-form js-only" data-try-form>
       <label for="frase">Cuéntale a Luca</label>
-      <div class="row"><input id="frase" name="frase" type="text" autocomplete="off" maxlength="300" placeholder="Por ejemplo: pagué 25 mil de almuerzo con Nequi" aria-describedby="cuentas-ejemplo"><button class="btn btn-primary" type="submit">Leer</button></div>
+      <div class="row"><input id="frase" name="frase" type="text" autocomplete="off" maxlength="300" placeholder="pagué 25 mil de almuerzo con Nequi" aria-describedby="cuentas-ejemplo"><button class="btn btn-primary" type="submit">Leer</button></div>
     </form>
     <div class="chips js-only" role="group" aria-label="Frases de ejemplo">
       <button type="button" class="chip sugg" data-sugg>le presté 50 mil a mi hermano</button>
@@ -236,7 +236,7 @@ export function pruebaloBody(h: Helpers): string {
       </article></div>
     </div>
   </div>
-  <p><a href="/#como-funciona">${h.icon("arrow-left")}Volver a ver cómo funciona Luca</a></p>
+  <p class="try-back"><a class="try-link" href="/#como-funciona">${h.icon("arrow-left")}Volver a ver cómo funciona Luca</a></p>
 </div>`;
 }
 

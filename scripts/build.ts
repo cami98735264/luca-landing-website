@@ -74,7 +74,7 @@ const icon = (name: string, cls = "") => {
   const node = ICONS[name];
   if (!node) throw new Error(`icon ${name} missing from web/icons.json`);
   const inner = node.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`).join("");
-  return `<svg${cls ? ` class="${cls}"` : ""} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
+  return `<svg${cls ? ` class="${cls}"` : ""} xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
 };
 const bankImg = (b: Bank, size: number) => (b.file ? `<img src="/img/banks/${b.id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : "");
 

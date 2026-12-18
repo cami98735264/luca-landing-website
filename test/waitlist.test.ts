@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import worker from "../src/worker";
-import { CONSENT_VERSION, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS, handleWaitlist, normalizeEmail } from "../src/waitlist";
+import { CONSENT_VERSION, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS, handleCount, handleWaitlist, normalizeEmail } from "../src/waitlist";
 import { d1 } from "./bindings";
 
 const NOW = Date.parse("2026-12-18T12:00:00Z");
@@ -149,5 +149,22 @@ describe("POST /avisame", () => {
     const res = await handleWaitlist(req, { DB: db, RATE_LIMIT_SECRET: "s" }, NOW);
     expect(await res.json()).toEqual({ state: "ok" });
     expect(rows(raw)).toHaveLength(1);
+  });
+});
+
+describe("GET /avisame/cuantos", () => {
+  it("answers only the number of people on the list, cached 60 s", async () => {
+    const { db } = d1();
+    const get = () => handleCount(new Request("https://luca.web-projects.app/avisame/cuantos"), { DB: db });
+    expect(await (await get()).json()).toEqual({ count: 0 });
+    await handleWaitlist(post(valid), { DB: db, RATE_LIMIT_SECRET: "s" }, NOW);
+    await handleWaitlist(post(valid), { DB: db, RATE_LIMIT_SECRET: "s" }, NOW); // duplicate: still one person
+    await handleWaitlist(post({ ...valid, correo: "otra@example.com" }), { DB: db, RATE_LIMIT_SECRET: "s" }, NOW);
+    const res = await get();
+    expect(await res.json()).toEqual({ count: 2 });
+    expect(res.headers.get("Cache-Control")).toBe("public, max-age=60");
+    const body = JSON.stringify(await (await get()).json());
+    expect(body).not.toContain("@");
+    expect((await handleCount(new Request("https://luca.web-projects.app/avisame/cuantos", { method: "POST" }), { DB: db })).status).toBe(405);
   });
 });

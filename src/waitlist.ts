@@ -9,6 +9,19 @@ export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 export const MAX_BODY_BYTES = 4096;
 
 export type WaitlistEnv = { DB: D1Database; RATE_LIMIT_SECRET?: string };
+
+/** GET /avisame/cuantos: how many people are on the waitlist (a number only; owner 2026-12-18). Cached 60 s. */
+export async function handleCount(req: Request, env: WaitlistEnv): Promise<Response> {
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+  try {
+    const row = await env.DB.prepare("SELECT count(*) AS n FROM waitlist").first<{ n: number }>();
+    return new Response(JSON.stringify({ count: Number(row?.n ?? 0) }), {
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60" },
+    });
+  } catch {
+    return new Response(JSON.stringify({ count: null }), { status: 500, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+  }
+}
 export type WaitlistState = "ok" | "invalid_email" | "no_consent" | "rate_limited" | "error";
 
 const PAGE: Record<WaitlistState, string> = {

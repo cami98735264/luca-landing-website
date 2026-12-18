@@ -26,6 +26,7 @@ export function waitlistForm(id: string, h: Helpers, onBrand = true): string {
   <div class="hp" aria-hidden="true"><label for="${id}-web">No llenes este campo</label><input id="${id}-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off"></div>
   <div class="msg" id="${id}-msg" role="status" aria-live="polite"></div>
   <p class="privacy-line">${h.icon("shield-check")}Sin cookies, sin rastreadores. Solo tu correo, para avisarte.</p>
+  <p class="wl-count" data-wl-count hidden></p>
 </form>`;
 }
 

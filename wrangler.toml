@@ -12,7 +12,7 @@ binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
 # The waitlist route always reaches the Worker (also for GET, which answers 405).
-run_worker_first = ["/avisame"]
+run_worker_first = ["/avisame", "/avisame/cuantos"]
 
 # Waitlist (email, created_at, consent_version) + the hashed-IP rate-limit table, apart from the app's luca-directory.
 # Created 2026-12-18. Migrations: `wrangler d1 migrations apply luca-site --remote` (local dev: `--local`).

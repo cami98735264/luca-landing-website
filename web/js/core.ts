@@ -250,7 +250,20 @@ const WL_MSG: Record<string, [string, string]> = {
   error: ["error", "No pudimos guardar tu correo. Intenta otra vez en un rato."],
   network: ["error", "No pudimos conectarnos. Revisa tu internet e intenta otra vez."],
 };
+/** "Ya hay N personas en la lista de espera." under every form (hidden while 0 or unknown). */
+async function showWaitlistCount(fresh = false) {
+  const els = $$<HTMLElement>("[data-wl-count]");
+  if (!els.length) return;
+  try {
+    const res = await fetch("/avisame/cuantos", { cache: fresh ? "no-store" : "default" });
+    const n = ((await res.json()) as { count?: number | null }).count;
+    if (typeof n !== "number" || n < 1) return;
+    const text = n === 1 ? "Ya hay 1 persona en la lista de espera." : `Ya hay ${n.toLocaleString("es-CO")} personas en la lista de espera.`;
+    for (const el of els) { el.textContent = text; el.hidden = false; }
+  } catch { /* the line stays hidden */ }
+}
 function initWaitlist() {
+  void showWaitlistCount();
   for (const form of $$<HTMLFormElement>("form[data-wl]")) {
     form.noValidate = true;
     const email = $<HTMLInputElement>('input[name="correo"]', form)!;
@@ -274,7 +287,7 @@ function initWaitlist() {
         const res = await fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>) });
         const data = (await res.json().catch(() => ({ state: "error" }))) as { state?: string };
         show(data.state ?? "error");
-        if (data.state === "ok") { email.value = ""; consent.checked = false; }
+        if (data.state === "ok") { email.value = ""; consent.checked = false; void showWaitlistCount(true); }
       } catch {
         show("network");
       } finally {

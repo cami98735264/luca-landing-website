@@ -8,13 +8,18 @@
 @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; font-display: block; src: url(/fonts/PlusJakartaSans-800ExtraBold.woff2) format("woff2"); }
 
 :root {
-  --bezel: var(--color-ink);
+  /* A device bezel is dark in both modes: var(--color-ink) turned near-white in dark mode (owner bug 2026-12-18). */
+  --bezel: #1b2022;
+  --bezel-edge: transparent;
   --shadow: 0 6px 20px rgba(15, 59, 40, 0.12);
   --header-h: 60px;
   --maxw: 1180px;
   color-scheme: light;
 }
 @view-transition { navigation: auto; }
+/* In dark mode a 1 px edge keeps the dark bezel visible against the dark page. */
+[data-mode="dark"] { --bezel-edge: var(--color-border); }
+@media (prefers-color-scheme: dark) { :root:not([data-mode]) { --bezel-edge: var(--color-border); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
@@ -139,7 +144,7 @@ html:not(.js) .js-only { display: none !important; }
 }
 
 /* ---- Phone ---- */
-.phone { position: relative; width: min(300px, 76vw); aspect-ratio: 600 / 1298; padding: 9px; border-radius: 46px; background: var(--bezel); box-shadow: var(--shadow); flex: none; }
+.phone { position: relative; width: min(300px, 76vw); aspect-ratio: 600 / 1298; padding: 9px; border-radius: 46px; background: var(--bezel); box-shadow: 0 0 0 1px var(--bezel-edge), var(--shadow); flex: none; }
 .phone > picture, .phone > .phone-ui { width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: var(--color-surface-alt); }
 .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .tilt { transition: transform var(--motion-duration-base) var(--motion-ease-standard); will-change: transform; }

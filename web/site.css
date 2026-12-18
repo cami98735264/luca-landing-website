@@ -250,6 +250,7 @@ html:not(.js) .js-only { display: none !important; }
 .pu-row .amount { font-size: 0.8125rem; }
 .pu-row .transfer { color: var(--color-ink-muted); }
 .pu-row .tag { font-size: 0.625rem; min-height: 16px; padding: 0 6px; margin-top: 2px; justify-self: start; }
+.pu-row .v { display: grid; min-width: 0; }   /* name, detail and tag stack, like rows without two versions */
 .v { transition: opacity var(--motion-duration-base) var(--motion-ease-standard); }
 .pulse { position: absolute; left: 4px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); opacity: 0; }
 /* Final state (no JS, mobile, reduced motion): step 4. */
@@ -407,6 +408,7 @@ html:not(.js) .js-only { display: none !important; }
 .site-footer { padding-block: 40px; border-top: 1px solid var(--color-border); font-size: 0.875rem; color: var(--color-ink-muted); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
 .site-footer a { color: var(--color-ink-muted); padding-block: 12px; }
+.site-footer .disclaimer { flex-basis: 100%; font-size: 0.8125rem; }
 
 /* ---- Progress dot (desktop) ---- */
 .progress { display: none; }

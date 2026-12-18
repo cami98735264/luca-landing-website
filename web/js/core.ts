@@ -23,7 +23,7 @@ const BANK_ACCOUNTS: Record<string, { name: string; kind: string; institution: s
   nu: { name: "Tarjeta Nu", kind: "credit_card", institution: "nu" },
   rappicard: { name: "RappiCard", kind: "credit_card", institution: "rappicard" },
 };
-const DEFAULT_BANKS = ["nequi", "lulo", "davivienda", "rappicard"];
+const DEFAULT_BANKS = ["nequi", "davivienda", "nu", "rappicard"];
 const PRONTO: Record<string, string> = { bancolombia: "Bancolombia", daviplata: "DaviPlata" };
 
 const state = { scheme: "bosque", mode: (darkPref.matches ? "dark" : "light") as "light" | "dark", banks: new Set<string>() };

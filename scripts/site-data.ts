@@ -41,18 +41,18 @@ export type Bank = {
 
 export const BANKS: Bank[] = [
   { id: "nequi", name: "Nequi", file: "nequi.png", channels: ["SMS", "correo", "notificación"], account: { name: "Nequi", kind: "wallet", institution: "nequi" } },
-  { id: "lulo", name: "Lulo Bank", file: "lulo-bank.png", channels: ["SMS", "correo", "notificación"], account: { name: "Lulo Bank", kind: "savings", institution: "lulo" } },
   { id: "davivienda", name: "Davivienda", file: "davivienda.png", channels: ["SMS", "correo"], account: { name: "Davivienda", kind: "savings", institution: "davivienda" } },
-  { id: "avvillas", name: "AV Villas", file: "av-villas.jpg", channels: ["SMS"], account: { name: "AV Villas", kind: "savings", institution: "avvillas" } },
   { id: "nu", name: "Nu", file: "nu.png", channels: ["correo"], account: { name: "Tarjeta Nu", kind: "credit_card", institution: "nu" } },
   { id: "rappicard", name: "RappiCard", file: "rappicard.png", channels: ["correo"], account: { name: "RappiCard", kind: "credit_card", institution: "rappicard" } },
+  { id: "avvillas", name: "AV Villas", file: "av-villas.jpg", channels: ["SMS"], account: { name: "AV Villas", kind: "savings", institution: "avvillas" } },
+  { id: "lulo", name: "Lulo Bank", file: "lulo-bank.png", channels: ["SMS", "correo", "notificación"], account: { name: "Lulo Bank", kind: "savings", institution: "lulo" } },
   { id: "transfiya", name: "Transfiya", file: "transfiya.png", channels: ["SMS"], account: null },
   { id: "bancolombia", name: "Bancolombia", file: "bancolombia.png", channels: [], pronto: true, account: null },
   { id: "daviplata", name: "DaviPlata", file: "daviplata.png", channels: [], pronto: true, account: null },
 ];
 
 /** Reader demo accounts when the visitor picked no bank. */
-export const DEFAULT_ACCOUNT_BANKS = ["nequi", "lulo", "davivienda", "rappicard"];
+export const DEFAULT_ACCOUNT_BANKS = ["nequi", "davivienda", "nu", "rappicard"];
 
 /**
  * Chapter 2 alert cards: the wording of real, anonymised alerts (luca-app packages/parsers/fixtures/<bank>.<channel>);
@@ -61,12 +61,12 @@ export const DEFAULT_ACCOUNT_BANKS = ["nequi", "lulo", "davivienda", "rappicard"
 export const ALERTS: { bank: string; channel: Channel; time: string; subject?: string; text: string }[] = [
   { bank: "nequi", channel: "SMS", time: "1:24 p. m.", text: "Nequi: Pagaste $42900.00 en RAPPI ." },
   { bank: "nu", channel: "correo", time: "9:02 a. m.", subject: "¡Ya entró tu pago!", text: "Recibimos el pago que hiciste de tu Tarjeta de crédito Nu. Tu pago fue de $250.000,00" },
-  { bank: "lulo", channel: "notificación", time: "2:02 p. m.", subject: "¡Envío con Bre-B exitoso! 💸", text: "$45,000 a CAMILA R. Y lo mejor, ¡tu plata llegó de una!" },
+  { bank: "nequi", channel: "notificación", time: "2:02 p. m.", subject: "Te enviaron plata por Bre-B", text: "Te enviaron $45.000. Entra a tu app y revisa tu saldo." },
   { bank: "davivienda", channel: "SMS", time: "5:47 p. m.", text: "DAVIVIENDA . Compra en Establecimiento, $180,000, Cta de Ahorros *1234,Hora 17:47,Lugar SUPERMERCADO." },
   { bank: "avvillas", channel: "SMS", time: "1:05 p. m.", text: "AVVillas. 12/12/26 13:05 COMPRA CON TU TARJETA CREDITO 1234 POR $ 68,000 EN DROGUERIA" },
   { bank: "rappicard", channel: "correo", time: "8:31 p. m.", subject: "RappiCard - Resumen de transacción", text: "Realizaste una compra con tu RappiCard. Monto $84.500" },
   { bank: "transfiya", channel: "SMS", time: "11:10 a. m.", text: "CAMILA te envio $ 26.500 por Transfiya. Revisa el saldo en tu cuenta de NEQUI." },
-  { bank: "nequi", channel: "correo", time: "4:44 p. m.", subject: "¡Enviaste plata por Bre-B!", text: "Enviaste de manera exitosa 68.500 a la llave @lulo… de CAMILA R." },
+  { bank: "nequi", channel: "correo", time: "4:44 p. m.", subject: "¡Enviaste plata por Bre-B!", text: "Enviaste de manera exitosa 68.500 a la llave @… de CAMILA R." },
 ];
 
 /** Chapter 6 sample month (COP). Colours follow the stored spend-rank order of the app (chart-1…5, then other). */

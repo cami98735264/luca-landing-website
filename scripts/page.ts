@@ -58,11 +58,11 @@ function sceneRows(h: Helpers): string {
       `<b>Supermercado</b> <span>Davivienda · SMS y correo</span> <span class="tag">Cuenta una vez</span>`,
       `<span class="amount">−$180.000</span>`, `<span class="pulse" aria-hidden="true"></span>`),
     row("r-a2", img("davivienda"), `<b>Supermercado</b> <span>Davivienda · correo · 5:48 p. m.</span>`, null, `<span class="amount">−$180.000</span>`),
-    row("r-b", img("lulo"),
-      `<b>A Banco Davivienda</b> <span>Lulo Bank · notificación</span>`,
-      `<b>Pago RappiCard</b> <span>Lulo Bank → RappiCard</span> <span class="tag">Entre tus cuentas</span>`,
-      `<span class="amount transfer">⇄ $265.000</span>`),
-    row("r-c", img("rappicard"), `<b>Pago recibido</b> <span>RappiCard · correo</span>`, null, `<span class="amount transfer">$265.000</span>`),
+    row("r-b", img("nequi"),
+      `<b>Envío por Bre-B</b> <span>Nequi · correo</span>`,
+      `<b>Pago Tarjeta Nu</b> <span>Nequi → Nu</span> <span class="tag">Entre tus cuentas</span>`,
+      `<span class="amount transfer">⇄ $250.000</span>`),
+    row("r-c", img("nu"), `<b>Pago recibido</b> <span>Nu · correo</span>`, null, `<span class="amount transfer">$250.000</span>`),
     row("r-e", img("nequi"), `<b>Rappi</b> <span>Nequi · SMS · 1:24 p. m.</span>`, null, `<span class="amount">−$42.900</span>`),
     row("r-f", img("nequi"), `<b>Bre-B de Camila</b> <span>Nequi · notificación</span>`, null, `<span class="amount income">+$45.000</span>`),
   ].join("\n");
@@ -154,7 +154,7 @@ ${opts.heroPreload}
     <div class="section-head rv">
       <p class="eyebrow">¿En qué se me va la plata?</p>
       <h2 class="h2" id="regada-titulo">Tu plata está regada.</h2>
-      <p class="lead">Una alerta de Nequi por SMS. Otra de Nu en el correo. Lulo te avisa en el celular. Y lo que pagaste en efectivo no queda en ningún lado.</p>
+      <p class="lead">Una alerta de Davivienda por SMS. Otra de Nu en el correo. Nequi te avisa en el celular. Y lo que pagaste en efectivo no queda en ningún lado.</p>
     </div>
     <div class="pronto-notes" data-pronto-notes aria-live="polite"></div>
     <div class="collage" data-collage>
@@ -175,7 +175,7 @@ ${alertCards(h)}
       <div class="scene-phone" aria-hidden="true">
         <div class="phone"><div class="phone-ui" data-scene data-step="4">
           <div class="pu-head"><p class="h3">Movimientos</p></div>
-          <div class="pu-reject"><span><b>Lulo Bank · correo</b> · <s>Compra rechazada en TIENDA EN LÍNEA por $71.500</s></span> <span class="tag">No cuenta</span></div>
+          <div class="pu-reject"><span><b>Davivienda · SMS</b> · <s>Compra declinada en AMAZON MARKETPLACE por $135.000</s></span> <span class="tag">No cuenta</span></div>
           <p class="pu-group">Hoy</p>
           <div class="pu-list">
 ${sceneRows(h)}
@@ -185,7 +185,7 @@ ${sceneRows(h)}
       <ol class="steps">
         <li class="step" data-step-for="1"><h3 class="h3">Llegan las alertas.</h3><p>La compra de $180.000 en Davivienda llega dos veces: por SMS y por correo.</p></li>
         <li class="step" data-step-for="2"><h3 class="h3">El mismo gasto por SMS y por correo cuenta una vez.</h3><p>La compra de $180.000 en Davivienda llegó dos veces; en tu lista aparece una.</p></li>
-        <li class="step" data-step-for="3"><h3 class="h3">Pagar tu tarjeta desde Lulo no es un gasto.</h3><p>El pago a tu RappiCard queda como <em>Entre tus cuentas</em> (⇄). La primera vez Luca te pregunta; después lo une solo.</p></li>
+        <li class="step" data-step-for="3"><h3 class="h3">Pagar tu tarjeta no es un gasto.</h3><p>Si pagas tu tarjeta Nu desde Nequi, queda como <em>Entre tus cuentas</em> (⇄). La primera vez Luca te pregunta; después lo une solo.</p></li>
         <li class="step" data-step-for="4"><h3 class="h3">Una alerta de compra rechazada no cuenta.</h3><p>Si el banco dice rechazada, Luca no la suma.</p></li>
       </ol>
     </div>
@@ -328,7 +328,7 @@ ${channelsRows}
         </table>
       </div>
       <div class="facts">
-        <p><strong>Transferencias Bre-B:</strong> desde Lulo Bank, Davivienda y Nequi.</p>
+        <p><strong>Transferencias Bre-B:</strong> desde Nequi, Davivienda y Lulo Bank.</p>
         <p><strong>Saldos desde tus extractos:</strong> Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.</p>
         <p><strong>Pronto:</strong> Bancolombia y DaviPlata.</p>
         <p><strong>Lo que viene:</strong> Play Store, más bancos y, después, iPhone. Sin fechas todavía.</p>
@@ -355,7 +355,7 @@ ${channelsRows}
     <div class="section-head"><h2 class="h2" id="faq-titulo">Preguntas</h2></div>
     <div class="faq">
       <details><summary>¿Me van a robar los datos?${h.icon("chevron-down")}</summary><p>Luca no tiene tus claves y no puede mover plata. Tus movimientos viven cifrados en tu celular, y el respaldo sale cifrado: nosotros no lo podemos leer.</p></details>
-      <details><summary>¿Funciona con mi banco?${h.icon("chevron-down")}</summary><p>Hoy Luca lee alertas de Nequi, Lulo Bank, Davivienda, AV Villas, Nu, RappiCard y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.</p></details>
+      <details><summary>¿Funciona con mi banco?${h.icon("chevron-down")}</summary><p>Hoy Luca lee alertas de Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.</p></details>
       <details><summary>¿Y el efectivo?${h.icon("chevron-down")}</summary><p>Se lo cuentas a Luca, por voz o escribiendo.</p></details>
       <details><summary>¿Cuánto cuesta?${h.icon("chevron-down")}</summary><p>Luca es gratis.</p></details>
       <details><summary>¿Qué pasa si cambio de celular o borro la app?${h.icon("chevron-down")}</summary><p>Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.</p></details>
@@ -379,7 +379,7 @@ export function monthCss(): string {
 }
 
 export function footer(): string {
-  return `<footer class="site-footer"><div class="wrap"><span>Luca</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a><a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a></div></footer>`;
+  return `<footer class="site-footer"><div class="wrap"><span>Luca</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a><a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a><p class="disclaimer">Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.</p></div></footer>`;
 }
 
 /** Shell for the simple pages (privacy, waitlist results, 404). External CSS only. */

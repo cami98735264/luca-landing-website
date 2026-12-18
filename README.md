@@ -1,6 +1,6 @@
 # Luca public site (`luca.web-projects.app`)
 
-The landing page "El punto" and its waitlist. Design, copy, motion and every claim: `design/docs/site/landing-page.md`; decision `design/docs/decisions/0018-public-site-and-waitlist.md`. **Live since 2026-12-18.** Every push to `main` deploys through Cloudflare Workers Builds once the owner links this repo (until then the agent deploys with `pnpm run deploy`).
+The landing page and its waitlist (v2 2026-12-18: a 50 s video of the real app in the hero, one idea per section; v1 "El punto" is what is live until the owner approves v2). Design, copy, motion and every claim: `design/docs/site/landing-page.md`; decision `design/docs/decisions/0018-public-site-and-waitlist.md`. **Live since 2026-12-18.** Every push to `main` deploys through Cloudflare Workers Builds once the owner links this repo (until then the agent deploys with `pnpm run deploy`).
 
 This is the public repo of the site (decision 0018, item 7), moved out of the private app repo `luca-app` (`apps/site`). Nothing secret is in any file; the D1 database id is not a secret, and `RATE_LIMIT_SECRET` lives only on the Worker.
 
@@ -9,11 +9,11 @@ This is the public repo of the site (decision 0018, item 7), moved out of the pr
 | Path | What |
 | --- | --- |
 | `design/` | Git submodule of the **public** design repo `luca-inventory` (tokens, logos, rendered screens, privacy-policy draft) |
-| `web/` | Page CSS, browser scripts (`js/core.ts`, `js/tell.ts`), Lucide icon nodes (`icons.json`, ISC) |
+| `web/` | Page CSS, browser scripts (`js/core.ts`; `js/pruebalo.ts` + `js/tell.ts` for `/pruebalo` only), Lucide icon nodes (`icons.json`, ISC) |
 | `vendor/luca-tell.js` | Luca's reader (decision 0011), a **generated** bundle; see its header for the source commit |
-| `public/` | Committed static files: Plus Jakarta Sans subsets (OFL, `fonts/OFL.txt`), images made from `design/` |
+| `public/` | Committed static files: Plus Jakarta Sans subsets (OFL, `fonts/OFL.txt`), bank marks made from `design/`, the demo video (`video/`: MP4, WebM, poster, WebVTT captions, one still per step, `video.json`) made by luca-app `scripts/site-video` |
 | `scripts/` | `build.ts` (→ `dist/`), `page.ts` (markup), `markdown.ts` (privacy page), `site-data.ts` (content data), `images.ts`, `subset-fonts.sh`, `check-publish.ts` |
-| `src/` | The Worker: `worker.ts`, `waitlist.ts` (`POST /avisame`), `headers.ts` (CSP and security headers) |
+| `src/` | The Worker: `worker.ts`, `waitlist.ts` (`POST /avisame`), `video.ts` (byte ranges for `/video/*`: static assets ignore `Range`, Safari needs 206), `headers.ts` (CSP and security headers) |
 | `migrations/` | D1 `luca-site`: `waitlist(email, created_at, consent_version)` + `rate_limit` |
 | `test/` | Vitest: the waitlist endpoint (D1 via `node:sqlite`) and the build (no third-party requests, no storage, CSP hashes, JS budget, claims, no personal data) |
 
@@ -25,7 +25,7 @@ pnpm build                  # → dist/ (+ .build-report.json with JS/CSS sizes)
 pnpm test                   # waitlist + build tests
 pnpm typecheck
 pnpm dev                    # build, apply D1 migrations locally, wrangler dev --local
-pnpm images                 # after the design pin changes: re-make public/img from design/screens (needs sharp)
+pnpm images                 # after the design pin changes: re-make public/img/banks from design/assets (needs sharp)
 # vendor/luca-tell.js is generated in the private luca-app repo (scripts/vendor-site-tell.mjs) and copied here
 ```
 
@@ -36,5 +36,6 @@ pnpm images                 # after the design pin changes: re-make public/img f
 - Done once (2026-12-18): D1 `luca-site` created (id in `wrangler.toml`, migrations applied `--remote`), `RATE_LIMIT_SECRET` set on the Worker, privacy policy published in luca-inventory and pinned in `design/`.
 - **Workers Builds** (owner, once, Cloudflare dashboard): Workers & Pages → `luca-site` → Settings → Builds → Connect → GitHub → `cami98735264/luca-landing-website`, branch `main`; build command `pnpm install && pnpm build:publish`, deploy command `npx wrangler deploy`. The D1 binding and the secret stay on the Worker.
 - Manual deploy (fallback): `pnpm run deploy` (builds with `LUCA_POLICY_PUBLISH=1`, refuses while placeholders remain).
-- After a design change: `git -C design pull origin master`, `pnpm images` if screens changed, commit the new `design` pin.
+- After a design change: `git -C design pull origin master`, `pnpm images` if bank marks changed, commit the new `design` pin.
+- **Demo video** (`public/video/`): real footage of the app, made in the private luca-app repo with `scripts/site-video/` (web export with `?demo=video` → `capture.mjs` → `encode.mjs`, which writes here; see its README). Re-make it when a screen in the video changes; the build fails if a file is missing, a video is over 3 MB, or its steps don't match the page's five steps.
 - `PYTHONPATH=<fonttools dir> scripts/subset-fonts.sh` only when font weights or characters change.

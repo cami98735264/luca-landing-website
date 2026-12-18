@@ -11,6 +11,8 @@ export function contentSecurityPolicy(styleHashes: string[] = [], scriptHashes: 
     `style-src 'self'${styleHashes.map((h) => " " + q(h)).join("")}`,
     "img-src 'self'",
     "font-src 'self'",
+    // v2 (2026-12-18): the demo video, its poster and captions track are served by the site itself.
+    "media-src 'self'",
     // Decision 0020: the /aportar form posts to Luca's API (only when those pages are built).
     `connect-src 'self'${apiOrigins.map((o) => " " + o).join("")}`,
     `form-action 'self'${apiOrigins.map((o) => " " + o).join("")}`,

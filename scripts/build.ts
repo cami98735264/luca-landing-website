@@ -1,20 +1,21 @@
 /**
  * Builds the public site into dist/ (decision 0018). Inputs, all inside apps/site:
  *   design/   — submodule of the PUBLIC luca-inventory repo: tokens (luca.css, themes.css), logos, privacy-policy draft
- *   public/   — committed static files: font subsets (scripts/subset-fonts.sh), images (scripts/images.ts)
+ *   public/   — committed static files: font subsets (scripts/subset-fonts.sh), bank marks (scripts/images.ts), the demo
+ *               video (public/video/, made by luca-app scripts/site-video)
  *   vendor/   — Luca's reader, generated from luca-app (see the header of vendor/luca-tell.js)
  *   web/      — CSS, browser scripts, icons
- * Output: index.html with inlined CSS, simple pages (privacidad, gracias, avisame/*, 404), hashed JS/CSS, _headers.
+ * Output: index.html with inlined CSS, simple pages (pruebalo, privacidad, gracias, avisame/*, 404), hashed JS/CSS, _headers.
  */
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import { build, transform } from "esbuild";
 import { contentSecurityPolicy, securityHeaders } from "../src/headers";
-import { indexPage, monthCss, simplePage } from "./page";
-import { BANKS, CONTRIB_API, CONTRIBUTIONS_LIVE, contributionsBuilt, SCHEMES, SHOTS, type Bank } from "./site-data";
+import { indexPage, pruebaloBody, simplePage, type VideoMeta } from "./page";
+import { BANKS, CONTRIB_API, CONTRIBUTIONS_LIVE, contributionsBuilt, STEPS, type Bank } from "./site-data";
 import { markdownToHtml, privacyHtml } from "./markdown";
 import { aportarBody, aportarResultBodies, ideasBody, ideasResultBodies } from "./aportar";
 
@@ -45,18 +46,18 @@ if (!darkBlock) throw new Error("Bosque dark block not found in themes.css");
 const SITE_DARK = "--bezel: var(--color-surface-sunken); --shadow: none;";
 const autoDark = `@media (prefers-color-scheme: dark) { :root:not([data-mode]) {${darkBlock[1]} ${SITE_DARK} } }
 [data-mode="dark"] { ${SITE_DARK} }`;
-const cssSrc = [tokens, themes, autoDark, read(join(SITE, "web/site.css")), monthCss()].join("\n");
+const cssSrc = [tokens, themes, autoDark, read(join(SITE, "web/site.css"))].join("\n");
 const css = (await transform(cssSrc, { loader: "css", minify: true, target: ["chrome111", "safari16", "firefox115"] })).code.trim();
 const cssFile = `/css/site-${hash(css)}.css`;
 writeFileSync(join(DIST, cssFile), css);
 
-/* ---------- JS: the reader chunk first (its URL goes into core), then core ---------- */
+/* ---------- JS: core (every page with the landing) and the /pruebalo page (Luca's reader, only there) ---------- */
 const bundle = async (entry: string, define: Record<string, string> = {}) =>
   (await build({ entryPoints: [join(SITE, entry)], bundle: true, format: "esm", platform: "browser", target: ["es2020"], minify: true, write: false, define, legalComments: "none" })).outputFiles[0]!.text;
-const tellJs = await bundle("web/js/tell.ts");
-const tellFile = `/js/tell-${hash(tellJs)}.js`;
+const tellJs = await bundle("web/js/pruebalo.ts");
+const tellFile = `/js/pruebalo-${hash(tellJs)}.js`;
 writeFileSync(join(DIST, tellFile), tellJs);
-const coreJs = await bundle("web/js/core.ts", { TELL_URL: JSON.stringify(tellFile) });
+const coreJs = await bundle("web/js/core.ts");
 const coreFile = `/js/core-${hash(coreJs)}.js`;
 writeFileSync(join(DIST, coreFile), coreJs);
 // Runs before first paint: marks JS (so JS-only controls take their space at once) and the reveal fallback.
@@ -70,25 +71,18 @@ const icon = (name: string, cls = "") => {
   const inner = node.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`).join("");
   return `<svg${cls ? ` class="${cls}"` : ""} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
 };
-const SIZE = JSON.parse(read(join(SITE, "public/img/shots/size.json"))) as { width: number; height: number };
-const shot = (id: string, o: { alt: string; eager?: boolean; scheme?: string; cls?: string }) => {
-  const name = (mode: string) => (id === "inicio" ? `inicio-${o.scheme ?? "bosque"}-${mode}` : `${id}-${mode}`);
-  for (const m of ["light", "dark"]) for (const ext of ["avif", "webp"]) {
-    if (!existsSync(join(SITE, `public/img/shots/${name(m)}.${ext}`))) throw new Error(`missing image ${name(m)}.${ext}: run pnpm images`);
-  }
-  return `<picture data-shot="${id}"${o.cls ? ` class="${o.cls}"` : ""}>` +
-    `<source type="image/avif" media="(prefers-color-scheme: dark)" srcset="/img/shots/${name("dark")}.avif">` +
-    `<source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/img/shots/${name("dark")}.webp">` +
-    `<source type="image/avif" srcset="/img/shots/${name("light")}.avif">` +
-    `<img src="/img/shots/${name("light")}.webp" width="${SIZE.width}" height="${SIZE.height}" alt="${o.alt.replace(/"/g, "&quot;")}" ${o.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
-};
 const bankImg = (b: Bank, size: number) => (b.file ? `<img src="/img/banks/${b.id}.webp" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : "");
 
 /* ---------- Pages ---------- */
-const fontHref = "/fonts/PlusJakartaSans-800ExtraBold.woff2";
-const heroPreload = `<link rel="preload" as="image" type="image/avif" href="/img/shots/inicio-bosque-light.avif" media="(prefers-color-scheme: light)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="/img/shots/inicio-bosque-dark.avif" media="(prefers-color-scheme: dark)" fetchpriority="high">`;
-const html = indexPage({ icon, shot, bankImg }, { css, headScript, coreJs: coreFile, fontHref, heroPreload });
+// The demo video (luca-app scripts/site-video): its files must all be here, within budget, with one cue per step.
+const video = JSON.parse(read(join(SITE, "public/video/video.json"))) as VideoMeta;
+for (const f of [video.mp4.file, video.webm.file, video.poster, video.vtt, ...video.steps.map((s) => s.still)]) {
+  if (!existsSync(join(SITE, "public/video", f))) throw new Error(`public/video/${f} missing: run luca-app scripts/site-video`);
+}
+const VIDEO_BUDGET = 3 * 1024 * 1024;
+for (const f of [video.mp4.file, video.webm.file]) if (statSync(join(SITE, "public/video", f)).size > VIDEO_BUDGET) throw new Error(`public/video/${f} is over 3 MB`);
+if (video.steps.length !== STEPS.length) throw new Error(`video.json has ${video.steps.length} steps, the page ${STEPS.length}`);
+const html = indexPage({ icon, bankImg }, { css, headScript, coreJs: coreFile, video });
 writeFileSync(join(DIST, "index.html"), html);
 
 const page = (path: string, title: string, description: string, body: string, noindex = true, scripts: string[] = []) => {
@@ -116,6 +110,7 @@ page("avisame/error", "No pudimos guardar tu correo · Luca", "Intenta otra vez 
 page("404", "No encontramos esta página · Luca", "Esta página no existe.",
   statusCard("warn", "No encontramos esta página", "Puede que el enlace esté mal escrito."));
 const policy = privacyHtml(read(join(DESIGN, "docs/launch/politica-de-privacidad.md")), process.env.LUCA_POLICY_PUBLISH === "1");
+page("pruebalo", "Pruébalo · Luca", "Escribe un gasto como se lo dirías a un amigo y mira cómo lo lee Luca, en tu navegador.", pruebaloBody({ icon, bankImg }), false, [tellFile]);
 page("privacidad", "Política de privacidad · Luca", "Cómo trata Luca tus datos personales, según la Ley 1581 de 2012.", `<article class="prose">${policy}</article>`, false);
 
 /* ---------- Aportar muestras + Envíanos una idea (decision 0020 §2, §8, §9) ----------
@@ -150,20 +145,21 @@ writeFileSync(join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n");
 /* ---------- Security headers for the static assets ---------- */
 const csp = contentSecurityPolicy([b64sha(css)], [b64sha(headScript)], contributionsBuilt() ? [new URL(CONTRIB_API).origin] : []);
 const headerLines = Object.entries({ ...securityHeaders(csp) }).map(([k, v]) => `  ${k}: ${v}`).join("\n");
-writeFileSync(join(DIST, "_headers"), `/*\n${headerLines}\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n`);
+writeFileSync(join(DIST, "_headers"), `/*\n${headerLines}\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=604800\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n`);
 
 /* ---------- Report ---------- */
 const gz = (s: string) => gzipSync(s, { level: 9 }).length;
 const report = {
   coreJs: { file: coreFile, bytes: coreJs.length, gzip: gz(coreJs) },
-  tellJs: { file: tellFile, bytes: tellJs.length, gzip: gz(tellJs) },
+  pruebaloJs: { file: tellFile, bytes: tellJs.length, gzip: gz(tellJs) },
   headScript: { bytes: headScript.length, gzip: gz(headScript) },
   totalJsGzip: gz(coreJs) + gz(tellJs) + gz(headScript) + (aportarJs ? gz(aportarJs) : 0) + (ideasJs ? gz(ideasJs) : 0),
   aportarJs: aportarJs ? { bytes: aportarJs.length, gzip: gz(aportarJs) } : null,
   ideasJs: ideasJs ? { bytes: ideasJs.length, gzip: gz(ideasJs) } : null,
   css: { bytes: css.length, gzip: gz(css) },
   indexHtml: { bytes: html.length, gzip: gz(html) },
-  schemes: SCHEMES.length, shots: SHOTS.length, banks: BANKS.length,
+  video: { seconds: video.duration, mp4: video.mp4.bytes, webm: video.webm.bytes, steps: video.steps.length },
+  banks: BANKS.length,
 };
 writeFileSync(join(SITE, ".build-report.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));

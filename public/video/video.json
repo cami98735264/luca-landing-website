@@ -1,0 +1,65 @@
+{
+  "width": 600,
+  "height": 1368,
+  "duration": 49.62,
+  "poster": "luca-poster.webp",
+  "mp4": {
+    "file": "luca.mp4",
+    "bytes": 1079771
+  },
+  "webm": {
+    "file": "luca.webm",
+    "bytes": 976807
+  },
+  "vtt": "luca.es.vtt",
+  "stillSize": {
+    "width": 300,
+    "height": 684
+  },
+  "steps": [
+    {
+      "step": 1,
+      "start": 0,
+      "still": "paso-1.webp",
+      "captions": [
+        "Te llega una alerta de Nequi: «Pagaste $42900.00 en RAPPI .»",
+        "Luca la anota sola en Movimientos, con su categoría."
+      ]
+    },
+    {
+      "step": 2,
+      "start": 8.99,
+      "still": "paso-2.webp",
+      "captions": [
+        "En Inicio ves cuánto tienes hoy, sumando todas tus cuentas."
+      ]
+    },
+    {
+      "step": 3,
+      "start": 15.96,
+      "still": "paso-3.webp",
+      "captions": [
+        "¿Pagaste en efectivo? Cuéntaselo a Luca en una frase.",
+        "Luca arma el movimiento y lo guardas con un toque."
+      ]
+    },
+    {
+      "step": 4,
+      "start": 30.95,
+      "still": "paso-4.webp",
+      "captions": [
+        "Llega «Envío de plata exitoso» de Nequi, pero no dice a quién.",
+        "Luca te pregunta en Por revisar y respondes con un toque."
+      ]
+    },
+    {
+      "step": 5,
+      "start": 42.95,
+      "still": "paso-5.webp",
+      "captions": [
+        "En Estadísticas ves en qué se te fue la plata este mes."
+      ]
+    }
+  ],
+  "source": "luca-app de802d0 · ?demo=video"
+}

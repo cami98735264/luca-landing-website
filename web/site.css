@@ -464,3 +464,46 @@ html:not(.js) .js-only { display: none !important; }
 .prose a { overflow-wrap: anywhere; }
 .status-card { padding: 28px; display: grid; gap: 16px; justify-items: start; }
 .status-card h1 { font-weight: 800; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; }
+
+/* ---- Aportar muestras (decision 0020, /aportar) ---- */
+.aportar { display: grid; gap: 20px; }
+.aportar h1 { font-weight: 800; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; }
+.aportar h2 { font-weight: 800; font-size: 1.25rem; }
+.aportar-guide { padding: 20px; display: grid; gap: 10px; }
+.guide { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.guide li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.guide svg, .notif-ic svg, .hint svg { width: 18px; height: 18px; flex: none; color: var(--color-brand-ink); }
+.guide svg { margin-top: 2px; }
+.redact-demo { margin: 6px 0 0; display: grid; gap: 8px; }
+.notif { display: flex; gap: 10px; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--rounded-md); font-size: 0.875rem; line-height: 1.45; }
+.notif > span:last-child { display: grid; }
+.notif-ic { width: 32px; height: 32px; border-radius: 8px; background: var(--color-primary-soft); display: grid; place-items: center; flex: none; }
+.redact { background: var(--color-ink); color: transparent; border-radius: 3px; padding: 0 2px; user-select: none; }
+.aportar-form { padding: 20px; display: grid; gap: 18px; }
+.aportar-form .field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.aportar-form .field-label { font-weight: 700; font-size: 0.875rem; padding: 0; }
+.aportar-form select, .aportar-form input[type="text"], .aportar-form input[type="email"], .aportar-form textarea {
+  width: 100%; min-height: 52px; padding: 12px 16px; border-radius: var(--rounded-md); border: 1px solid var(--color-border);
+  background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: 1rem; }
+.aportar-form textarea { resize: vertical; line-height: 1.45; }
+.aportar-form input[type="file"] { font: inherit; font-size: 0.9375rem; min-height: 44px; }
+.aportar-form :is(select, input, textarea):focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.aportar-form [aria-invalid="true"] { border: 2px solid var(--color-error); }
+.aportar-form ::placeholder { color: var(--color-ink-subtle); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { position: relative; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pick span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--rounded-full); border: 1px solid var(--color-border); background: var(--color-surface); font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+.pick input:checked + span { background: var(--color-ink); color: var(--color-surface); border-color: var(--color-ink); }
+.pick input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.shots { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.shots:empty { display: none; }
+.shots li { position: relative; display: grid; gap: 6px; justify-items: center; }
+.shots img { width: 90px; height: 160px; object-fit: cover; border-radius: var(--rounded-md); border: 1px solid var(--color-border); background: var(--color-surface-sunken); }
+.shot-x { min-height: 36px; padding: 0 12px; border-radius: var(--rounded-full); border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-ink); font: inherit; font-weight: 700; font-size: 0.8125rem; cursor: pointer; }
+.hint { display: flex; gap: 6px; align-items: flex-start; font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-muted); }
+.err { color: var(--color-error); font-weight: 600; font-size: 0.8125rem; }
+.err:empty { display: none; }
+html:not(.js) #campo-otra[hidden] { display: grid; }
+.aportar-form .btn { justify-self: start; }
+#aportar-gracias:focus, #aportar-estado:focus { outline: none; }

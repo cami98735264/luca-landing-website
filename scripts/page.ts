@@ -3,7 +3,7 @@
  * helpers (icons, pictures, CSS) and writes dist/index.html. Every key sentence is real text in the page, also
  * without JS; animations only decorate it.
  */
-import { ALERTS, BANKS, DEFAULT_ACCOUNT_BANKS, MONTH, SCHEMES, SHOTS, cop, type Bank } from "./site-data";
+import { ALERTS, BANKS, CONTRIBUTIONS_LIVE, DEFAULT_ACCOUNT_BANKS, MONTH, SCHEMES, SHOTS, cop, type Bank } from "./site-data";
 
 export type Helpers = {
   icon: (name: string, cls?: string) => string;
@@ -110,11 +110,11 @@ ${opts.heroPreload}
   <div class="wrap">
     <a class="wordmark" href="#inicio" aria-label="Luca, inicio"><img src="/luca-reversed.svg" alt="luca." width="73" height="26"></a>
     <nav class="nav" aria-label="Capítulos">
-      <a href="#como-funciona">Cómo funciona</a><a href="#pruebalo">Pruébalo</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a>
+      <a href="#como-funciona">Cómo funciona</a><a href="#pruebalo">Pruébalo</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras</a>' : ""}
     </nav>
     <div class="header-actions">
       <details class="menu"><summary class="icon-btn" aria-label="Capítulos">${h.icon("menu")}</summary>
-        <nav class="menu-panel" aria-label="Capítulos"><a href="#como-funciona">Cómo funciona</a><a href="#pruebalo">Pruébalo</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a></nav>
+        <nav class="menu-panel" aria-label="Capítulos"><a href="#como-funciona">Cómo funciona</a><a href="#pruebalo">Pruébalo</a><a href="#confianza">Confianza</a><a href="#preguntas">Preguntas</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras</a>' : ""}</nav>
       </details>
       <button type="button" class="icon-btn mode-btn js-only" aria-pressed="false" aria-label="Modo oscuro" data-mode-toggle>${h.icon("moon", "sun")}${h.icon("sun", "moon")}</button>
       <a class="btn btn-onbrand" href="#avisame-final">Avísame</a>
@@ -355,11 +355,12 @@ ${channelsRows}
     <div class="section-head"><h2 class="h2" id="faq-titulo">Preguntas</h2></div>
     <div class="faq">
       <details><summary>¿Me van a robar los datos?${h.icon("chevron-down")}</summary><p>Luca no tiene tus claves y no puede mover plata. Tus movimientos viven cifrados en tu celular, y el respaldo sale cifrado: nosotros no lo podemos leer.</p></details>
-      <details><summary>¿Funciona con mi banco?${h.icon("chevron-down")}</summary><p>Hoy Luca lee alertas de Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.</p></details>
+      <details><summary>¿Funciona con mi banco?${h.icon("chevron-down")}</summary><p>Hoy Luca lee alertas de Nequi, Davivienda, Nu, RappiCard, AV Villas, Lulo Bank y Transfiya. Bancolombia y DaviPlata vienen pronto. Lo que no te llegue por alerta se lo puedes contar a Luca.${CONTRIBUTIONS_LIVE ? ' Si el tuyo no está, <a href="/aportar">ayúdanos a leerlo</a>.' : ""}</p></details>
       <details><summary>¿Y el efectivo?${h.icon("chevron-down")}</summary><p>Se lo cuentas a Luca, por voz o escribiendo.</p></details>
       <details><summary>¿Cuánto cuesta?${h.icon("chevron-down")}</summary><p>Luca es gratis.</p></details>
       <details><summary>¿Qué pasa si cambio de celular o borro la app?${h.icon("chevron-down")}</summary><p>Con tu cuenta y tu código de recuperación, vuelve todo. Sin cuenta, tus datos viven solo en ese celular y se pierden si borras la app.</p></details>
-      <details><summary>¿Hay app para iPhone?${h.icon("chevron-down")}</summary><p>Todavía no. Luca sale primero en Android; iPhone viene después.</p></details>
+      <details><summary>¿Hay app para iPhone?${h.icon("chevron-down")}</summary><p>Todavía no. Luca sale primero en Android; iPhone viene después.</p></details>${CONTRIBUTIONS_LIVE ? `
+      <details><summary>¿Le falta algo a Luca?${h.icon("chevron-down")}</summary><p>Cuéntanos: <a href="/ideas">envíanos una idea</a>. La leemos nosotros, las personas que hacemos Luca.</p></details>` : ""}
     </div>
   </div>
 </section>
@@ -379,11 +380,11 @@ export function monthCss(): string {
 }
 
 export function footer(): string {
-  return `<footer class="site-footer"><div class="wrap"><span>Luca</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a><a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a><p class="disclaimer">Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.</p></div></footer>`;
+  return `<footer class="site-footer"><div class="wrap"><span>Luca</span><span>Sin cookies ni analítica</span><a href="/privacidad">Política de privacidad</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras de tu banco</a><a href="/ideas">Envíanos una idea</a>' : ""}<a href="mailto:soporte@luca.web-projects.app">soporte@luca.web-projects.app</a><p class="disclaimer">Luca no está afiliado a los bancos que muestra; sus marcas son de sus dueños.</p></div></footer>`;
 }
 
 /** Shell for the simple pages (privacy, waitlist results, 404). External CSS only. */
-export function simplePage(opts: { title: string; description: string; cssHref: string; body: string; noindex?: boolean }): string {
+export function simplePage(opts: { title: string; description: string; cssHref: string; body: string; noindex?: boolean; scripts?: string[] }): string {
   return `<!doctype html>
 <html lang="es-CO" data-theme="bosque">
 <head>
@@ -395,7 +396,7 @@ ${opts.noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta name="the
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${opts.cssHref}">
-</head>
+${(opts.scripts ?? []).map((s) => `<script src="${s}" type="module"></script>\n`).join("")}</head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header"><div class="wrap"><a class="wordmark" href="/" aria-label="Luca, inicio"><img src="/luca-reversed.svg" alt="luca." width="73" height="26"></a><div class="header-actions"><a class="btn btn-onbrand" href="/#avisame">Volver al inicio</a></div></div></header>

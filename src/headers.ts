@@ -3,7 +3,7 @@
  * generated `dist/_headers` file, the Worker's own responses from `withSecurityHeaders`.
  * The CSP allows only the site's own origin; inline <style>/<script> blocks are allowed by hash (computed at build).
  */
-export function contentSecurityPolicy(styleHashes: string[] = [], scriptHashes: string[] = []): string {
+export function contentSecurityPolicy(styleHashes: string[] = [], scriptHashes: string[] = [], apiOrigins: string[] = []): string {
   const q = (h: string) => `'${h}'`;
   return [
     "default-src 'none'",
@@ -11,8 +11,9 @@ export function contentSecurityPolicy(styleHashes: string[] = [], scriptHashes: 
     `style-src 'self'${styleHashes.map((h) => " " + q(h)).join("")}`,
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self'",
-    "form-action 'self'",
+    // Decision 0020: the /aportar form posts to Luca's API (only when those pages are built).
+    `connect-src 'self'${apiOrigins.map((o) => " " + o).join("")}`,
+    `form-action 'self'${apiOrigins.map((o) => " " + o).join("")}`,
     "manifest-src 'self'",
     "base-uri 'none'",
     "frame-ancestors 'none'",

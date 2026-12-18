@@ -274,6 +274,8 @@ html:not(.js) .js-only { display: none !important; }
 
 /* ---- Chapter 4: tour ---- */
 .tour { display: grid; gap: 56px; }
+/* Phones: the steps stack inside the <ol>, so the gap lives there (owner bug 2026-12-18: the next step's number touched the previous phone). */
+.tour-steps { display: grid; gap: 56px; }
 .tour-step { display: grid; gap: 20px; justify-items: center; text-align: center; }
 .tour-step .phone { width: min(280px, 72vw); }
 .tour-step h3 { font-size: 1.375rem; font-weight: 800; }
@@ -282,7 +284,7 @@ html:not(.js) .js-only { display: none !important; }
 .tour-phone { display: none; }
 @media (min-width: 960px) {
   .tour { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start; }
-  .tour-steps { padding-block: 40px 24vh; }
+  .tour-steps { padding-block: 40px 24vh; gap: 0; }
   .tour-step { min-height: 44vh; justify-items: start; text-align: left; align-content: start; border-left: 3px solid var(--color-border); padding: 8px 0 8px 20px; transition: border-color var(--motion-duration-base) var(--motion-ease-standard); }
   .tour-step .phone { display: none; }
   .js .tour-step.on { border-left-color: var(--color-primary-strong); }

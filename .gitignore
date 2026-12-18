@@ -3,3 +3,5 @@ dist/
 .wrangler/
 .test-dist/
 node_modules/
+.test-dist-aportar/
+.test-dist-aportar-closed/

@@ -14,8 +14,9 @@ import { gzipSync } from "node:zlib";
 import { build, transform } from "esbuild";
 import { contentSecurityPolicy, securityHeaders } from "../src/headers";
 import { indexPage, monthCss, simplePage } from "./page";
-import { BANKS, SCHEMES, SHOTS, type Bank } from "./site-data";
-import { privacyHtml } from "./markdown";
+import { BANKS, CONTRIB_API, CONTRIBUTIONS_LIVE, contributionsBuilt, SCHEMES, SHOTS, type Bank } from "./site-data";
+import { markdownToHtml, privacyHtml } from "./markdown";
+import { aportarBody, aportarResultBodies, ideasBody, ideasResultBodies } from "./aportar";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DESIGN = process.env.LUCA_DESIGN_DIR ?? join(SITE, "design");
@@ -90,10 +91,10 @@ const heroPreload = `<link rel="preload" as="image" type="image/avif" href="/img
 const html = indexPage({ icon, shot, bankImg }, { css, headScript, coreJs: coreFile, fontHref, heroPreload });
 writeFileSync(join(DIST, "index.html"), html);
 
-const page = (path: string, title: string, description: string, body: string, noindex = true) => {
+const page = (path: string, title: string, description: string, body: string, noindex = true, scripts: string[] = []) => {
   const file = join(DIST, path + ".html");
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, simplePage({ title, description, cssHref: cssFile, body, noindex }));
+  writeFileSync(file, simplePage({ title, description, cssHref: cssFile, body, noindex, scripts }));
 };
 const statusCard = (kind: "ok" | "error" | "warn", title: string, text: string) =>
   `<div class="card status-card"><h1>${title}</h1><div class="msg msg-${kind}">${icon(kind === "ok" ? "circle-check" : "info")}<span>${text}</span></div>` +
@@ -117,10 +118,37 @@ page("404", "No encontramos esta página · Luca", "Esta página no existe.",
 const policy = privacyHtml(read(join(DESIGN, "docs/launch/politica-de-privacidad.md")), process.env.LUCA_POLICY_PUBLISH === "1");
 page("privacidad", "Política de privacidad · Luca", "Cómo trata Luca tus datos personales, según la Ley 1581 de 2012.", `<article class="prose">${policy}</article>`, false);
 
+/* ---------- Aportar muestras + Envíanos una idea (decision 0020 §2, §8, §9) ----------
+ * One switch (owner, 2026-12-18): until policy 1.3 is approved and CONTRIBUTIONS_LIVE is on, none of these pages exist
+ * (they 404) and nothing links to them; the API refuses submissions while CONTRIBUTIONS_OPEN is unset.
+ * LUCA_CONTRIBUTIONS_PREVIEW=1 builds them noindex for local checks. */
+let aportarJs = "";
+let ideasJs = "";
+if (contributionsBuilt()) {
+  const hidden = !CONTRIBUTIONS_LIVE; // a preview build is never indexed
+  aportarJs = await bundle("web/js/aportar.ts");
+  const aportarFile = `/js/aportar-${hash(aportarJs)}.js`;
+  writeFileSync(join(DIST, aportarFile), aportarJs);
+  const r = aportarResultBodies(icon);
+  page("aportar", "Ayúdanos a leer tu banco · Luca", "Mándanos capturas de las alertas de tu banco para que Luca aprenda a leerlo.", aportarBody(icon), hidden, [aportarFile]);
+  page("aportar/gracias", "Gracias · Luca", "Recibimos tu muestra.", r.gracias);
+  page("aportar/revisa", "No pudimos recibir tu muestra · Luca", "Revisa los datos e inténtalo otra vez.", r.revisa, true, [aportarFile]);
+  const terms = read(join(DESIGN, "docs/launch/condiciones-aportes.md")).replace(/^>.*\n+/, "");
+  page("aportar/condiciones", "Condiciones para aportar muestras e ideas · Luca", "Qué pasa con las capturas e ideas que nos envías.", `<article class="prose">${markdownToHtml(terms)}</article>`, hidden);
+
+  ideasJs = await bundle("web/js/ideas.ts");
+  const ideasFile = `/js/ideas-${hash(ideasJs)}.js`;
+  writeFileSync(join(DIST, ideasFile), ideasJs);
+  const ir = ideasResultBodies(icon);
+  page("ideas", "Envíanos una idea · Luca", "¿Qué le falta a Luca? Cuéntanos tu idea.", ideasBody(icon), hidden, [ideasFile]);
+  page("ideas/gracias", "Gracias · Luca", "Recibimos tu idea.", ir.gracias);
+  page("ideas/revisa", "No pudimos recibir tu idea · Luca", "Revisa los datos e inténtalo otra vez.", ir.revisa, true, [ideasFile]);
+}
+
 writeFileSync(join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n");
 
 /* ---------- Security headers for the static assets ---------- */
-const csp = contentSecurityPolicy([b64sha(css)], [b64sha(headScript)]);
+const csp = contentSecurityPolicy([b64sha(css)], [b64sha(headScript)], contributionsBuilt() ? [new URL(CONTRIB_API).origin] : []);
 const headerLines = Object.entries({ ...securityHeaders(csp) }).map(([k, v]) => `  ${k}: ${v}`).join("\n");
 writeFileSync(join(DIST, "_headers"), `/*\n${headerLines}\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n`);
 
@@ -130,7 +158,9 @@ const report = {
   coreJs: { file: coreFile, bytes: coreJs.length, gzip: gz(coreJs) },
   tellJs: { file: tellFile, bytes: tellJs.length, gzip: gz(tellJs) },
   headScript: { bytes: headScript.length, gzip: gz(headScript) },
-  totalJsGzip: gz(coreJs) + gz(tellJs) + gz(headScript),
+  totalJsGzip: gz(coreJs) + gz(tellJs) + gz(headScript) + (aportarJs ? gz(aportarJs) : 0) + (ideasJs ? gz(ideasJs) : 0),
+  aportarJs: aportarJs ? { bytes: aportarJs.length, gzip: gz(aportarJs) } : null,
+  ideasJs: ideasJs ? { bytes: ideasJs.length, gzip: gz(ideasJs) } : null,
   css: { bytes: css.length, gzip: gz(css) },
   indexHtml: { bytes: html.length, gzip: gz(html) },
   schemes: SCHEMES.length, shots: SHOTS.length, banks: BANKS.length,

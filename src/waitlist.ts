@@ -3,7 +3,8 @@
  * Stores only email, created_at and consent_version. Works as a plain form post (303 to a static page) and with fetch
  * (`Accept: application/json` → JSON state). Duplicates and honeypot hits look exactly like a success.
  */
-export const CONSENT_VERSION = "1.2";
+// 1.3 = the policy with sample contributions and the admin panel (decision 0020); this branch publishes it.
+export const CONSENT_VERSION = "1.3";
 export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 export const MAX_BODY_BYTES = 4096;

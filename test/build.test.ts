@@ -81,6 +81,12 @@ describe("site build", () => {
     }
   });
 
+  it("shows the app version from the committed release.json in every footer (decision 0022)", () => {
+    const raw = JSON.parse(readFileSync(SITE + "release.json", "utf8")) as { release: { version: string } | null };
+    const label = raw.release ? `Luca ${raw.release.version} · versión de prueba` : "Luca";
+    for (const page of [index, privacy, read("/404.html")]) expect(page).toContain(`<footer class="site-footer"><div class="wrap"><span>${label}</span>`);
+  });
+
   it("makes only the verified claims", () => {
     const text = index.replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
     for (const s of ["Nequi SMS, correo, notificación", "Lulo Bank SMS, correo, notificación", "Davivienda SMS, correo", "AV Villas SMS", "Nu correo", "RappiCard correo", "Transfiya SMS"]) expect(text).toContain(s);

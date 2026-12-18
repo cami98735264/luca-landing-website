@@ -10,6 +10,7 @@ This is the public repo of the site (decision 0018, item 7), moved out of the pr
 | --- | --- |
 | `design/` | Git submodule of the **public** design repo `luca-inventory` (tokens, logos, rendered screens, privacy-policy draft) |
 | `web/` | Page CSS, browser scripts (`js/core.ts`; `js/pruebalo.ts` + `js/tell.ts` for `/pruebalo` only), Lucide icon nodes (`icons.json`, ISC) |
+| `release.json` | Last known app release for the footer (*Luca 0.7.412 · versión de prueba*, decision 0022): **generated** by luca-app's `node scripts/version/release.mjs docs`, never edited by hand. Publication builds ask `GET https://luca.api.web-projects.app/v1/version` first (5 s; `LUCA_VERSION_FETCH=0` skips) and use this file when the API can't answer; plain `pnpm build` and the tests use only this file |
 | `vendor/luca-tell.js` | Luca's reader (decision 0011), a **generated** bundle; see its header for the source commit |
 | `public/` | Committed static files: Plus Jakarta Sans subsets (OFL, `fonts/OFL.txt`), bank marks made from `design/`, the demo video (`video/`: MP4, WebM, poster, WebVTT captions, one still per step, `video.json`) made by luca-app `scripts/site-video` |
 | `scripts/` | `build.ts` (→ `dist/`), `page.ts` (markup), `markdown.ts` (privacy page), `site-data.ts` (content data), `images.ts`, `subset-fonts.sh`, `check-publish.ts` |

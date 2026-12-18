@@ -1,0 +1,4 @@
+{
+  "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
+  "release": null
+}

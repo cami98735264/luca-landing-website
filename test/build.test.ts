@@ -81,10 +81,12 @@ describe("site build", () => {
     for (const s of ["Nequi SMS, correo, notificación", "Lulo Bank SMS, correo, notificación", "Davivienda SMS, correo", "AV Villas SMS", "Nu correo", "RappiCard correo", "Transfiya SMS"]) expect(text).toContain(s);
     expect(text).toContain("Pronto: Bancolombia y DaviPlata.");
     expect(text).toContain("Luca es gratis.");
+    // Honest status: Gmail for everyone and SMS on Play still depend on Google (no store badge).
+    expect(text).toContain("necesita la verificación de Google");
     expect(text).toContain("Esto pasa en tu navegador. No se envía nada.");
     // Bancolombia/DaviPlata never appear as banks Luca reads today.
     expect(text).not.toMatch(/Bancolombia (SMS|correo|notificación)/);
-    for (const bad of [/App Store/i, /descargas/i, /\d[\d.]* usuarios/i, /\d+ ?%/, /anuncio/i, /publicidad/i, /testimonio/i, /Google Play/i]) expect(text).not.toMatch(bad);
+    for (const bad of [/App Store/i, /descargas/i, /\d[\d.]* usuarios/i, /\d+ ?%/, /anuncio/i, /publicidad/i, /testimonio/i, /(disponible en|desc[aá]rga\w* en|get it on) Google Play/i]) expect(text).not.toMatch(bad);
   });
 
   it("hides the responsable's name outside a publication build (the published policy carries the rest)", async () => {

@@ -49,21 +49,21 @@ function alertCards(h: Helpers): string {
 
 function sceneRows(h: Helpers): string {
   const row = (cls: string, img: string, v1: string, v2: string | null, amount: string, extra = "") =>
-    `<div class="pu-row ${cls}">${extra}${img}<div class="t">${v2 ? `<div class="v-stack"><span class="v v-1">${v1}</span><span class="v v-2">${v2}</span></div>` : v1}</div>${amount}</div>`;
+    `<div class="pu-row ${cls}"${cls === "r-a2" || cls === "r-c" ? ' aria-hidden="true"' : ""}>${extra}${img}<div class="t">${v2 ? `<div class="v-stack"><span class="v v-1" aria-hidden="true">${v1}</span><span class="v v-2">${v2}</span></div>` : v1}</div>${amount}</div>`;
   const img = (id: string) => h.bankImg(bank(id), 30);
   return [
     row("r-a", img("davivienda"),
-      `<b>Supermercado</b><span>Davivienda · SMS · 5:47 p. m.</span>`,
-      `<b>Supermercado</b><span>Davivienda · SMS y correo</span><span class="tag">Cuenta una vez</span>`,
+      `<b>Supermercado</b> <span>Davivienda · SMS · 5:47 p. m.</span>`,
+      `<b>Supermercado</b> <span>Davivienda · SMS y correo</span> <span class="tag">Cuenta una vez</span>`,
       `<span class="amount">−$180.000</span>`, `<span class="pulse" aria-hidden="true"></span>`),
-    row("r-a2", img("davivienda"), `<b>Supermercado</b><span>Davivienda · correo · 5:48 p. m.</span>`, null, `<span class="amount">−$180.000</span>`),
+    row("r-a2", img("davivienda"), `<b>Supermercado</b> <span>Davivienda · correo · 5:48 p. m.</span>`, null, `<span class="amount">−$180.000</span>`),
     row("r-b", img("lulo"),
-      `<b>A Banco Davivienda</b><span>Lulo Bank · notificación</span>`,
-      `<b>Pago RappiCard</b><span>Lulo Bank → RappiCard</span><span class="tag">Entre tus cuentas</span>`,
+      `<b>A Banco Davivienda</b> <span>Lulo Bank · notificación</span>`,
+      `<b>Pago RappiCard</b> <span>Lulo Bank → RappiCard</span> <span class="tag">Entre tus cuentas</span>`,
       `<span class="amount transfer">⇄ $265.000</span>`),
-    row("r-c", img("rappicard"), `<b>Pago recibido</b><span>RappiCard · correo</span>`, null, `<span class="amount transfer">$265.000</span>`),
-    row("r-e", img("nequi"), `<b>Rappi</b><span>Nequi · SMS · 1:24 p. m.</span>`, null, `<span class="amount">−$42.900</span>`),
-    row("r-f", img("nequi"), `<b>Bre-B de Camila</b><span>Nequi · notificación</span>`, null, `<span class="amount income">+$45.000</span>`),
+    row("r-c", img("rappicard"), `<b>Pago recibido</b> <span>RappiCard · correo</span>`, null, `<span class="amount transfer">$265.000</span>`),
+    row("r-e", img("nequi"), `<b>Rappi</b> <span>Nequi · SMS · 1:24 p. m.</span>`, null, `<span class="amount">−$42.900</span>`),
+    row("r-f", img("nequi"), `<b>Bre-B de Camila</b> <span>Nequi · notificación</span>`, null, `<span class="amount income">+$45.000</span>`),
   ].join("\n");
 }
 
@@ -174,7 +174,7 @@ ${alertCards(h)}
       <div class="scene-phone" aria-hidden="true">
         <div class="phone"><div class="phone-ui" data-scene data-step="4">
           <div class="pu-head"><p class="h3">Movimientos</p></div>
-          <div class="pu-reject"><span><b>Lulo Bank · correo</b> · <s>Compra rechazada en TIENDA EN LÍNEA por $71.500</s></span><span class="tag">No cuenta</span></div>
+          <div class="pu-reject"><span><b>Lulo Bank · correo</b> · <s>Compra rechazada en TIENDA EN LÍNEA por $71.500</s></span> <span class="tag">No cuenta</span></div>
           <p class="pu-group">Hoy</p>
           <div class="pu-list">
 ${sceneRows(h)}
@@ -182,7 +182,7 @@ ${sceneRows(h)}
         </div></div>
       </div>
       <ol class="steps">
-        <li class="step" data-step-for="1"><h3 class="h3">Llegan las alertas.</h3><p>Cada alerta se vuelve un movimiento, con su banco, su monto y su hora.</p></li>
+        <li class="step" data-step-for="1"><h3 class="h3">Llegan las alertas.</h3><p>La compra de $180.000 en Davivienda llega dos veces: por SMS y por correo.</p></li>
         <li class="step" data-step-for="2"><h3 class="h3">El mismo gasto por SMS y por correo cuenta una vez.</h3><p>La compra de $180.000 en Davivienda llegó dos veces; en tu lista aparece una.</p></li>
         <li class="step" data-step-for="3"><h3 class="h3">Pagar tu tarjeta desde Lulo no es un gasto.</h3><p>El pago a tu RappiCard queda como <em>Entre tus cuentas</em> (⇄). La primera vez Luca te pregunta; después lo une solo.</p></li>
         <li class="step" data-step-for="4"><h3 class="h3">Una alerta de compra rechazada no cuenta.</h3><p>Si el banco dice rechazada, Luca no la suma.</p></li>
@@ -282,7 +282,7 @@ ${monthBars()}
   <div class="wrap">
     <div class="section-head rv">
       <p class="eyebrow">Confianza</p>
-      <h2 class="h2" id="confianza-titulo">Tu plata no se mueve. Tus datos no se van.</h2>
+      <h2 class="h2" id="confianza-titulo">Tu plata no se mueve. Tus movimientos solo los ves tú.</h2>
     </div>
     <ol class="flow" aria-label="Qué pasa con una alerta">
       <li>${h.icon("smartphone")}La alerta llega a tu celular</li>
@@ -331,6 +331,7 @@ ${channelsRows}
         <p><strong>Saldos desde tus extractos:</strong> Davivienda, Nequi, Nu, RappiCard, RappiCuenta, AV Villas y Global66.</p>
         <p><strong>Pronto:</strong> Bancolombia y DaviPlata.</p>
         <p><strong>Lo que viene:</strong> Play Store, más bancos y, después, iPhone. Sin fechas todavía.</p>
+        <p><strong>Antes de abrir a todos:</strong> leer Gmail para cualquier persona necesita la verificación de Google; por ahora funciona solo para quienes invitamos. Leer SMS desde la Play Store necesita la aprobación de Google Play.</p>
         <figure class="founder">
           <blockquote><p>Hice Luca porque quería saber en qué se me iba la plata sin anotar cada gasto. Las alertas del banco ya me lo decían, pero regadas entre el SMS, el correo y el celular. Y no quería darle la clave de mi banco a ninguna app para verlo todo junto. Luca lee esas alertas en tu celular y te lo muestra en un solo lugar.</p></blockquote>
           <figcaption>— Cristián, quien hace Luca</figcaption>

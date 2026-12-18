@@ -3,7 +3,7 @@
  * Stores only email, created_at and consent_version. Works as a plain form post (303 to a static page) and with fetch
  * (`Accept: application/json` → JSON state). Duplicates and honeypot hits look exactly like a success.
  */
-export const CONSENT_VERSION = "2026-12-18";
+export const CONSENT_VERSION = "1.1";
 export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 export const MAX_BODY_BYTES = 4096;

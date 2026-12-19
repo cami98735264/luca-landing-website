@@ -1,10 +1,10 @@
 {
   "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
   "release": {
-    "version": "0.7.2",
-    "build": 2,
-    "commit": "4cf41b7",
-    "releasedAt": "2026-12-18T23:02:31.822Z",
+    "version": "0.7.3",
+    "build": 3,
+    "commit": "afaeaf6",
+    "releasedAt": "2026-12-19T07:03:43.122Z",
     "notes": null,
     "minSupportedBuild": null
   }

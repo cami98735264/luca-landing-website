@@ -1,11 +1,11 @@
 {
   "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
   "release": {
-    "version": "0.7.4",
-    "build": 4,
-    "commit": "2a8c074",
-    "releasedAt": "2026-12-19T23:06:41.602Z",
-    "notes": "Ya no se cuenta dos veces la misma plata cuando un aviso llega por dos lados o Luca lo vuelve a leer; los repetidos pasan a Movimientos que quitaste como «Repetido». Los ingresos que Luca deduce llevan el nombre de quien envía.",
+    "version": "0.7.5",
+    "build": 5,
+    "commit": "6e434dc",
+    "releasedAt": "2026-12-20T18:17:48.393Z",
+    "notes": "Movimientos ya no muestra una lista vieja: si no puede recargar, te lo dice. Los correos de Nequi donde la plata viene de tu propio nombre se guardan como transferencia entre tus cuentas, no como ingreso.",
     "minSupportedBuild": null
   }
 }

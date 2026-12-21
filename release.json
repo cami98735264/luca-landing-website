@@ -1,11 +1,11 @@
 {
   "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
   "release": {
-    "version": "0.7.6",
-    "build": 6,
-    "commit": "2c527a9",
-    "releasedAt": "2026-12-21T05:10:04.867Z",
-    "notes": "Luca lee las compras de RappiCard en la notificación de Rappi y recupera avisos que no alcanzó a ver. Nuevo: Lo último que Luca vio, en Notificaciones. Si cierras sesión, Luca te pide volver a conectar tu correo.",
+    "version": "0.7.7",
+    "build": 7,
+    "commit": "3ac9a41",
+    "releasedAt": "2026-12-21T14:58:08.271Z",
+    "notes": "Si cierras sesión y vuelves a entrar, Luca retoma la lectura de tus SMS y notificaciones, o te pide activarla una sola vez. Un solo aviso en Inicio para reconectar correo, notificaciones y SMS.",
     "minSupportedBuild": null
   }
 }

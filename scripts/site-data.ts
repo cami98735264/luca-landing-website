@@ -41,7 +41,7 @@ export const BANKS: Bank[] = [
   { id: "nequi", name: "Nequi", file: "nequi.png", channels: ["SMS", "correo", "notificación"], account: { name: "Nequi", kind: "wallet", institution: "nequi" } },
   { id: "davivienda", name: "Davivienda", file: "davivienda.png", channels: ["SMS", "correo"], account: { name: "Davivienda", kind: "savings", institution: "davivienda" } },
   { id: "nu", name: "Nu", file: "nu.png", channels: ["correo"], account: { name: "Tarjeta Nu", kind: "credit_card", institution: "nu" } },
-  { id: "rappicard", name: "RappiCard", file: "rappicard.png", channels: ["correo"], account: { name: "RappiCard", kind: "credit_card", institution: "rappicard" } },
+  { id: "rappicard", name: "RappiCard", file: "rappicard.png", channels: ["correo", "notificación"], account: { name: "RappiCard", kind: "credit_card", institution: "rappicard" } },
   { id: "avvillas", name: "AV Villas", file: "av-villas.jpg", channels: ["SMS"], account: { name: "AV Villas", kind: "savings", institution: "avvillas" } },
   { id: "lulo", name: "Lulo Bank", file: "lulo-bank.png", channels: ["SMS", "correo", "notificación"], account: { name: "Lulo Bank", kind: "savings", institution: "lulo" } },
   { id: "transfiya", name: "Transfiya", file: "transfiya.png", channels: ["SMS"], account: null },

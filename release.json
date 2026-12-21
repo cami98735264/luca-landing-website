@@ -1,11 +1,11 @@
 {
   "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
   "release": {
-    "version": "0.7.5",
-    "build": 5,
-    "commit": "6e434dc",
-    "releasedAt": "2026-12-20T18:17:48.393Z",
-    "notes": "Movimientos ya no muestra una lista vieja: si no puede recargar, te lo dice. Los correos de Nequi donde la plata viene de tu propio nombre se guardan como transferencia entre tus cuentas, no como ingreso.",
+    "version": "0.7.6",
+    "build": 6,
+    "commit": "2c527a9",
+    "releasedAt": "2026-12-21T05:10:04.867Z",
+    "notes": "Luca lee las compras de RappiCard en la notificación de Rappi y recupera avisos que no alcanzó a ver. Nuevo: Lo último que Luca vio, en Notificaciones. Si cierras sesión, Luca te pide volver a conectar tu correo.",
     "minSupportedBuild": null
   }
 }

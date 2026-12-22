@@ -1,6 +1,6 @@
 # Luca public site (`luca.web-projects.app`)
 
-The landing page and its waitlist (v2 2026-12-18: a 50 s video of the real app in the hero, one idea per section; v1 "El punto" is what is live until the owner approves v2). Design, copy, motion and every claim: `design/docs/site/landing-page.md`; decision `design/docs/decisions/0018-public-site-and-waitlist.md`. **Live since 2026-12-18.** Every push to `main` deploys through Cloudflare Workers Builds once the owner links this repo (until then the agent deploys with `pnpm run deploy`).
+The landing page and its waitlist (v2 2026-12-18: a 50 s video of the real app in the hero, one idea per section). Design, copy, motion and every claim: `design/docs/site/landing-page.md`; decision `design/docs/decisions/0018-public-site-and-waitlist.md`. **Live since 2026-12-18.** Every push to `main` publishes the site.
 
 This is the public repo of the site (decision 0018, item 7), moved out of the private app repo `luca-app` (`apps/site`). Nothing secret is in any file; the D1 database id is not a secret, and `RATE_LIMIT_SECRET` lives only on the Worker.
 
@@ -8,7 +8,7 @@ This is the public repo of the site (decision 0018, item 7), moved out of the pr
 
 | Path | What |
 | --- | --- |
-| `design/` | Git submodule of the **public** design repo `luca-inventory` (tokens, logos, rendered screens, privacy-policy draft) |
+| `design/` | Git submodule of the **public** design repo `luca-inventory` (tokens, logos, rendered screens, privacy policy, account-deletion page) |
 | `web/` | Page CSS, browser scripts (`js/core.ts`; `js/pruebalo.ts` + `js/tell.ts` for `/pruebalo` only), Lucide icon nodes (`icons.json`, ISC) |
 | `release.json` | Last known app release for the footer (*Luca 0.7.412 · versión de prueba*, decision 0022): **generated** by luca-app's `node scripts/version/release.mjs docs`, never edited by hand. Publication builds ask `GET https://luca.api.web-projects.app/v1/version` first (5 s; `LUCA_VERSION_FETCH=0` skips) and use this file when the API can't answer; plain `pnpm build` and the tests use only this file |
 | `vendor/luca-tell.js` | Luca's reader (decision 0011), a **generated** bundle; see its header for the source commit |

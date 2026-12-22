@@ -26,7 +26,7 @@ function signed(d: TellDraft): { text: string; cls: string } {
   }
 }
 
-function applyAnswer(d: TellDraft, q: DraftQuestion, value: string): TellDraft {
+export function applyAnswer(d: TellDraft, q: DraftQuestion, value: string): TellDraft {
   const rest = d.questions.filter((x) => x !== q);
   switch (q.field) {
     case "amount": return { ...d, amountCents: Number(value) || null, questions: rest };

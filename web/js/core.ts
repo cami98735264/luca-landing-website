@@ -1,6 +1,6 @@
 /**
- * Core script of the public site (decision 0018; v2 2026-12-18): light/dark, the demo video (play button, step buttons,
- * the step playing), the magnetic button, the reveal fallback and the waitlist enhancement. Nothing is stored: state
+ * Core script of the public site (decision 0018; v2 2026-12-18): light/dark, the interactive demo (loaded on tap) with the video as
+ * its fallback, the magnetic button, the reveal fallback and the waitlist enhancement. Nothing is stored: state
  * lives in memory only. Without this script the page is complete (native video controls, plain form posts).
  */
 const doc = document.documentElement;
@@ -30,15 +30,21 @@ function initMode() {
   });
 }
 
-/* ---------- The demo video: never autoplays; poster + play, step buttons, the step playing (M5) ---------- */
+/* ---------- The hero: opens the interactive demo (web/js/demo/, loaded on the first tap); if it fails, the video plays ---------- */
 function initVideo() {
   const v = $<HTMLVideoElement>("#demo-video");
   if (!v) return;
-  const play = $<HTMLButtonElement>("[data-play]");
+  const fig = $("[data-demo]")!;
+  const openers = $$<HTMLButtonElement>("[data-abre]");
   const steps = $$<HTMLElement>("#pasos [data-step]");
   // The big button replaces the native controls until the first play (no-JS visitors keep the native ones).
   v.controls = false;
-  const reveal = () => { v.controls = true; play?.setAttribute("hidden", ""); };
+  const reveal = () => {
+    v.controls = true;
+    openers.forEach((b) => { b.hidden = true; });
+    $("[data-pie-demo]")!.hidden = true;
+    $("[data-pie-video]")!.classList.remove("no-js-only");
+  };
   const start = (at?: number) => {
     reveal();
     if (at !== undefined) {
@@ -47,14 +53,24 @@ function initVideo() {
     }
     void v.play().catch(() => { /* the native controls stay */ });
   };
-  play?.addEventListener("click", () => start());
+  type Demo = { open: (manifest: string, from: HTMLElement, step?: number, tapped?: boolean) => Promise<void> };
+  const load = () => import(fig.dataset.demo!) as Promise<Demo>;
+  let failed = false;
+  const open = async (from: HTMLButtonElement, step: number, tapped: boolean, otherwise: () => void) => {
+    if (failed) { otherwise(); return; }
+    if (from.getAttribute("aria-busy") === "true") return;
+    from.setAttribute("aria-busy", "true");
+    try { await (await load()).open(fig.dataset.manifiesto!, from, step, tapped); } catch { failed = true; otherwise(); }
+    from.removeAttribute("aria-busy");
+  };
+  for (const b of openers) b.addEventListener("click", () => void open(b, -1, b.dataset.abre === "aviso", () => start()));
   v.addEventListener("play", reveal);
   for (const b of $$<HTMLButtonElement>("[data-seek]")) {
-    b.addEventListener("click", () => {
+    b.addEventListener("click", () => void open(b, Number(b.closest<HTMLElement>("[data-step]")!.dataset.step) - 1, false, () => {
       start(Number(b.dataset.seek));
       v.scrollIntoView({ block: "center", behavior: reduced.matches ? "auto" : "smooth" });
       v.focus({ preventScroll: true });
-    });
+    }));
   }
   // The captions are burned into the frames; the track stays hidden (never shown twice) and its cues mark the step.
   const track = v.textTracks[0];

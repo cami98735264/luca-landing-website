@@ -6,16 +6,21 @@
   "scripts": {
     "build": "tsx scripts/build.ts",
     "images": "tsx scripts/images.ts",
+    "demo:revisado": "tsx scripts/demo-revisado.ts",
+    "voz": "tsx scripts/voz.ts",
     "dev": "tsx scripts/build.ts && wrangler d1 migrations apply luca-site --local && wrangler dev --local",
     "check:publish": "tsx scripts/check-publish.ts",
     "build:publish": "LUCA_POLICY_PUBLISH=1 tsx scripts/build.ts && tsx scripts/check-publish.ts",
     "deploy": "LUCA_POLICY_PUBLISH=1 tsx scripts/build.ts && tsx scripts/check-publish.ts && wrangler deploy",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json && tsc -p tsconfig.demo.json",
     "test": "vitest run"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261211.1",
+    "@types/node": "^22.20.8",
     "esbuild": "^0.28.2",
+    "linkedom": "~0.18.15",
+    "lucide": "0.468.0",
     "sharp": "^0.35.5",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",

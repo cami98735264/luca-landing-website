@@ -1,0 +1,160 @@
+{
+  "$comment": "What the site's demo leaves out of the design prototype, and why (design/docs/site/landing-page.md §1 and §8). Everything else in design/screens is published as it is. `exclude`: a path covers its sub-screens, `states` narrows it; a tap that led there shows the notice. `drop`: one row of a published screen. `never`: words no published state may show; the build fails and says where. It also fails when an entry matches nothing any more.",
+  "notice": "Esta parte no está en la demo.",
+  "never": [
+    "bancolombia",
+    "daviplata",
+    "iphone",
+    "\\bios\\b",
+    "app store",
+    "play store",
+    "google play",
+    "reenv[ií]o a luca",
+    "alertas\\.web-projects",
+    "openrouter|openai|gemini|claude",
+    "apple",
+    "inteligencia artificial"
+  ],
+  "exclude": [
+    {
+      "screen": "01-bienvenida/elegir-cuenta/conectar-fuentes",
+      "states": [
+        "ios"
+      ],
+      "why": "iPhone: no app yet"
+    },
+    {
+      "screen": "01-bienvenida/elegir-cuenta/conectar-fuentes/atajo-iphone",
+      "why": "iPhone: no app yet"
+    },
+    {
+      "screen": "01-bienvenida/elegir-cuenta/conectar-fuentes/conectar-correo/otro-correo",
+      "why": "Alert forwarding is designed, not built"
+    },
+    {
+      "screen": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "states": [
+        "reenvio",
+        "reenvio-desactivada"
+      ],
+      "why": "Alert forwarding is designed, not built"
+    },
+    {
+      "screen": "06-perfil/inteligencia-artificial",
+      "why": "The site never claims AI on the phone or in the cloud"
+    },
+    {
+      "screen": "04-cuentale",
+      "states": [
+        "entendiendo-ia"
+      ],
+      "why": "The site never claims AI on the phone or in the cloud"
+    },
+    {
+      "screen": "04-cuentale/revision",
+      "states": [
+        "proveedor-fallo"
+      ],
+      "why": "The site never claims AI on the phone or in the cloud"
+    },
+    {
+      "screen": "06-perfil",
+      "states": [
+        "responsable"
+      ],
+      "why": "Internal tools of Luca's team"
+    },
+    {
+      "screen": "06-perfil/administracion",
+      "why": "Internal tools of Luca's team"
+    },
+    {
+      "screen": "06-perfil/ideas-recibidas",
+      "why": "Internal tools of Luca's team"
+    },
+    {
+      "screen": "06-perfil/muestras-recibidas",
+      "why": "Internal tools of Luca's team"
+    },
+    {
+      "screen": "02-inicio/por-revisar",
+      "states": [
+        "formato-nuevo",
+        "formato-repetido",
+        "formato-aprendido",
+        "formato-ambiguo"
+      ],
+      "why": "Alerts whose format Luca doesn't know, from banks it doesn't read yet"
+    },
+    {
+      "screen": "03-movimientos/detalle-movimiento/editar-movimiento",
+      "states": [
+        "guardado-por-formato"
+      ],
+      "why": "Alerts whose format Luca doesn't know, from banks it doesn't read yet"
+    },
+    {
+      "screen": "06-perfil/lo-que-luca-aprendio",
+      "states": [
+        "formatos"
+      ],
+      "why": "Alerts whose format Luca doesn't know, from banks it doesn't read yet"
+    },
+    {
+      "screen": "06-perfil/lo-que-luca-aprendio/alertas-ignoradas",
+      "states": [
+        "default"
+      ],
+      "why": "Alerts whose format Luca doesn't know, from banks it doesn't read yet"
+    },
+    {
+      "screen": "06-perfil/cuentas-y-fuentes/detalle-fuente",
+      "states": [
+        "notificaciones",
+        "lectura-constante",
+        "lectura-constante-sin-iniciar"
+      ],
+      "why": "Lists apps of banks Luca doesn't read yet"
+    },
+    {
+      "screen": "06-perfil/aportar",
+      "states": [
+        "elegir-banco"
+      ],
+      "why": "Lists banks Luca doesn't read yet"
+    },
+    {
+      "screen": "01-bienvenida/elegir-cuenta/conectar-fuentes/permiso-notificaciones",
+      "states": [
+        "denegado"
+      ],
+      "why": "Talks about installing outside the Play Store"
+    }
+  ],
+  "drop": [
+    {
+      "screen": "06-perfil/cuentas-y-fuentes",
+      "selector": ".mi",
+      "text": "^Reenvío a Luca",
+      "why": "Alert forwarding is designed, not built"
+    },
+    {
+      "screen": "06-perfil",
+      "selector": ".mi",
+      "text": "^Inteligencia artificial",
+      "why": "The site never claims AI on the phone or in the cloud"
+    },
+    {
+      "screen": "01-bienvenida/elegir-cuenta",
+      "selector": "button",
+      "text": "^Continuar con Apple$",
+      "why": "Android v1 has no Apple sign-in (decision A3)"
+    },
+    {
+      "screen": "06-perfil/cuenta/respaldar",
+      "selector": "button",
+      "text": "^Continuar con Apple$",
+      "why": "Android v1 has no Apple sign-in (decision A3)"
+    }
+  ]
+}

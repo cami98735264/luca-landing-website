@@ -1,0 +1,84 @@
+{
+  "voice": {
+    "name": "es-CO-SalomeNeural (edge-tts)",
+    "license": "placeholder, not licensed for publishing",
+    "placeholder": true
+  },
+  "lines": {
+    "aviso": {
+      "text": "f3e2139b9ebaea07",
+      "audio": "811c368be5008b03",
+      "seconds": 10.57
+    },
+    "guardado": {
+      "text": "5e829e6ce5fc97db",
+      "audio": "121acea7d45249fc",
+      "seconds": 10.21
+    },
+    "correo": {
+      "text": "7bfba9e6fe35a7d4",
+      "audio": "b80bd333391034c4",
+      "seconds": 9.32
+    },
+    "lista": {
+      "text": "47a16c61360412db",
+      "audio": "d5af2384c377cd30",
+      "seconds": 9.69
+    },
+    "escribir": {
+      "text": "c8f05618f768c934",
+      "audio": "bdd0eb4c42b0bc37",
+      "seconds": 8.68
+    },
+    "revisar": {
+      "text": "403ad523be896f78",
+      "audio": "0af1135249104e17",
+      "seconds": 6.41
+    },
+    "listo": {
+      "text": "4bf743b500b8a64e",
+      "audio": "f8f57d8b62640992",
+      "seconds": 6.75
+    },
+    "movimientos": {
+      "text": "95f815c2ad295711",
+      "audio": "125990e110e0af2b",
+      "seconds": 7.46
+    },
+    "por-revisar": {
+      "text": "3eb51ddcca859abb",
+      "audio": "459d250ec27f5f33",
+      "seconds": 9.92
+    },
+    "pregunta": {
+      "text": "fd2919eba47e65fb",
+      "audio": "3d3efee7523e1498",
+      "seconds": 6.78
+    },
+    "categoria": {
+      "text": "3deaff42f9745655",
+      "audio": "ef7951bfcbdcc4ae",
+      "seconds": 9.01
+    },
+    "al-dia": {
+      "text": "de98efb7a8a415df",
+      "audio": "3c2f703e17157519",
+      "seconds": 5.97
+    },
+    "saldo": {
+      "text": "ce28c078a64ba895",
+      "audio": "c3d5d50bd4350095",
+      "seconds": 10.98
+    },
+    "estadisticas": {
+      "text": "ebc08be6503d8fc2",
+      "audio": "0f0a5e2bd7eabb45",
+      "seconds": 8.04
+    },
+    "presupuesto": {
+      "text": "907e69c5aa75c2fd",
+      "audio": "b755da9b5a5f0201",
+      "seconds": 12.96
+    }
+  }
+}

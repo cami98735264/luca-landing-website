@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CONSENT_VERSION } from "../src/waitlist";
+import { voiceProblems } from "./voz";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const problems: string[] = [];
@@ -27,6 +28,8 @@ const version = /Versión:<\/strong> ([\d.]+)/.exec(policy)?.[1];
 if (version !== CONSENT_VERSION) problems.push(`the page shows policy ${version}, CONSENT_VERSION is ${CONSENT_VERSION}`);
 const toml = readFileSync(join(SITE, "wrangler.toml"), "utf8");
 if (/database_id = "0{8}-0{4}-0{4}-0{4}-0{12}"/.test(toml)) problems.push("wrangler.toml: luca-site database_id is still the placeholder");
+// The demo's narration: every line recorded, and by a voice we may publish.
+problems.push(...voiceProblems(undefined, true));
 if (problems.length) {
   console.error("Not ready to publish:\n- " + problems.join("\n- "));
   process.exit(1);

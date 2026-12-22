@@ -148,6 +148,15 @@ html:not(.js) .js-only { display: none !important; }
   border: 0; border-radius: var(--rounded-full); background: var(--color-primary-strong); color: var(--color-on-primary); font-weight: 800; font-size: 1rem; cursor: pointer; white-space: nowrap;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); transition: transform var(--motion-duration-instant) var(--motion-ease-standard); }
 .play:active { transform: translate(-50%, -50%) scale(var(--motion-scale-press)); }
+.play[aria-busy="true"], .hero-aviso[aria-busy="true"] { opacity: 0.75; }
+/* The first alert of the demo drops in on the hero's phone; tapping it is the tour's first step. */
+.hero-aviso { position: absolute; left: 10px; right: 10px; top: 14px; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; border: 0; border-radius: var(--rounded-lg); background: var(--color-surface); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.35; text-align: left; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); cursor: pointer; animation: aviso-baja var(--motion-duration-base) var(--motion-ease-enter) calc(var(--motion-duration-slow) * 2) backwards; }
+.hero-aviso img { flex: none; border-radius: 9px; }
+.hero-aviso strong { display: block; }
+.hero-aviso:active { transform: scale(var(--motion-scale-press)); }
+.hero-aviso:focus-visible { outline: 3px solid var(--color-on-brand-deep); outline-offset: 2px; }
+@keyframes aviso-baja { from { transform: translateY(-140%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-aviso { animation: none; } }
 .play svg { width: 22px; height: 22px; fill: currentColor; }
 .play:focus-visible { outline: 3px solid var(--color-on-brand-deep); outline-offset: 3px; }
 .demo figcaption { font-size: 0.8125rem; line-height: 1.4; text-align: center; color: var(--color-on-brand-deep-muted); max-width: 30ch; }

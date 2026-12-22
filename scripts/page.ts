@@ -21,7 +21,6 @@ export type VideoMeta = {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bank = (id: string) => BANKS.find((b) => b.id === id)!;
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
 
 export function waitlistForm(id: string, h: Helpers, onBrand = true): string {
   return `<form class="wl" id="${id}" action="/avisame" method="post" data-wl>
@@ -41,9 +40,11 @@ export function waitlistForm(id: string, h: Helpers, onBrand = true): string {
 const NAV = `<a href="#como-funciona">Cómo funciona</a><a href="#bancos">Bancos</a><a href="#privacidad">Privacidad</a><a href="#preguntas">Preguntas</a>${CONTRIBUTIONS_LIVE ? '<a href="/aportar">Aporta muestras</a>' : ""}`;
 
 /** The demo video (real app footage, luca-app scripts/site-video): poster + play, never autoplays, captions burned in + VTT. */
-function demoVideo(h: Helpers, v: VideoMeta): string {
+export type DemoOpen = { js: string; manifest: string; aviso: { title: string; text: string } };
+/** The hero's phone. With JS it opens the interactive demo (web/js/demo/); the video is what plays without JS or if that fails. */
+function demoVideo(h: Helpers, v: VideoMeta, d: DemoOpen): string {
   const secs = Math.round(v.duration);
-  return `<figure class="demo" aria-labelledby="video-titulo">
+  return `<figure class="demo" aria-labelledby="video-titulo" data-demo="${d.js}" data-manifiesto="${d.manifest}">
   <div class="demo-frame">
     <video id="demo-video" controls preload="none" playsinline width="${v.width}" height="${v.height}" poster="/video/${v.poster}" aria-describedby="pasos">
       <source src="/video/${v.webm.file}" type='video/webm; codecs="vp9"'>
@@ -51,20 +52,21 @@ function demoVideo(h: Helpers, v: VideoMeta): string {
       <track kind="captions" srclang="es" label="Español" src="/video/${v.vtt}">
       <p>Tu navegador no reproduce el video. <a href="/video/${v.mp4.file}">Descárgalo (MP4)</a>.</p>
     </video>
-    <button type="button" class="play js-only" data-play aria-label="Ver el video: así funciona Luca, ${secs} segundos">${h.icon("play")}<span>Ver cómo funciona · ${secs} s</span></button>
+    <button type="button" class="hero-aviso js-only" data-abre="aviso"><img src="/favicon.svg" width="36" height="36" alt=""><span><strong>${esc(d.aviso.title)}</strong> ${esc(d.aviso.text)}</span></button>
+    <button type="button" class="play js-only" data-abre="inicio">${h.icon("play")}<span>Prueba Luca aquí</span></button>
   </div>
-  <figcaption id="video-titulo">Así funciona Luca: la app real, ${secs} segundos, con subtítulos y sin sonido.</figcaption>
+  <figcaption id="video-titulo"><span class="js-only" data-pie-demo>Demo interactiva: tocas y Luca responde. Con datos de ejemplo.</span><span class="no-js-only" data-pie-video>Así funciona Luca: la app real, ${secs} segundos, con subtítulos y sin sonido.</span></figcaption>
 </figure>`;
 }
 
-export function indexPage(h: Helpers, opts: { css: string; headScript: string; coreJs: string; video: VideoMeta }): string {
+export function indexPage(h: Helpers, opts: { css: string; headScript: string; coreJs: string; video: VideoMeta; demo: DemoOpen }): string {
   const v = opts.video;
   const starts = new Map(v.steps.map((s) => [s.step, s.start]));
   const channelsRows = BANKS.filter((b) => !b.pronto).map((b) => `<tr><td><span class="bank-cell">${b.file ? h.bankImg(b, 28) : '<span class="noimg" aria-hidden="true"></span>'}${esc(b.name)}</span></td><td>${b.channels.join(", ")}</td></tr>`).join("\n");
   const steps = STEPS.map((s) => {
     const t = starts.get(s.step);
     if (t === undefined) throw new Error(`video.json has no step ${s.step}`);
-    return `<li class="step" data-step="${s.step}"><div><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.text)}</p></div><button type="button" class="seek js-only" data-seek="${t}" aria-label="Ver el paso ${s.step} en el video (${clock(t)})">${h.icon("play")}${clock(t)}</button></li>`;
+    return `<li class="step" data-step="${s.step}"><div><h3 class="h3">${esc(s.title)}</h3><p>${esc(s.text)}</p></div><button type="button" class="seek js-only" data-seek="${t}" aria-label="Probar el paso ${s.step} en la demo">${h.icon("play")}Pruébalo</button></li>`;
   }).join("\n");
   const stills = v.steps.map((s) => `<li><img src="/video/${s.still}" width="${v.stillSize.width}" height="${v.stillSize.height}" alt="Paso ${s.step} del video: ${esc(s.captions.join(" "))}" loading="lazy" decoding="async"></li>`).join("");
   const extras = EXTRAS.map((e) => `<li>${h.icon(e.icon)}<span>${esc(e.text)}</span></li>`).join("\n");
@@ -75,7 +77,7 @@ export function indexPage(h: Helpers, opts: { css: string; headScript: string; c
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Luca · Tus gastos se anotan solos</title>
-<meta name="description" content="Luca lee en tu celular Android las alertas de Nequi, Davivienda, Nu y otros bancos, y anota cada movimiento por ti. Gratis y sin claves de tu banco. Mira el video de 50 segundos.">
+<meta name="description" content="Luca lee en tu celular Android las alertas de Nequi, Davivienda, Nu y otros bancos, y anota cada movimiento por ti. Gratis y sin claves de tu banco. Prueba la demo aquí mismo.">
 <meta name="theme-color" content="#0F3B28">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -116,7 +118,7 @@ ${["400Regular", "500Medium", "700Bold", "800ExtraBold"].map((w) => `<link rel="
       ${waitlistForm("avisame", h)}
     </div>
     <div class="hero-visual" id="video">
-      ${demoVideo(h, v)}
+      ${demoVideo(h, v, opts.demo)}
     </div>
   </div>
 </section>

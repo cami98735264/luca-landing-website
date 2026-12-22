@@ -5,6 +5,7 @@
  *               video (public/video/, made by luca-app scripts/site-video)
  *   vendor/   — Luca's reader, generated from luca-app (see the header of vendor/luca-tell.js)
  *   web/      — CSS, browser scripts, icons
+ *   web/demo/ — the interactive demo's tour and what it leaves out; its screens are generated from design/ (scripts/demo.ts)
  * Output: index.html with inlined CSS, simple pages (pruebalo, privacidad, eliminar-cuenta, gracias, avisame/*, 404), hashed JS/CSS, _headers.
  */
 import { createHash } from "node:crypto";
@@ -19,6 +20,9 @@ import { BANKS, CONTRIB_API, CONTRIBUTIONS_LIVE, contributionsBuilt, STEPS, type
 import { markdownToHtml, privacyHtml } from "./markdown";
 import { aportarBody, aportarResultBodies, ideasBody, ideasResultBodies } from "./aportar";
 import { loadRelease, RELEASE } from "./release";
+import { generateDemo, iconsOf, pinProblem, tourProblems } from "./demo";
+import { loadVoice, voiceFile, voiceProblems } from "./voz";
+import { DEFAULT_CATEGORIES } from "../vendor/luca-tell.js";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DESIGN = process.env.LUCA_DESIGN_DIR ?? join(SITE, "design");
@@ -64,6 +68,41 @@ writeFileSync(join(DIST, coreFile), coreJs);
 // Runs before first paint: marks JS (so JS-only controls take their space at once) and the reveal fallback.
 const headScript = `document.documentElement.classList.add("js");if(!(window.CSS&&CSS.supports("animation-timeline: view()")))document.documentElement.classList.add("js-io");`;
 
+/* ---------- The interactive demo (scripts/demo.ts): under /demo/, requested only when a visitor opens it ---------- */
+const stale = process.env.LUCA_DESIGN_DIR ? null : pinProblem(DESIGN);
+if (stale) throw new Error(`the demo would not match the pinned design: ${stale}`);
+const demo = await generateDemo(DESIGN);
+const broken = tourProblems(demo);
+if (broken.length) throw new Error(`web/demo/recorrido.json no longer fits the design:\n- ${broken.join("\n- ")}`);
+const put = (name: string, ext: string, body: string) => { const f = `/demo/${name}-${hash(body)}.${ext}`; writeFileSync(join(DIST, f), body); return f; };
+mkdirSync(join(DIST, "demo"), { recursive: true });
+for (const [f, body] of demo.assets) { mkdirSync(dirname(join(DIST, f)), { recursive: true }); writeFileSync(join(DIST, f), body); }
+const draw = (n: [string, Record<string, string>][]) => n.map(([t, a]) => `<${t} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`).join("");
+const uiIcon = iconsOf(demo.lucide);
+const demoIcons = Object.fromEntries([...new Set(["x", "rotate-ccw", "volume-x", "volume-2", "speech", "captions", "circle-dashed", ...DEFAULT_CATEGORIES.map((c) => c.icon)])].map((n) => {
+  const node = uiIcon(n);
+  if (!node) throw new Error(`lucide ${demo.lucide} has no icon "${n}"`);
+  return [n, draw(node)];
+}));
+const demoScreens = Object.fromEntries([...demo.screens.values()].map((s) => [s.id, put(s.id.split("/").at(-1)!, "json", JSON.stringify({ id: s.id, title: s.title, icons: Object.fromEntries(Object.entries(s.icons).map(([k, v]) => [k, draw(v)])), states: s.states }))]));
+const demoJs = await bundle("web/js/demo/main.ts");
+const lectorJs = await bundle("web/js/demo/lector.ts");
+const stageCss = (await transform(read(join(SITE, "web/demo/demo.css")), { loader: "css", minify: true, target: ["chrome111", "safari16", "firefox115"] })).code.trim();
+// Every screen's own <style> travels with the phone's stylesheet: they are small and a shadow root can't take inline ones (CSP).
+const phoneCss = [demo.css, ...[...demo.screens.values()].map((s) => s.css)].filter(Boolean).join("\n");
+// The narration (scripts/voz.ts). A placeholder's audio isn't in the repo: without its files the demo is built without voice.
+const voz = loadVoice();
+const vozWrong = voiceProblems(voz);
+if (vozWrong.length) throw new Error(`the demo's voice doesn't match its script (pnpm voz):\n- ${vozWrong.join("\n- ")}`);
+const vozFiles: Record<string, string> = {};
+if (voz.voice && demo.tour.steps.every((s) => existsSync(voiceFile(voz, s.id)))) {
+  mkdirSync(join(DIST, "demo/voz"), { recursive: true });
+  for (const s of demo.tour.steps) { const b = readFileSync(voiceFile(voz, s.id)); cpSync(voiceFile(voz, s.id), join(DIST, (vozFiles[s.id] = `/demo/voz/${s.id}-${hash(b)}.mp3`))); }
+}
+const demoMain = put("main", "js", demoJs);
+const demoManifest = JSON.stringify({ design: demo.design, css: put("escena", "css", stageCss), phoneCss: put("fono", "css", phoneCss), lector: put("lector", "js", lectorJs), screens: demoScreens, voz: vozFiles, icons: demoIcons, tour: demo.tour });
+const demoOpen = { js: demoMain, manifest: put("manifiesto", "json", demoManifest), aviso: demo.aviso };
+
 /* ---------- App version for the footer (decision 0022): the API on publication builds, else the committed release.json ---------- */
 const release = await loadRelease({ api: CONTRIB_API, ask: process.env.LUCA_POLICY_PUBLISH === "1" && process.env.LUCA_VERSION_FETCH !== "0" });
 RELEASE.current = release.release;
@@ -87,7 +126,7 @@ for (const f of [video.mp4.file, video.webm.file, video.poster, video.vtt, ...vi
 const VIDEO_BUDGET = 3 * 1024 * 1024;
 for (const f of [video.mp4.file, video.webm.file]) if (statSync(join(SITE, "public/video", f)).size > VIDEO_BUDGET) throw new Error(`public/video/${f} is over 3 MB`);
 if (video.steps.length !== STEPS.length) throw new Error(`video.json has ${video.steps.length} steps, the page ${STEPS.length}`);
-const html = indexPage({ icon, bankImg }, { css, headScript, coreJs: coreFile, video });
+const html = indexPage({ icon, bankImg }, { css, headScript, coreJs: coreFile, video, demo: demoOpen });
 writeFileSync(join(DIST, "index.html"), html);
 
 const page = (path: string, title: string, description: string, body: string, noindex = true, scripts: string[] = []) => {
@@ -153,7 +192,7 @@ writeFileSync(join(DIST, "robots.txt"), "User-agent: *\nAllow: /\n");
 /* ---------- Security headers for the static assets ---------- */
 const csp = contentSecurityPolicy([b64sha(css)], [b64sha(headScript)], contributionsBuilt() ? [new URL(CONTRIB_API).origin] : []);
 const headerLines = Object.entries({ ...securityHeaders(csp) }).map(([k, v]) => `  ${k}: ${v}`).join("\n");
-writeFileSync(join(DIST, "_headers"), `/*\n${headerLines}\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=604800\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n`);
+writeFileSync(join(DIST, "_headers"), `/*\n${headerLines}\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/video/*\n  Cache-Control: public, max-age=604800\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/demo/*\n  Cache-Control: public, max-age=31536000, immutable\n/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=604800\n`);
 
 /* ---------- Report ---------- */
 const gz = (s: string) => gzipSync(s, { level: 9 }).length;
@@ -167,6 +206,11 @@ const report = {
   css: { bytes: css.length, gzip: gz(css) },
   indexHtml: { bytes: html.length, gzip: gz(html) },
   video: { seconds: video.duration, mp4: video.mp4.bytes, webm: video.webm.bytes, steps: video.steps.length },
+  demo: {
+    design: demo.design, screens: demo.screens.size, states: demo.total - demo.excluded, leftOut: demo.excluded, hotspots: demo.hotspots, tourSteps: demo.tour.steps.length,
+    openGzip: gz(demoJs) + gz(stageCss) + gz(phoneCss) + gz(demoManifest), jsGzip: gz(demoJs), readerGzip: gz(lectorJs), phoneCssGzip: gz(phoneCss),
+    voice: voz.voice && { ...voz.voice, built: Object.keys(vozFiles).length, bytes: Object.keys(vozFiles).reduce((n, id) => n + statSync(voiceFile(voz, id)).size, 0), seconds: Math.round(Object.values(voz.lines).reduce((n, l) => n + l.seconds, 0)) },
+  },
   banks: BANKS.length,
   appVersion: { version: release.release?.version ?? null, source: release.source },
 };

@@ -2,7 +2,10 @@ dist/
 .build-report.json
 .wrangler/
 .test-dist/
+# The placeholder voice may not be published, and this repo is public.
+web/demo/voz/provisional/
 node_modules/
 .test-dist-aportar/
+.test-dist-demo/
 .test-dist-aportar-closed/
 .test-dist-legal/

@@ -1,0 +1,54 @@
+/* The demo's stage (web/js/demo/main.ts), loaded with the demo and never before. Tokens come from the page's own CSS. */
+.con-escena { overflow: hidden; }
+.escena { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--color-brand-deep); color: var(--color-on-brand-deep); }
+.escena::backdrop { background: var(--color-brand-deep); }
+.escena :focus-visible { outline-color: var(--color-on-brand-deep); }
+.escena-caja { height: 100%; display: grid; grid-template: "barra" auto "tele" minmax(0, 1fr) "guia" auto / minmax(0, 1fr); gap: 10px; padding: max(8px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom)); }
+
+.escena-barra { grid-area: barra; display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.avance { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+.avance i { height: 5px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.22); }
+.avance b { display: block; height: 100%; border-radius: 3px; background: var(--color-on-brand-deep); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--motion-duration-base) var(--motion-ease-standard); }
+.escena-botones { display: flex; align-items: center; gap: 2px; }
+.esc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 10px; border: 0; border-radius: var(--rounded-full); background: none; color: inherit; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
+.esc-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.esc-btn svg { width: 22px; height: 22px; }
+[data-act="sonido"][aria-pressed="false"] svg:nth-of-type(2), [data-act="sonido"][aria-pressed="true"] svg:nth-of-type(1) { display: none; }
+[data-act="voz"][aria-pressed="false"] svg { opacity: 0.6; }
+.son[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+
+/* The phone keeps a phone's proportions; on a phone it takes the width it can. */
+.tele { grid-area: tele; justify-self: center; align-self: center; box-sizing: border-box; height: 100%; max-height: 860px; width: min(100%, 402px); padding: 6px; border-radius: 34px; background: var(--bezel); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 18px 48px rgba(0, 0, 0, 0.35); }
+.tele-pantalla { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: var(--color-brand-deep); }
+
+.guia { grid-area: guia; display: grid; gap: 6px; grid-template-rows: auto auto auto 1fr; min-height: 158px; }
+.parte { font-size: 0.8125rem; font-weight: 700; color: var(--color-on-brand-deep-muted); }
+.di { font-weight: 800; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.nota { margin-top: 2px; font-size: 0.875rem; line-height: 1.4; color: var(--color-on-brand-deep-muted); }
+.nota:empty, .parte:empty { display: none; }
+.dice:focus { outline: none; }
+.locucion { font-size: 0.9375rem; line-height: 1.4; color: var(--color-on-brand-deep-muted); }
+.locucion[hidden] { display: none; }
+.locucion .guia-btn { float: right; margin: -12px -10px 0 4px; }
+.btn-linea { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--color-on-brand-deep-muted); }
+.guia-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-top: auto; }
+.guia-btns .btn { min-height: 48px; margin-right: 8px; }
+.guia-btn { min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--rounded-full); background: none; color: inherit; font-weight: 700; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.guia-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.guia-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+@media (max-width: 959px) { .son span { display: none; } .guia-btn:first-child { margin-left: -10px; } }
+@media (max-height: 700px) and (max-width: 959px) { .escena-caja { gap: 6px; } .locucion { font-size: 0.8125rem; line-height: 1.35; } .di { font-size: 1rem; } .guia { min-height: 132px; gap: 2px; } }
+
+@media (min-width: 960px) {
+  .escena-caja { grid-template: "barra barra" auto "guia tele" minmax(0, 1fr) / minmax(0, 420px) minmax(0, 402px); justify-content: center; column-gap: clamp(56px, 8vw, 128px); padding: 16px 32px 24px; }
+  .escena-barra { width: 100%; }
+  .guia { align-self: center; gap: 14px; min-height: 0; }
+  .parte { font-size: 0.9375rem; }
+  .di { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.375rem); line-height: 1.15; letter-spacing: -0.025em; min-height: 3.45em; display: flex; align-items: flex-end; }
+  .nota { font-size: 1rem; min-height: 1.4em; }
+  .locucion:not([hidden]) { display: flex; flex-direction: column-reverse; align-items: flex-start; font-size: 1.0625rem; line-height: 1.5; }
+  .locucion .guia-btn { margin: 4px 0 0 -10px; }
+  .guia-btns { margin: 8px 0 0 -10px; gap: 4px; }
+  .guia-btns .btn { margin-left: 10px; }
+}
+@media (min-width: 960px) and (max-height: 700px) { .di { font-size: 1.625rem; } }

@@ -4,7 +4,7 @@
  * (`Accept: application/json` → JSON state). Duplicates and honeypot hits look exactly like a success.
  */
 // The privacy policy's version, moved in the same deploy that publishes it. 1.3 = the text of 2026-12-18 (samples, ideas,
-// admin panel); 1.4 = the draft of 2026-12-22 (design/docs/launch/politica-de-privacidad.md, note 6i).
+// admin panel); 1.4 = published 2026-12-22 (design/docs/launch/politica-de-privacidad.md, note 6i).
 export const CONSENT_VERSION = "1.4";
 export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;

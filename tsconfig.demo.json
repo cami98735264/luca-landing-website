@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": { "types": ["node"], "resolveJsonModule": true },
+  "include": ["scripts/demo.ts", "scripts/demo-revisado.ts", "scripts/voz.ts", "test/demo.test.ts"]
+}

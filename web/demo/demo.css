@@ -28,6 +28,10 @@
 .nota:empty, .parte:empty { display: none; }
 .dice:focus { outline: none; }
 .locucion { font-size: 0.9375rem; line-height: 1.4; color: var(--color-on-brand-deep-muted); }
+.locucion span { transition: color var(--motion-duration-fast) var(--motion-ease-standard); }
+.locucion .ya { color: var(--color-on-brand-deep); }
+.cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ia { flex: none; font-size: 0.75rem; color: var(--color-on-brand-deep-muted); }
 .locucion[hidden] { display: none; }
 .locucion .guia-btn { float: right; margin: -12px -10px 0 4px; }
 .btn-linea { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--color-on-brand-deep-muted); }

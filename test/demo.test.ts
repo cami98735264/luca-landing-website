@@ -52,7 +52,7 @@ describe("stays current with the design", () => {
 
 describe("voice", () => {
   const text = [{ id: "a", text: "Hola" }];
-  const v = (over: Partial<VoiceManifest["voice"] & object> = {}): VoiceManifest => ({ voice: { name: "x", license: "y", placeholder: false, ...over }, lines: { a: { text: sha("Hola"), audio: "0", seconds: 1 } } });
+  const v = (over: Partial<VoiceManifest["voice"] & object> = {}): VoiceManifest => ({ voice: { name: "x", model: null, license: "y", placeholder: false, ai: false, ...over }, lines: { a: { text: sha("Hola"), audio: "0", seconds: 1 } } });
   it("matches its script", () => expect(voiceProblems(loadVoice())).toEqual([]));
   it("notices a changed line, a missing file and a placeholder", () => {
     expect(voiceProblems(v(), false, [{ id: "a", text: "Hola, tú" }]).join()).toContain("changed after it was recorded");
@@ -60,12 +60,25 @@ describe("voice", () => {
     expect(voiceProblems(v({ placeholder: true, license: "placeholder, not licensed for publishing" }), true, text).join()).toContain("not licensed for publishing");
     expect(voiceProblems({ voice: null, lines: {} }, true, text)).toEqual([]);
   });
-  it("says one to four short sentences per step, with amounts as spoken", () => {
-    for (const s of demo.tour.steps) {
-      expect(s.voz.length, s.id).toBeLessThanOrEqual(230);
-      expect(s.voz.replace(/\bD1\b/g, ""), s.id).not.toMatch(/[\d$%]/);
-      expect(s.voz, s.id).not.toBe(s.say);
+  it("says one short idea per sentence, with nothing a voice stumbles on", () => {
+    for (const s of demo.tour.steps) for (const x of [...s.voz, s.hecho, s.ayuda]) {
+      if (!x) continue;
+      const spoken = x.dicho ?? x.t;
+      expect(x.t.length, x.t).toBeLessThanOrEqual(65);
+      expect(spoken, x.t).toMatch(/^[^.:;…()¿?¡!"«»\d$%-]+\.$/);
+      expect(x.pausa).toBeGreaterThanOrEqual(0);
+      expect(x.pausa).toBeLessThanOrEqual(1500);
     }
+  });
+});
+
+describe("lines stay true", () => {
+  it("answers and hints in every step he can act on", () => { for (const s of demo.tour.steps) { expect(!!s.hecho, s.id).toBe(!!s.tap); expect(s.ayuda, s.id).toBeTruthy(); } });
+  it("says no figure the visitor may have changed", () => {
+    // After he types, only the transfer ($50.000) and the budget's limit ($200.000) are the same for everyone.
+    const from = demo.tour.steps.findIndex((s) => s.escribe);
+    for (const s of demo.tour.steps.slice(from)) for (const x of [...s.voz, s.hecho, s.ayuda]) expect((x?.t ?? "").replace(/(cincuenta|doscientos) mil pesos/g, ""), x?.t).not.toMatch(/\b(mil|cien|cientos|millón|millones|pesos)\b/);
+    for (const s of demo.tour.steps.slice(from + 1)) for (const x of [...s.voz, s.hecho, s.ayuda]) expect(x?.t ?? "").not.toMatch(/taxi|transporte|en efectivo/i);
   });
 });
 

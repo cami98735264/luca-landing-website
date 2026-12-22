@@ -24,7 +24,8 @@ This is the public repo of the site (decision 0018, item 7), moved out of the pr
 ```bash
 git submodule update --init design
 pnpm build                  # → dist/ (+ .build-report.json with JS/CSS sizes)
-pnpm test                   # waitlist + build tests
+pnpm test                   # waitlist, build and demo tests
+pnpm test:voz               # after pnpm build: the narrator follows the visitor (in Chrome)
 pnpm typecheck
 pnpm dev                    # build, apply D1 migrations locally, wrangler dev --local
 pnpm demo:revisado          # after re-reading the tour against changed screens
@@ -42,7 +43,7 @@ pnpm images                 # after the design pin changes: re-make public/img/b
 - Manual deploy (fallback): `pnpm run deploy` (builds with `LUCA_POLICY_PUBLISH=1`, refuses while placeholders remain).
 - After a design change: `git -C design pull origin master`, `pnpm images` if bank marks changed, commit the new `design` pin.
 - **Demo** (design `docs/site/landing-page.md` §1; owner review pending). It is rebuilt from `design/` on every build, so it can't be stale against the pin; the build stops if `design/` isn't the pinned commit, a tour step names something that no longer exists, or a state shows a claim the site can't make. After bumping the pin: `pnpm build && pnpm test`; if the test says a tour state changed, re-read its lines in `web/demo/recorrido.json` and run `pnpm demo:revisado`. Not caught: a change made in luca-app without its design.
-  - **Voice:** `pnpm voz <folder> --nombre "who speaks" --licencia "what lets us publish it"` takes one recording per step, named by step (`aviso.wav`, `guardado.m4a`… the names are in `pnpm voz --guion`), trims and levels them with ffmpeg and writes `web/demo/voz/`. A changed line fails the build until it is recorded again. `--provisional` makes a placeholder with edge-tts: git ignores its audio and `check:publish` refuses it. `--sin-voz` publishes the demo without narration.
+  - **Voice:** `pnpm voz <folder> --nombre "who speaks" [--modelo "what made it"] --licencia "what lets us publish it"` takes one recording per sentence, named step and number (`aviso-1.wav`, `aviso-2.wav`…; `pnpm voz --guion script.json` writes the list), trims and levels them with ffmpeg and writes `web/demo/voz/`. Put the `guion-voz.json` they were recorded from in the same folder and a recording of an older text is refused. `voz.json` keeps the voice, model, licence and a hash of each text and file. Add `--ia` for a synthetic voice: the demo then shows *Voz generada con IA*. Pauses (`pausa`) and what waits for each sentence on screen (`con`) are in `recorrido.json` and change without recording again. A changed sentence fails the build until it is recorded again. `--provisional` makes a placeholder with edge-tts: git ignores its audio and `check:publish` refuses it. `--sin-voz` publishes the demo without narration.
   - The video is what plays without JavaScript or if the demo can't load: keep it.
 - **Demo video** (`public/video/`): real footage of the app, made in the private luca-app repo with `scripts/site-video/` (web export with `?demo=video` → `capture.mjs` → `encode.mjs`, which writes here; see its README). Re-make it when a screen in the video changes; the build fails if a file is missing, a video is over 3 MB, or its steps don't match the page's five steps.
 - `PYTHONPATH=<fonttools dir> scripts/subset-fonts.sh` only when font weights or characters change.

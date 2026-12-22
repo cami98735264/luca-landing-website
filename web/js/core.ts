@@ -60,7 +60,11 @@ function initVideo() {
     if (failed) { otherwise(); return; }
     if (from.getAttribute("aria-busy") === "true") return;
     from.setAttribute("aria-busy", "true");
+    const label = $("span", openers.at(-1)!)!, was = label.textContent;
+    label.textContent = "Abriendo…";
+    void fetch(fig.dataset.manifiesto!).catch(() => {}); // asked for together with the script: one round trip less
     try { await (await load()).open(fig.dataset.manifiesto!, from, step, tapped); } catch { failed = true; otherwise(); }
+    label.textContent = was;
     from.removeAttribute("aria-busy");
   };
   for (const b of openers) b.addEventListener("click", () => void open(b, -1, b.dataset.abre === "aviso", () => start()));

@@ -29,9 +29,14 @@ export type Exclusion = { screen: string; states?: string[]; why: string };
 /** A row inside a published screen: the element matching `selector` whose text matches `text` is removed. */
 export type Drop = { screen: string; selector: string; text: string; why: string };
 export type Publish = { notice: string; never: string[]; exclude: Exclusion[]; drop: Drop[] };
+/** `pausa`: silence after it (ms). `dicho`: how it is pronounced, when not as written. `con`: what on screen waits for it. */
+export type Sentence = { t: string; pausa: number; dicho?: string; con?: "aviso" | "mira" | "entra" | "saldo" | "toca" };
 export type Step = {
   /** Names the step's recording. */ id: string;
-  /** What the narrator says (scripts/voz.ts). */ voz: string;
+  /** What the narrator says to open the step, sentence by sentence (scripts/voz.ts). */ voz: Sentence[];
+  /** Said when the visitor does it. */ hecho?: Sentence;
+  /** Said once if he does nothing for a while. */ ayuda?: Sentence;
+  /** State whose figures the balance shows before it changes. */ cambia?: string;
   chapter: number; at: string; tap: string | null; to: string | null; say: string; hint?: string; reloj: string;
   /** Notifications that drop in, in order. */ avisos?: string[];
   /** What to look at (outlined once). */ mira?: string;
@@ -42,7 +47,7 @@ export type Step = {
   /** The chip tapped is the transfer's category. */ categoria?: boolean;
   escribe?: { caja: string; ejemplo: string; boton: string; enviar: string; pregunta: string };
 };
-export type Tour = { chapters: string[]; steps: Step[] };
+export type Tour = { espera: number; chapters: string[]; steps: Step[] };
 export type StateOut = { h: string; c: string; l: string; d?: 1; auto?: { ms: number; go: string } };
 export type ScreenOut = { id: string; title: string; css: string; icons: Record<string, [string, Record<string, string>][]>; states: Record<string, StateOut> };
 export type Demo = {
@@ -300,6 +305,9 @@ export function tourProblems(demo: Demo, tour: Tour = demo.tour): string[] {
     const need = (sel: string | undefined, name: string) => { if (sel && !el.querySelector(sel)) out.push(`${w}: ${name} "${sel}" matches nothing`); };
     need(s.mira, "mira"); need(s.entra, "entra"); need(s.foco, "foco"); need(s.escribe?.caja, "caja");
     for (const a of s.avisos ?? []) need(a, "aviso");
+    if (s.cambia && !state(s.cambia, w)?.querySelector("[data-cifra=saldo]")) out.push(`${w}: ${s.cambia} has no balance`);
+    const waits = (c: string) => s.voz.filter((x) => x.con === c).length;
+    if (waits("aviso") !== (s.avisos?.length ?? 0) || waits("mira") !== Number(!!s.mira || !!s.escribe) || waits("entra") !== Number(!!s.entra) || waits("saldo") !== Number(!!s.cambia) || waits("toca") !== Number(!!s.tap && !s.escribe)) out.push(`${w}: the voice's "con" marks don't match what the step shows`);
     if (s.escribe) { state(s.escribe.enviar, w); state(s.escribe.pregunta, w)?.querySelector(".question .chip") ?? out.push(`${w}: ${s.escribe.pregunta} has no question`); }
     const next = tour.steps[i + 1];
     if ((s.to ?? undefined) !== next?.at) out.push(`${w}: leads to ${s.to}, the next step starts at ${next?.at}`);

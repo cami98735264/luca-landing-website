@@ -1,8 +1,8 @@
 /**
- * What the demo sounds like. Effects are made with WebAudio (no files); the narration is one recording per step
+ * What the demo sounds like. Effects are made with WebAudio (no files); the narration is one recording per sentence
  * (scripts/voz.ts), asked for only after the visitor chooses to hear it. Both start off and nothing is remembered.
  */
-import { ms } from "./motion";
+import { ms, wait } from "./motion";
 
 let ctx: AudioContext | null = null;
 let effects: GainNode | null = null;
@@ -26,7 +26,7 @@ const SOUNDS: Record<string, Note[]> = {
 };
 export type Sound = "toque" | "tecla" | "aviso" | "guardado" | "final";
 
-export function setEffects(v: boolean): void { on = v; if (v) wake(); }
+export function setEffects(v: boolean): void { on = v; if (v) try { wake(); } catch { on = false; } }
 export function pause(): void { void ctx?.suspend(); }
 export function resume(): void { if (on || voice.on) void ctx?.resume(); }
 
@@ -44,6 +44,15 @@ export function sound(name: Sound): void {
   }
 }
 
+/** How long a step waits for its recordings (ms); after that it goes on with the text alone. */
+const PATIENCE = 3000;
+/** Whether sound really comes out: a browser may keep it blocked. In a hidden tab it is asleep on purpose. */
+async function awake(): Promise<boolean> {
+  if (!ctx) return false;
+  if (ctx.state !== "running") await Promise.race([ctx.resume().catch(() => {}), wait(600)]);
+  return ctx.state === "running" || document.hidden;
+}
+
 /** How much of the effects is left while the voice speaks. */
 const DUCK = 0.3;
 
@@ -53,49 +62,69 @@ class Voice {
   private lines = new Map<string, Promise<AudioBuffer>>();
   private playing: { src: AudioBufferSourceNode; gain: GainNode } | null = null;
   private turn = 0;
-  /** Tells the page whether a line is sounding. */
-  onChange: (speaking: boolean) => void = () => {};
 
-  set(v: boolean): void { this.on = v; if (v) wake(); else this.stop(); }
+  set(v: boolean): void { this.on = v; if (!v) { this.stop(); return; } try { wake(); } catch { this.on = false; } }
 
   load(url: string): Promise<AudioBuffer> {
     let p = this.lines.get(url);
     if (!p) {
-      p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => wake().decodeAudioData(b));
+      p = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => ctx!.decodeAudioData(b));
       p.catch(() => this.lines.delete(url));
       this.lines.set(url, p);
     }
     return p;
   }
 
-  async say(url: string | undefined): Promise<void> {
+  /** True from the first sentence asked for until the last silence ends or it is cut. */
+  speaking = false;
+
+  /**
+   * Speaks sentences one after another, each with its own silence after it. `before(i)` runs as sentence i is about to
+   * start and may hold it back (the control it names has to be in view); `after(i)` when it was heard whole.
+   * False = it couldn't be heard (blocked, failed, too slow) or was cut: the caller shows everything without it.
+   */
+  async say(sentences: { url: string; pausa: number }[], before: (i: number) => unknown, after: (i: number) => void): Promise<boolean> {
     this.stop();
-    if (!this.on || !url) return;
-    const turn = this.turn;
-    let buffer: AudioBuffer;
-    try { buffer = await this.load(url); } catch { return; } // the caption is on screen anyway
-    if (turn !== this.turn || !ctx || !effects) return;
-    const src = ctx.createBufferSource(), gain = ctx.createGain();
-    src.buffer = buffer;
-    src.connect(gain).connect(ctx.destination);
+    if (!this.on || !sentences.length) return false;
+    const turn = this.turn, mine = () => turn === this.turn;
+    this.speaking = true;
+    const give = () => { if (mine()) this.done(); return false; };
+    const all = Promise.all(sentences.map((s) => this.load(s.url)));
+    const buffers = await Promise.race([all.catch(() => null), wait(PATIENCE).then(() => null)]);
+    if (!mine()) return false;
+    if (!buffers || !ctx || !effects || !(await awake())) return give();
+    if (!mine()) return false;
     effects.gain.setTargetAtTime(DUCK, ctx.currentTime, 0.03);
-    src.onended = () => { if (this.playing?.src === src) this.done(); };
-    this.playing = { src, gain };
-    src.start();
-    this.onChange(true);
+    for (const [i, buffer] of buffers.entries()) {
+      await before(i);
+      if (!mine()) return false;
+      const src = ctx.createBufferSource(), gain = ctx.createGain();
+      src.buffer = buffer;
+      src.connect(gain).connect(ctx.destination);
+      this.playing = { src, gain };
+      const ended = new Promise<void>((ok) => { src.onended = () => ok(); });
+      src.start();
+      await ended;
+      if (!mine()) return false;
+      after(i);
+      await wait(sentences[i]!.pausa);
+      if (!mine()) return false;
+    }
+    this.done();
+    return true;
   }
 
   /** A short fade, so the cut has no click. */
   stop(): void {
     this.turn++;
     const p = this.playing;
+    if (this.speaking) this.done();
     if (!p || !ctx) return;
     const cut = ms("instant") / 1000;
     p.gain.gain.setValueAtTime(1, ctx.currentTime);
     p.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + cut);
     p.src.stop(ctx.currentTime + cut);
-    this.done();
   }
-  private done() { this.playing = null; if (ctx && effects) effects.gain.setTargetAtTime(1, ctx.currentTime, 0.12); this.onChange(false); }
+  private done() { this.playing = null; this.speaking = false; if (ctx && effects) effects.gain.setTargetAtTime(1, ctx.currentTime, 0.12); }
 }
 export const voice = new Voice();

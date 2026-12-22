@@ -9,12 +9,15 @@ import { ease, ms, play, reduced, rowOpens, wait } from "./motion";
 import { Phone, split, type Files, type Tap } from "./phone";
 import * as snd from "./sound";
 
+/** What on screen can wait for a sentence. */
+type Wait = "aviso" | "mira" | "entra" | "saldo" | "toca";
+type Sentence = { t: string; pausa: number; con?: Wait };
 type Step = {
-  id: string; voz: string;
+  id: string; voz: Sentence[]; hecho?: Sentence; ayuda?: Sentence; cambia?: string;
   chapter: number; at: string; tap: string | null; to: string | null; say: string; hint?: string; reloj: string; avisos?: string[]; mira?: string; foco?: string; entra?: string;
   via?: string; guarda?: boolean; categoria?: boolean; escribe?: { caja: string; ejemplo: string; boton: string; enviar: string; pregunta: string; efectivo: number };
 };
-type Manifest = { css: string; phoneCss: string; lector: string; screens: Files; voz: Record<string, string>; icons: Record<string, string>; tour: { ahora: string; explorar: string; chapters: string[]; steps: Step[] } };
+type Manifest = { css: string; phoneCss: string; lector: string; screens: Files; voz: Record<string, Record<string, string>>; vozIA: boolean; icons: Record<string, string>; tour: { ahora: string; espera: number; explorar: string; chapters: string[]; steps: Step[] } };
 type Lector = typeof import("./lector");
 
 const ic = (m: Manifest, n: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m.icons[n]}</svg>`;
@@ -52,24 +55,30 @@ class Stage {
     <div class="avance" role="progressbar" aria-label="Avance del recorrido" aria-valuemin="1" aria-valuemax="${m.tour.steps.length}">${m.tour.chapters.map(() => "<i><b></b></i>").join("")}</div>
     <div class="escena-botones">${this.hasVoice ? `<button type="button" class="esc-btn son" data-act="voz" aria-pressed="false" aria-label="Voz">${ic(m, "speech")}<span aria-hidden="true">Voz</span></button>` : ""}<button type="button" class="esc-btn son" data-act="sonido" aria-pressed="false" aria-label="Sonido">${ic(m, "volume-x")}${ic(m, "volume-2")}<span aria-hidden="true">Sonido</span></button>${b("esc-btn", "reiniciar", "rotate-ccw", "Empezar de nuevo")}${b("esc-btn", "cerrar", "x", "Cerrar la demo")}</div></div>
   <div class="tele"><div class="tele-pantalla"></div></div>
-  <div class="guia"><p class="parte"></p><div class="dice" aria-live="polite" aria-atomic="true"><p class="di"></p><p class="nota"></p></div><div class="locucion" hidden><button type="button" class="guia-btn" data-act="oir">Oír otra vez</button><p></p></div><div class="guia-btns"></div></div>
+  <div class="guia"><div class="cabeza"><p class="parte"></p><p class="ia" hidden>Voz generada con IA</p></div><div class="dice" aria-live="polite" aria-atomic="true"><p class="di"></p><p class="nota"></p></div><div class="locucion" hidden><button type="button" class="guia-btn" data-act="oir">Oír otra vez</button><p></p></div><div class="guia-btns"></div></div>
 </div>`;
     document.body.append(this.dlg);
     this.cue.className = "senal"; this.look.className = "senal mira";
     for (const e of [this.cue, this.look]) { e.setAttribute("aria-hidden", "true"); e.hidden = true; }
-    await new Promise<void>((ok, no) => {
+    const css = new Promise<void>((ok, no) => {
       const link = document.createElement("link");
       link.rel = "stylesheet"; link.href = m.css; link.onload = () => ok(); link.onerror = () => no(new Error("css"));
       document.head.append(link);
     });
-    await new Promise<void>((ok, no) => { this.phone = new Phone(this.$(".tele-pantalla"), m.screens, m.phoneCss, (good) => (good ? ok() : no(new Error("phone css")))); });
+    const phone = new Promise<void>((ok, no) => { this.phone = new Phone(this.$(".tele-pantalla"), m.screens, m.phoneCss, (good) => (good ? ok() : no(new Error("phone css")))); });
+    this.phone.load(split(m.tour.steps[0]!.at)[0]).catch(() => {});
+    await Promise.all([css, phone]);
     this.phone.body.append(this.look, this.cue);
     this.phone.onFit = () => this.place();
     this.phone.prepare = (ref, scr) => this.prepare(ref, scr);
     this.phone.onTap = (t) => void this.tap(t);
     this.dlg.addEventListener("click", (e) => { const a = (e.target as Element).closest<HTMLElement>("[data-act]")?.dataset.act; if (a) void this.act(a); });
     this.dlg.addEventListener("cancel", (e) => { e.preventDefault(); if (!(this.free && this.phone.dismiss())) this.close(); });
-    document.addEventListener("visibilitychange", () => (document.hidden ? snd.pause() : this.dlg.open && snd.resume()));
+    document.addEventListener("visibilitychange", () => {
+      // Asleep in another tab: the sentence stops where it is and goes on from there, and the wait for the hint starts again.
+      if (document.hidden) { snd.pause(); this.rest(); } else if (this.dlg.open) { snd.resume(); if (!snd.voice.speaking && !this.pending.length) this.idle(); }
+    });
+    for (const t of ["pointerdown", "keydown"]) this.dlg.addEventListener(t, () => { if (this.timer && !snd.voice.speaking) this.idle(); }, { capture: true });
     addEventListener("resize", () => this.place());
     this.phone.body.addEventListener("scroll", () => this.place(), { capture: true, passive: true });
   }
@@ -92,7 +101,7 @@ class Stage {
     this.$(".dice").focus({ preventScroll: true });
     void settled.then(() => { if (!reduced()) void play(this.$(".guia"), "alertEnter"); });
     // Tapped on the notification itself: it already was the first step.
-    this.begin = async () => { await this.step(at, false, tapped); if (tapped) { await settled; await this.next(); } };
+    this.begin = async () => { await this.step(at, false, tapped); if (tapped) { await settled; await this.next(true); } };
     if (!this.hasVoice) { await this.begin(); return; }
     await this.first(at);
   }
@@ -105,10 +114,17 @@ class Stage {
     for (const q of s.avisos ?? []) this.phone.scr.querySelector<HTMLElement>(q)!.style.visibility = "hidden";
     this.phone.scr.inert = true;
     this.progress(at);
-    this.caption("");
+    this.caption();
     this.coach("¿Te lo cuento con voz?", "El texto siempre está a la vista. Puedes cambiarlo cuando quieras.", this.btn("con-voz", "Empezar con voz", "btn btn-onbrand") + this.btn("sin-voz", "Sin voz", "btn btn-linea"));
   }
-  private caption(text: string) { const l = this.$(".locucion"); l.hidden = !text; l.querySelector("p")!.textContent = text; }
+  private caption(lines: string[] = []) {
+    const l = this.$(".locucion");
+    l.hidden = !lines.length;
+    l.querySelector("p")!.replaceChildren(...lines.flatMap((t) => { const s = document.createElement("span"); s.textContent = t; return [s, " "]; }));
+    this.$(".ia").hidden = !lines.length || !this.m.vozIA;
+  }
+  /** Lights the sentence being spoken; none when it isn't sounding. */
+  private spoken(i: number) { this.dlg.querySelectorAll(".locucion span").forEach((s, n) => s.classList.toggle("ya", n === i)); }
   private sounds() {
     this.$("[data-act=sonido]").setAttribute("aria-pressed", String(snd.on));
     if (this.hasVoice) this.$("[data-act=voz]").setAttribute("aria-pressed", String(snd.voice.on));
@@ -116,6 +132,7 @@ class Stage {
 
   close(toForm = false): void {
     snd.voice.stop();
+    this.rest();
     snd.pause();
     this.turn++;
     const end = () => {
@@ -129,20 +146,24 @@ class Stage {
     this.dlg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms("fast"), easing: ease("exit"), fill: "forwards" }).finished.then((a) => { end(); a.cancel(); }, end);
   }
 
-  private reset() { snd.voice.stop(); this.free = false; this.stack = []; this.facts = { gasto: null, envio: null }; this.ask = null; this.busy = false; this.phone.body.classList.remove("pistas"); }
+  private reset() { snd.voice.stop(); this.rest(); this.hinted.clear(); this.pending = []; this.free = false; this.stack = []; this.facts = { gasto: null, envio: null }; this.ask = null; this.busy = false; this.phone.body.classList.remove("pistas"); }
 
   private async act(a: string) {
     const st = this.m.tour.steps[this.i]!;
+    // Muting or repeating shows what was waiting; going elsewhere forgets it.
+    if (a === "voz" || a === "oir" || a === "ejemplo") this.flush(); else if (a !== "sonido") this.pending = [];
     if (a === "cerrar") this.close();
     else if (a === "aviso") this.close(true);
     else if (a === "sonido") { snd.setEffects(!snd.on); this.sounds(); snd.sound("guardado"); }
     else if (a === "con-voz" || a === "sin-voz") { this.told = a === "con-voz"; snd.voice.set(this.told); snd.setEffects(this.told); this.sounds(); this.$(".dice").focus({ preventScroll: true }); await this.begin(); }
     else if (a === "voz") {
       snd.voice.set(!snd.voice.on); this.sounds();
-      if (snd.voice.on && !this.told) this.told = true;
-      if (!this.free && !this.dlg.querySelector("[data-act=con-voz]")) this.speak();
+      if (this.free || this.ask || this.dlg.querySelector("[data-act=con-voz]")) return;
+      if (!snd.voice.on) { this.idle(); return; }
+      if (!this.told) { this.told = true; this.$(".nota").textContent = ""; this.compose(null); }
+      this.speak(); // goes on after the last sentence he heard whole
     }
-    else if (a === "oir") { if (!snd.voice.on) { snd.voice.set(true); this.sounds(); } this.speak(); }
+    else if (a === "oir") { if (!snd.voice.on) { snd.voice.set(true); this.sounds(); } this.compose(null); this.speak(); }
     else if (a === "reiniciar" || a === "volver") { this.reset(); await this.step(0, true); }
     else if (a === "atras") { if (this.i > 0) { const i = this.i - 1; this.forget(i); await this.step(i, true); } }
     else if (a === "sigue") { if (st.escribe) { await this.example(); await this.send(); } else await this.next(); }
@@ -165,21 +186,90 @@ class Stage {
     this.$(".nota").textContent = hint;
     this.$(".guia-btns").innerHTML = btns;
   }
-  /** The step's line: its text on screen and, if the voice is on, its recording. */
-  private speak() {
-    const s = this.m.tour.steps[this.i]!;
-    this.caption(this.told ? s.voz : "");
-    this.$(".nota").textContent = this.told ? "" : (s.hint ?? "");
-    void snd.voice.say(this.m.voz[s.id]);
+  /**
+   * What is being said: the reaction to what he just did (if he did it) and the opening of this step. `heard` counts
+   * the sentences that finished, so sound that comes back goes on from there and never repeats one.
+   */
+  private line: { s: Sentence; url: string; opens: boolean }[] = [];
+  private heard = 0;
+  /** Settles when this step's screen is in place: its opening can't start before. */
+  private ready: Promise<void> = Promise.resolve();
+  private compose(done: Step | null) {
+    const s = this.m.tour.steps[this.i]!, f = this.m.voz;
+    this.line = [
+      ...(done?.hecho ? [{ s: done.hecho, url: f[done.id]?.hecho ?? "", opens: false }] : []),
+      ...s.voz.map((x, n) => ({ s: x, url: f[s.id]?.[n + 1] ?? "", opens: true })),
+    ];
+    this.heard = 0;
+    this.caption(this.told ? this.line.map((x) => x.s.t) : []);
   }
+  private speak() {
+    this.rest();
+    const turn = this.turn, from = this.heard, rest = this.line.slice(from), ready = this.ready;
+    void snd.voice.say(rest.map((x) => ({ url: x.url, pausa: x.s.pausa })), async (i) => {
+      const x = rest[i]!;
+      if (x.opens) await ready;
+      if (turn !== this.turn) return;
+      this.spoken(from + i);
+      const shown = x.s.con && this.run(x.s.con);
+      // "Toca…" is said once the control is in view; anything else starts together with its sentence.
+      if (x.s.con === "toca") { await this.showing; await shown; }
+    }, (i) => { this.heard = from + i + 1; }).then(async () => {
+      if (turn !== this.turn || snd.voice.speaking) return;
+      this.spoken(-1);
+      await ready;
+      if (turn === this.turn) { this.flush(); this.idle(); }
+    });
+  }
+
+  /** One gentle hint per step, if he does nothing for a while after the line ends. Any touch or key starts the wait again. */
+  private hinted = new Set<string>();
+  private timer = 0;
+  private rest() { clearTimeout(this.timer); }
+  private idle() {
+    this.rest();
+    const s = this.m.tour.steps[this.i]!, turn = this.turn;
+    if (this.free || this.ask || !s.ayuda || this.hinted.has(s.id)) return;
+    this.timer = window.setTimeout(() => {
+      if (turn !== this.turn || document.hidden || !this.dlg.open) return;
+      this.hinted.add(s.id);
+      this.$(".nota").textContent = s.ayuda!.t;
+      void snd.voice.say([{ url: this.m.voz[s.id]?.ayuda ?? "", pausa: 0 }], () => { if (this.target) void this.point(this.cue, this.target); }, () => {});
+    }, this.m.tour.espera);
+  }
+
+  /** What the step still has to show, in order. With the voice each part waits for its sentence; without it they follow one another. */
+  private pending: { on: Wait; go: () => unknown }[] = [];
+  private run(on: Wait): unknown {
+    const next = this.pending.findIndex((p) => p.on === on);
+    if (next < 0) return undefined;
+    // One notification per sentence; the balance changes with everything that goes with it.
+    const now = on === "saldo" ? this.pending.filter((p) => p.on === on) : [this.pending[next]!];
+    this.pending = this.pending.filter((p) => !now.includes(p));
+    return Promise.all(now.map((p) => p.go()));
+  }
+  /** Shows at once whatever was waiting: the visitor went ahead of the voice, or it can't be heard. */
+  private flush() {
+    const turn = this.turn;
+    // One after another: the touch cue lands on a notification that has already arrived.
+    this.showing = (async () => { while (this.pending.length && turn === this.turn) await this.pending.shift()!.go(); })();
+  }
+  private showing: Promise<void> = Promise.resolve();
   private btn(act: string, label: string, cls = "guia-btn") { return `<button type="button" class="${cls}" data-act="${act}">${label}</button>`; }
 
-  private async step(i: number, back = false, still = false): Promise<void> {
+  /** `done`: the step he just completed himself, answered before this one opens. */
+  private async step(i: number, back = false, still = false, done: Step | null = null): Promise<void> {
     const steps = this.m.tour.steps, s = steps[i]!, turn = ++this.turn;
     this.i = i; this.busy = true;
     this.off();
     const inside = this.dlg.open && !!this.phone.root.activeElement;
     this.phone.clock = s.reloj;
+    const voiced = snd.voice.on && this.told && !still;
+    let settled = () => {};
+    this.ready = new Promise<void>((ok) => { settled = ok; });
+    this.ask = null;
+    this.compose(done);
+    if (voiced) this.speak(); // the reaction doesn't wait for the screen to arrive
     try {
       const say = await this.words(s.say);
       if (!(await this.phone.show(s.at, back)) || turn !== this.turn) return;
@@ -187,12 +277,12 @@ class Stage {
       const last = !s.to;
       this.coach(say, s.hint, last
         ? this.btn("aviso", "Avísame cuando salga", "btn btn-onbrand") + this.btn("reiniciar", "Empezar de nuevo") + this.btn("explorar", "Explorar libremente")
-        : (s.escribe ? this.btn("ejemplo", s.escribe.boton, "btn btn-onbrand") : "") + (i ? this.btn("atras", "Atrás") : "") + this.btn("sigue", "Saltar paso") + this.btn("explorar", "Explorar libremente"),
+        : (s.escribe ? this.btn("ejemplo", s.escribe.boton, "btn btn-onbrand") : "") + (i ? this.btn("atras", "Atrás") : "") + this.btn("sigue", "Seguir") + this.btn("explorar", "Explorar libremente"),
         `${s.chapter + 1} de ${this.m.tour.chapters.length}: ${this.m.tour.chapters[s.chapter]}`);
       if (last) snd.sound("final");
-      this.speak();
+      if (this.told) this.$(".nota").textContent = "";
       const after = steps[i + 1];
-      if (snd.voice.on && after) snd.voice.load(this.m.voz[after.id]!).catch(() => {});
+      if (snd.voice.on && after) for (const u of [this.m.voz[s.id]?.hecho, ...Object.entries(this.m.voz[after.id] ?? {}).filter(([k]) => Number(k)).map(([, u]) => u)]) if (u) snd.voice.load(u).catch(() => {});
     } catch { this.lost(() => this.step(i, back)); return; }
     this.busy = false;
     for (const n of [1, 2]) { const id = steps[i + n]?.at; if (id) this.phone.load(split(id)[0]).catch(() => {}); }
@@ -201,12 +291,36 @@ class Stage {
     // In the tour only the control of the step is in the tab order.
     for (const e of scr.querySelectorAll<HTMLElement>("[data-go]")) if (!s.tap || !e.matches(s.tap)) e.tabIndex = -1;
     if (still) return;
-    if (s.avisos) await this.notifications(s.avisos.map((q) => scr.querySelector<HTMLElement>(q)!), back);
-    if (s.entra) { const row = scr.querySelector<HTMLElement>(s.entra)!; snd.sound("guardado"); void rowOpens(row); }
+    const el = (q: string) => scr.querySelector<HTMLElement>(q)!;
+    const acts: { on: Wait; go: () => unknown }[] = [];
+    // A step seen again on the way back shows its notifications and its row in place.
+    if (!back) for (const q of s.avisos ?? []) { const n = el(q); n.style.visibility = "hidden"; acts.push({ on: "aviso", go: () => { n.style.visibility = ""; snd.sound("aviso"); return play(n, "alertaBaja"); } }); }
+    if (s.entra && !back) { const row = el(s.entra); row.style.display = "none"; acts.push({ on: "entra", go: () => { row.style.display = ""; snd.sound("guardado"); return rowOpens(row); } }); }
     if (s.escribe) this.writer(s);
-    if (turn !== this.turn) return;
-    if (s.mira) { await this.point(this.look, scr.querySelector<HTMLElement>(s.mira)!); if (s.tap) { await wait(ms("skeleton")); if (turn !== this.turn) return; this.look.hidden = true; } }
-    if (s.tap && !s.escribe) await this.aim(scr.querySelector<HTMLElement>(s.foco ?? s.tap)!, inside);
+    if (s.cambia && !back) {
+      // The balance he had seen, until its sentence: then the new one fades in (amounts never count up).
+      const old = await this.phone.draw(s.cambia);
+      if (turn !== this.turn) return;
+      for (const k of ["saldo", "salio"]) {
+        const e = el(`[data-cifra=${k}]`), now = e.textContent;
+        e.textContent = old.querySelector(`[data-cifra=${k}]`)!.textContent;
+        acts.push({ on: "saldo", go: () => { e.textContent = now; return play(e, "fadeIn"); } });
+      }
+    }
+    const look = s.mira ?? s.escribe?.caja;
+    if (look) acts.push({ on: "mira", go: () => this.point(this.look, el(look)) });
+    if (s.tap && !s.escribe) acts.push({ on: "toca", go: () => { this.look.hidden = true; return this.aim(el(s.foco ?? s.tap!), inside); } });
+    this.pending = acts;
+    settled();
+    if (voiced) return; // speak() shows each part with its sentence
+    for (const a of [...acts]) {
+      if (a.on === "aviso") await wait(ms("slow"));
+      if (a.on === "toca" && s.mira) await wait(ms("skeleton"));
+      if (turn !== this.turn || !this.pending.includes(a)) return;
+      this.pending.splice(this.pending.indexOf(a), 1);
+      await a.go();
+    }
+    if (turn === this.turn) this.idle();
   }
 
   /** {saldo} and {saldoAntes} come from the design's states with the visitor's own expense applied. */
@@ -216,7 +330,8 @@ class Stage {
     return t.replace("{saldoAntes}", await of("02-inicio#recorrido-por-revisar")).replace("{saldo}", await of("02-inicio#recorrido-al-dia"));
   }
 
-  private async next(): Promise<void> {
+  /** `done`: he did it himself (answered with its reaction); otherwise he asked to go on. */
+  private async next(done = false): Promise<void> {
     const s = this.m.tour.steps[this.i]!;
     if (!s.to || this.busy) return;
     if (s.categoria && !this.facts.envio) this.pick(this.phone.scr.querySelector<HTMLElement>(s.foco!)!);
@@ -228,7 +343,7 @@ class Stage {
       await wait(ms("skeleton"));
       if (turn !== this.turn) return;
     }
-    await this.step(this.i + 1);
+    await this.step(this.i + 1, false, false, done ? s : null);
   }
   private pick(chip: HTMLElement) {
     this.envio = Math.abs(pesos(this.phone.scr.querySelector(".draft .t-amount-md")!.textContent!));
@@ -244,21 +359,17 @@ class Stage {
     const hit = s.tap && !s.escribe ? el.closest<HTMLElement>(s.tap) : null;
     if (!hit) { if (!s.escribe) this.nudge(); return; }
     if (s.categoria) this.pick(hit);
-    await this.next();
+    this.pending = [];
+    await this.next(true);
   }
 
   /** A tap somewhere else: the ring beats again and the hint says what to do. Never a shake, never a "wrong". */
   private nudge(text = this.m.tour.steps[this.i]!.to ? "Toca lo que está resaltado, o explora libremente." : "") {
     this.phone.settle();
+    this.flush();
     this.$(".nota").textContent = text;
     if (!reduced()) void play(this.$(".nota"), "alertEnter");
     if (this.target) void this.point(this.cue, this.target);
-  }
-
-  private async notifications(list: HTMLElement[], quiet: boolean) {
-    if (quiet) return;
-    list.forEach((n) => (n.style.visibility = "hidden"));
-    for (const n of list) { await wait(ms("slow")); n.style.visibility = ""; snd.sound("aviso"); await play(n, "alertaBaja"); }
   }
 
   private progress(i: number) {
@@ -272,7 +383,7 @@ class Stage {
   }
 
   /* ---------- Touch cue ---------- */
-  private off() { snd.voice.stop(); this.cue.hidden = this.look.hidden = true; this.target = null; }
+  private off() { snd.voice.stop(); this.rest(); this.pending = []; this.cue.hidden = this.look.hidden = true; this.target = null; }
   private async aim(el: HTMLElement, focus = false) {
     this.target = el;
     await this.point(this.cue, el);
@@ -280,11 +391,14 @@ class Stage {
   }
   private async point(ring: HTMLElement, el: HTMLElement) {
     const turn = this.turn;
-    await this.phone.reveal(el);
-    if (turn !== this.turn || !el.isConnected) return;
     this.around.set(ring, el);
-    ring.hidden = false;
-    this.place();
+    // The outline starts with its sentence and follows the scroll; the touch cue waits until its control is in view.
+    if (ring === this.look) { ring.hidden = false; this.place(); void this.phone.reveal(el); } else {
+      await this.phone.reveal(el);
+      if (turn !== this.turn || !el.isConnected) return;
+      ring.hidden = false;
+      this.place();
+    }
     void play(ring, "fadeIn");
     ring.classList.remove("late"); void ring.offsetWidth; ring.classList.add("late");
   }
@@ -317,7 +431,6 @@ class Stage {
     ta.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void this.send(); } });
     if (matchMedia("(pointer: fine)").matches) ta.focus({ preventScroll: true });
     if (this.facts.gasto) { ta.value = this.facts.gasto.phrase; grow(); }
-    void this.point(this.look, box);
   }
   private field() { return this.phone.scr.querySelector<HTMLTextAreaElement>("textarea.escribe"); }
 
@@ -354,7 +467,7 @@ class Stage {
       this.ask = null;
       this.facts.gasto = { ...r.gasto, icon: this.m.icons[r.icon] ? ic(this.m, r.icon).replace('width="1em" height="1em"', 'width="24" height="24" class="lucide"') : undefined };
       const review = this.m.tour.steps.findIndex((s) => s.escribe) + 1;
-      await this.step(review);
+      await this.step(review, false, false, this.m.tour.steps[review - 1]!);
       return;
     }
     if ("say" in r) { if (this.ask) { this.ask = null; await this.step(this.m.tour.steps.findIndex((s) => s.escribe), true); } this.nudge(r.say); return; }
@@ -364,7 +477,7 @@ class Stage {
     this.pregunta ??= (await this.phone.draw(s.escribe!.pregunta)).querySelector<HTMLElement>(".question")!;
     this.turn++;
     await this.phone.show(s.to!);
-    this.caption("");
+    this.caption();
     this.coach(r.ask.prompt, "Luca pregunta lo que falta. Respóndele con un toque.", this.btn("reiniciar", "Empezar de nuevo") + this.btn("explorar", "Explorar libremente"), this.$(".parte").textContent!);
     await this.aim(this.phone.scr.querySelector<HTMLElement>(".question")!);
   }
@@ -392,7 +505,7 @@ class Stage {
     this.reset();
     this.free = true; this.turn++; this.off(); this.phone.clock = "";
     this.progressFree();
-    this.caption("");
+    this.caption();
     this.coach("Explora como quieras. Es el diseño de la app con datos de ejemplo.", "Nada se guarda y no todo responde.",
       `<button type="button" class="guia-btn" data-act="pistas" aria-pressed="false">Mostrar dónde tocar</button>` + this.btn("volver", "Volver al recorrido") + this.btn("aviso", "Avísame cuando salga"), "Explorar libremente");
     await this.visit(this.m.tour.explorar);

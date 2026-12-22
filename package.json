@@ -13,7 +13,8 @@
     "build:publish": "LUCA_POLICY_PUBLISH=1 tsx scripts/build.ts && tsx scripts/check-publish.ts",
     "deploy": "LUCA_POLICY_PUBLISH=1 tsx scripts/build.ts && tsx scripts/check-publish.ts && wrangler deploy",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.web.json && tsc -p tsconfig.demo.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:voz": "node test/browser/voz.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261211.1",
@@ -21,6 +22,7 @@
     "esbuild": "^0.28.2",
     "linkedom": "~0.18.15",
     "lucide": "0.468.0",
+    "puppeteer-core": "24.43.1",
     "sharp": "^0.35.5",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",

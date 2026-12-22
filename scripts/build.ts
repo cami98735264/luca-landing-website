@@ -21,7 +21,7 @@ import { markdownToHtml, privacyHtml } from "./markdown";
 import { aportarBody, aportarResultBodies, ideasBody, ideasResultBodies } from "./aportar";
 import { loadRelease, RELEASE } from "./release";
 import { generateDemo, iconsOf, pinProblem, tourProblems } from "./demo";
-import { loadVoice, voiceFile, voiceProblems } from "./voz";
+import { lines, loadVoice, voiceFile, voiceProblems } from "./voz";
 import { DEFAULT_CATEGORIES } from "../vendor/luca-tell.js";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -94,13 +94,14 @@ const phoneCss = [demo.css, ...[...demo.screens.values()].map((s) => s.css)].fil
 const voz = loadVoice();
 const vozWrong = voiceProblems(voz);
 if (vozWrong.length) throw new Error(`the demo's voice doesn't match its script (pnpm voz):\n- ${vozWrong.join("\n- ")}`);
-const vozFiles: Record<string, string> = {};
-if (voz.voice && demo.tour.steps.every((s) => existsSync(voiceFile(voz, s.id)))) {
+const vozFiles: Record<string, Record<string, string>> = {};
+const spoken = lines(demo.tour);
+if (voz.voice && spoken.every((s) => existsSync(voiceFile(voz, s.id)))) {
   mkdirSync(join(DIST, "demo/voz"), { recursive: true });
-  for (const s of demo.tour.steps) { const b = readFileSync(voiceFile(voz, s.id)); cpSync(voiceFile(voz, s.id), join(DIST, (vozFiles[s.id] = `/demo/voz/${s.id}-${hash(b)}.mp3`))); }
+  for (const s of spoken) { const f = `/demo/voz/${s.id}-${hash(readFileSync(voiceFile(voz, s.id)))}.mp3`; cpSync(voiceFile(voz, s.id), join(DIST, f)); (vozFiles[s.step] ??= {})[s.id.slice(s.step.length + 1)] = f; }
 }
 const demoMain = put("main", "js", demoJs);
-const demoManifest = JSON.stringify({ design: demo.design, css: put("escena", "css", stageCss), phoneCss: put("fono", "css", phoneCss), lector: put("lector", "js", lectorJs), screens: demoScreens, voz: vozFiles, icons: demoIcons, tour: demo.tour });
+const demoManifest = JSON.stringify({ design: demo.design, css: put("escena", "css", stageCss), phoneCss: put("fono", "css", phoneCss), lector: put("lector", "js", lectorJs), screens: demoScreens, voz: vozFiles, vozIA: !!voz.voice?.ai, icons: demoIcons, tour: demo.tour });
 const demoOpen = { js: demoMain, manifest: put("manifiesto", "json", demoManifest), aviso: demo.aviso };
 
 /* ---------- App version for the footer (decision 0022): the API on publication builds, else the committed release.json ---------- */
@@ -209,7 +210,7 @@ const report = {
   demo: {
     design: demo.design, screens: demo.screens.size, states: demo.total - demo.excluded, leftOut: demo.excluded, hotspots: demo.hotspots, tourSteps: demo.tour.steps.length,
     openGzip: gz(demoJs) + gz(stageCss) + gz(phoneCss) + gz(demoManifest), jsGzip: gz(demoJs), readerGzip: gz(lectorJs), phoneCssGzip: gz(phoneCss),
-    voice: voz.voice && { ...voz.voice, built: Object.keys(vozFiles).length, bytes: Object.keys(vozFiles).reduce((n, id) => n + statSync(voiceFile(voz, id)).size, 0), seconds: Math.round(Object.values(voz.lines).reduce((n, l) => n + l.seconds, 0)) },
+    voice: voz.voice && { ...voz.voice, built: spoken.length, bytes: Object.values(vozFiles).flatMap((x) => Object.values(x)).reduce((n, f) => n + statSync(join(DIST, f)).size, 0), seconds: Math.round(Object.values(voz.lines).reduce((n, l) => n + l.seconds, 0)) },
   },
   banks: BANKS.length,
   appVersion: { version: release.release?.version ?? null, source: release.source },

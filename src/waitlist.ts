@@ -3,8 +3,9 @@
  * Stores only email, created_at and consent_version. Works as a plain form post (303 to a static page) and with fetch
  * (`Accept: application/json` → JSON state). Duplicates and honeypot hits look exactly like a success.
  */
-// 1.3 = the policy with sample contributions and the admin panel (decision 0020); this branch publishes it.
-export const CONSENT_VERSION = "1.3";
+// The privacy policy's version, moved in the same deploy that publishes it. 1.3 = the text of 2026-12-18 (samples, ideas,
+// admin panel); 1.4 = the draft of 2026-12-22 (design/docs/launch/politica-de-privacidad.md, note 6i).
+export const CONSENT_VERSION = "1.4";
 export const RATE_LIMIT_MAX = 5;
 export const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 export const MAX_BODY_BYTES = 4096;

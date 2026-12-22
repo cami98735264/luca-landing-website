@@ -13,7 +13,7 @@ This is the public repo of the site (decision 0018, item 7), moved out of the pr
 | `release.json` | Last known app release for the footer (*Luca 0.7.412 · versión de prueba*, decision 0022): **generated** by luca-app's `node scripts/version/release.mjs docs`, never edited by hand. Publication builds ask `GET https://luca.api.web-projects.app/v1/version` first (5 s; `LUCA_VERSION_FETCH=0` skips) and use this file when the API can't answer; plain `pnpm build` and the tests use only this file |
 | `vendor/luca-tell.js` | Luca's reader (decision 0011), a **generated** bundle; see its header for the source commit |
 | `public/` | Committed static files: Plus Jakarta Sans subsets (OFL, `fonts/OFL.txt`), bank marks made from `design/`, the demo video (`video/`: MP4, WebM, poster, WebVTT captions, one still per step, `video.json`) made by luca-app `scripts/site-video` |
-| `scripts/` | `build.ts` (→ `dist/`), `page.ts` (markup), `markdown.ts` (privacy page), `site-data.ts` (content data), `images.ts`, `subset-fonts.sh`, `check-publish.ts` |
+| `scripts/` | `build.ts` (→ `dist/`), `page.ts` (markup), `markdown.ts` (`/privacidad`, `/eliminar-cuenta` and the contribution terms, from `design/docs/launch/`), `site-data.ts` (content data), `images.ts`, `subset-fonts.sh`, `check-publish.ts` |
 | `src/` | The Worker: `worker.ts`, `waitlist.ts` (`POST /avisame`), `video.ts` (byte ranges for `/video/*`: static assets ignore `Range`, Safari needs 206), `headers.ts` (CSP and security headers) |
 | `migrations/` | D1 `luca-site`: `waitlist(email, created_at, consent_version)` + `rate_limit` |
 | `test/` | Vitest: the waitlist endpoint (D1 via `node:sqlite`) and the build (no third-party requests, no storage, CSP hashes, JS budget, claims, no personal data) |

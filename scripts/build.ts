@@ -5,7 +5,7 @@
  *               video (public/video/, made by luca-app scripts/site-video)
  *   vendor/   — Luca's reader, generated from luca-app (see the header of vendor/luca-tell.js)
  *   web/      — CSS, browser scripts, icons
- * Output: index.html with inlined CSS, simple pages (pruebalo, privacidad, gracias, avisame/*, 404), hashed JS/CSS, _headers.
+ * Output: index.html with inlined CSS, simple pages (pruebalo, privacidad, eliminar-cuenta, gracias, avisame/*, 404), hashed JS/CSS, _headers.
  */
 import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -117,6 +117,9 @@ page("404", "No encontramos esta página · Luca", "Esta página no existe.",
 const policy = privacyHtml(read(join(DESIGN, "docs/launch/politica-de-privacidad.md")), process.env.LUCA_POLICY_PUBLISH === "1");
 page("pruebalo", "Pruébalo · Luca", "Escribe un gasto como se lo dirías a un amigo y mira cómo lo lee Luca, en tu navegador.", pruebaloBody({ icon, bankImg }), false, [tellFile]);
 page("privacidad", "Política de privacidad · Luca", "Cómo trata Luca tus datos personales, según la Ley 1581 de 2012.", `<article class="prose">${policy}</article>`, false);
+// Google Play asks for a page to request account deletion without the app (design/docs/site/landing-page.md §11).
+const deletion = read(join(DESIGN, "docs/launch/eliminar-cuenta.md")).replace(/^>.*\n+/, "");
+page("eliminar-cuenta", "Eliminar tu cuenta · Luca", "Cómo eliminar tu cuenta de Luca y sus datos, desde la app o por correo, y qué se borra.", `<article class="prose">${markdownToHtml(deletion)}</article>`, false);
 
 /* ---------- Aportar muestras + Envíanos una idea (decision 0020 §2, §8, §9) ----------
  * One switch (owner, 2026-12-18): until policy 1.3 is approved and CONTRIBUTIONS_LIVE is on, none of these pages exist

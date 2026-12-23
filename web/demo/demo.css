@@ -33,7 +33,7 @@
 .cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .ia { flex: none; font-size: 0.75rem; color: var(--color-on-brand-deep-muted); }
 .locucion[hidden] { display: none; }
-.locucion .guia-btn { float: right; margin: -12px -10px 0 4px; }
+.locucion .guia-btn { float: right; margin: -12px -10px 0 14px; }
 .btn-linea { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--color-on-brand-deep-muted); }
 .guia-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; margin-top: auto; }
 .guia-btns .btn { min-height: 48px; margin-right: 8px; }

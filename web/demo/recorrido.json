@@ -45,7 +45,7 @@
       "ayuda": { "t": "Toca el correo que está arriba.", "pausa": 0 } },
     {"id": "lista", "chapter": 2, "at": "03-movimientos#recorrido-lista", "tap": ".voice-btn", "to": "04-cuentale#escribiendo-vacio", "reloj": "1:26", "mira": ".list .tx:first-child", "say": "D1 sigue una sola vez. ¿Y lo que pagas en efectivo? Toca el botón coral.",
       "voz": [
-        { "t": "Aquí está tu compra en De Uno, ¡una sola vez, aunque llegaron dos avisos!", "pausa": 250, "con": "mira" },
+        { "t": "Aquí está tu compra en D1, ¡una sola vez, aunque llegaron dos avisos!", "dicho": "Aquí está tu compra en De Uno, ¡una sola vez, aunque llegaron dos avisos!", "pausa": 250, "con": "mira" },
         { "t": "¿Y cuando pagas en efectivo? Ahí ningún banco me avisa, así que me lo cuentas tú.", "pausa": 250 },
         { "t": "Toca el botón coral, y vas a ver qué fácil es.", "pausa": 0, "con": "toca" }
       ],

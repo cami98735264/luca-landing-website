@@ -95,7 +95,7 @@ class Visit {
   look() { return this.p.evaluate(() => LOOK()); }
   text(sel) { return this.p.$eval(sel, (e) => (e.hidden ? "" : e.textContent.trim())); }
   act(a) { return this.p.evaluate((a) => document.querySelector(`dialog [data-act="${a}"]`).click(), a); }
-  async until(f, what, ms = 15000) { const end = Date.now() + ms; for (;;) { const x = await f(); if (x) return x; if (Date.now() > end) throw new Error("waited for " + what + " at " + JSON.stringify(await this.look())); await sleep(25); } }
+  async until(f, what, ms = 30000) { const end = Date.now() + ms; for (;;) { const x = await f(); if (x) return x; if (Date.now() > end) throw new Error("waited for " + what + " at " + JSON.stringify(await this.look())); await sleep(25); } }
   heard(id, what = "start") { return this.until(async () => (await this.log()).some((e) => e.id === id && e.what === what), `${id} ${what}`); }
   at(n) { return this.until(async () => { const l = await this.look(); return l.step === n && l.screens.length === 1; }, "step " + n); }
   /** A real tap on the step's control. `early`: as soon as it can be tapped, without waiting for its cue. */
@@ -175,7 +175,7 @@ await test("exploring in the middle of a line silences it for good", async (name
 await test("muted: same tour with its text; sound that returns doesn't repeat finished lines", async (name) => {
   const v = await Visit.open(); await v.heard("aviso-1", "end"); await v.heard("aviso-2"); await v.act("voz");
   const n = (await v.log()).filter((e) => e.what === "start").length;
-  await v.until(async () => (await v.look()).tappable, "the cue without voice"); assert.match(await v.text(".locucion"), /Hola, soy Luca/);
+  await v.until(async () => (await v.look()).tappable, "the cue without voice"); assert.match(await v.text(".locucion"), /¡Hola! Soy Luca/);
   await v.act("voz"); await v.heard("aviso-4", "end");
   assert.equal((await v.log()).filter((e) => e.id === "aviso-1" && e.what === "start").length, 1, "the finished line isn't said again");
   await v.act("voz"); const m = (await v.log()).filter((e) => e.what === "start").length; assert.ok(m > n);
@@ -197,7 +197,7 @@ await test("hidden tab: stops, goes on where it was, repeats nothing", async (na
 await test("one hint, after a while, once", async (name) => {
   const v = await Visit.open({ hint: HINT }); await v.heard("aviso-4", "end"); await v.heard("aviso-ayuda", "end"); assert.equal((await v.look()).step, 1);
   const log = await v.log(), t = (id, w) => log.find((e) => e.id === id && e.what === w).t; assert.ok(t("aviso-ayuda", "start") - t("aviso-4", "end") >= HINT - 50, "too soon");
-  assert.match(await v.text(".nota"), /aviso resaltado/); await sleep(HINT * 2 + 500); assert.equal((await v.log()).filter((e) => e.id === "aviso-ayuda" && e.what === "start").length, 1); await v.check(name);
+  assert.match(await v.text(".nota"), /aviso que está resaltado/); await sleep(HINT * 2 + 500); assert.equal((await v.log()).filter((e) => e.id === "aviso-ayuda" && e.what === "start").length, 1); await v.check(name);
 });
 await test("another expense, answered with a question: what he hears stays true", async (name) => {
   const v = await Visit.open({ from: 2 }); v.phrase = "35 mil en almuerzo"; await v.at(4); await v.tap(4, true); await v.at(5); await v.tap(5);

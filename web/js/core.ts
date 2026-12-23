@@ -39,10 +39,14 @@ function initVideo() {
   const steps = $$<HTMLElement>("#pasos [data-step]");
   // The big button replaces the native controls until the first play (no-JS visitors keep the native ones).
   v.controls = false;
+  // The alert lands when the phone is on screen (on phones it is below the first view), once.
+  const phone = $(".portada")!;
+  const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { phone.classList.add("viva"); seen.disconnect(); } }, { threshold: 0.35 });
+  seen.observe(phone);
   const reveal = () => {
     v.controls = true;
     openers.forEach((b) => { b.hidden = true; });
-    $(".invita")!.hidden = true;
+    $(".portada")!.hidden = true;
     $("[data-pie-demo]")!.hidden = true;
     $("[data-pie-video]")!.classList.remove("no-js-only");
   };
@@ -61,7 +65,7 @@ function initVideo() {
     if (failed) { otherwise(); return; }
     if (from.getAttribute("aria-busy") === "true") return;
     from.setAttribute("aria-busy", "true");
-    const label = $("span", from.dataset.abre === "inicio" ? from : openers.at(-1)!)!, was = label.textContent;
+    const label = $(".prueba span")!, was = label.textContent;
     label.textContent = "Abriendo…";
     void fetch(fig.dataset.manifiesto!).catch(() => {}); // asked for together with the script: one round trip less
     try { await (await load()).open(fig.dataset.manifiesto!, from, step, tapped); } catch { failed = true; otherwise(); }

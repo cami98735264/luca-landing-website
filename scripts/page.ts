@@ -45,17 +45,21 @@ export type DemoOpen = { js: string; manifest: string; aviso: { title: string; t
 function demoVideo(h: Helpers, v: VideoMeta, d: DemoOpen): string {
   const secs = Math.round(v.duration);
   return `<figure class="demo" aria-labelledby="video-titulo" data-demo="${d.js}" data-manifiesto="${d.manifest}">
-  <div class="demo-frame">
+  <div class="demo-frame"><div class="fono">
     <video id="demo-video" controls preload="none" playsinline width="${v.width}" height="${v.height}" poster="/video/${v.poster}" aria-describedby="pasos">
       <source src="/video/${v.webm.file}" type='video/webm; codecs="vp9"'>
       <source src="/video/${v.mp4.file}" type="video/mp4">
       <track kind="captions" srclang="es" label="Español" src="/video/${v.vtt}">
       <p>Tu navegador no reproduce el video. <a href="/video/${v.mp4.file}">Descárgalo (MP4)</a>.</p>
     </video>
-    <button type="button" class="hero-aviso js-only" data-abre="aviso"><img src="/favicon.svg" width="36" height="36" alt=""><span><strong>${esc(d.aviso.title)}</strong> ${esc(d.aviso.text)}</span></button>
-    <div class="invita js-only"><p>Prueba Luca sin instalar nada</p><button type="button" class="play" data-abre="inicio">${h.icon("play")}<span>Empezar la demo</span></button></div>
-  </div>
-  <figcaption id="video-titulo"><span class="js-only" data-pie-demo>Demo interactiva: tocas y Luca responde. Con datos de ejemplo.</span><span class="no-js-only" data-pie-video>Así funciona Luca: la app real, ${secs} segundos, con subtítulos y sin sonido.</span></figcaption>
+    <div class="portada js-only">
+      <img src="/img/hero-despues.webp" width="640" height="1385" alt="Inicio de Luca, con la compra en Rappi ya anotada" fetchpriority="high">
+      <span class="p-saldo" aria-hidden="true"></span><span class="p-nueva" aria-hidden="true"></span><span class="p-caja" aria-hidden="true"><i class="p-lista"></i></span>
+      <button type="button" class="p-toca" data-abre="inicio" aria-label="Probar la demo en este teléfono"></button>
+      <button type="button" class="hero-aviso" data-abre="aviso"><img src="/favicon.svg" width="36" height="36" alt=""><span><strong>${esc(d.aviso.title)}</strong> ${esc(d.aviso.text)}</span></button>
+    </div>
+  </div></div>
+  <figcaption id="video-titulo"><span class="js-only" data-pie-demo>Toca el teléfono: Luca te responde. Los datos son de ejemplo.</span><span class="no-js-only" data-pie-video>Así funciona Luca: la app real, ${secs} segundos, con subtítulos y sin sonido.</span></figcaption>
 </figure>`;
 }
 
@@ -82,7 +86,7 @@ export function indexPage(h: Helpers, opts: { css: string; headScript: string; c
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${["400Regular", "500Medium", "700Bold", "800ExtraBold"].map((w) => `<link rel="preload" href="/fonts/PlusJakartaSans-${w}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}
-<link rel="preload" as="image" href="/video/${v.poster}" fetchpriority="high">
+<link rel="preload" as="image" href="/img/hero-despues.webp" fetchpriority="high">
 <script>${opts.headScript}</script>
 <style>${opts.css}</style>
 <script src="${opts.coreJs}" type="module"></script>
@@ -115,7 +119,7 @@ ${["400Regular", "500Medium", "700Bold", "800ExtraBold"].map((w) => `<link rel="
         <li>${h.icon("key-round")}Sin claves de tu banco</li>
         <li>${h.icon("lock")}Tus movimientos solo los ves tú</li>
       </ul>
-      <button type="button" class="btn prueba js-only" data-abre="inicio">${h.icon("play")}<span>Prueba Luca ahora</span></button>
+      <div class="prueba js-only"><button type="button" class="btn btn-accent" data-abre="inicio">${h.icon("play")}<span>Probar la demo</span></button><p>Sin instalar nada. A tu ritmo, con voz o sin ella.</p></div>
       ${waitlistForm("avisame", h)}
     </div>
     <div class="hero-visual" id="video">

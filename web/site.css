@@ -132,44 +132,54 @@ html:not(.js) .js-only { display: none !important; }
 .facts-row li { display: flex; align-items: center; gap: 8px; }
 .facts-row svg { width: 20px; height: 20px; flex: none; color: var(--color-on-brand-deep-muted); }
 .hero-copy > .wl { margin-top: 28px; }
-.prueba { width: 100%; margin-top: 22px; background: none; color: var(--color-on-brand-deep); box-shadow: inset 0 0 0 2px var(--color-on-brand-deep); }
+.prueba { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 28px; }
+.prueba p { flex: 1 1 14rem; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-on-brand-deep-muted); }
+.prueba .btn { min-height: 58px; padding: 0 28px 0 22px; font-size: 1.0625rem; font-weight: 800; }
 .prueba svg { fill: currentColor; }
-@media (min-width: 960px) { .prueba { display: none; } }
+@media (max-width: 559px) { .prueba .btn { width: 100%; } .prueba p { flex-basis: 100%; text-align: center; } }
+.btn-accent { background: var(--color-accent); color: var(--color-on-accent); }
+@media (hover: hover) { .btn-accent:hover { background: #ff8373; } }
 .hero-visual { display: grid; justify-items: center; }
 @media (min-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 64px; }
 }
 
-/* ---- Demo video (real app footage; captions burned in, so the frame needs no overlay text) ---- */
-.demo { display: grid; gap: 12px; justify-items: center; width: min(330px, 100%); }
-/* Desktop: the whole video fits in the first view (frame 600 × 1368). */
-@media (min-width: 960px) { .demo { width: min(330px, 100%, calc((100svh - var(--header-h) - 150px) * 600 / 1368)); } }
-.demo-frame { position: relative; width: 100%; aspect-ratio: 600 / 1368; border-radius: var(--rounded-xl); overflow: hidden; background: var(--color-brand-deep);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), var(--shadow); }
-.demo video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--color-brand-deep); }
-/* The invitation: the screen behind is dimmed so the white button can't be taken for one of Luca's own. */
-.invita { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 90px 16px 16px; text-align: center; color: #fff;
-  background: linear-gradient(rgba(11, 30, 21, 0.5), rgba(11, 30, 21, 0.8) 38%, rgba(11, 30, 21, 0.8) 66%, rgba(11, 30, 21, 0.5)); }
-.invita p { margin: 0; max-width: 12ch; font-weight: 800; font-size: 1.5rem; line-height: 1.2; text-wrap: balance; }
-.invita[hidden] { display: none; }
-.play { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 24px 0 10px; border: 0; border-radius: var(--rounded-full); background: #fff; color: #0f3b28;
-  font-weight: 800; font-size: 1.0625rem; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); transition: transform var(--motion-duration-fast) var(--motion-ease-standard); }
-/* A ring that calls three times and rests: an invitation, not a nag. */
-.play::before { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 3px #fff; opacity: 0; pointer-events: none; animation: llama 1.8s var(--motion-ease-standard) 1.2s 3; }
-@keyframes llama { 0% { transform: none; opacity: 0.7; } 70%, 100% { transform: scale(1.12, 1.35); opacity: 0; } }
-@media (hover: hover) { .play:hover { transform: scale(1.04); } }
-.play:active { transform: scale(var(--motion-scale-press)); }
-.play[aria-busy="true"], .hero-aviso[aria-busy="true"] { opacity: 0.75; }
-/* The first alert of the demo drops in on the hero's phone; tapping it is the tour's first step. */
-.hero-aviso { z-index: 1; position: absolute; left: 10px; right: 10px; top: 14px; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; border: 0; border-radius: var(--rounded-lg); background: var(--color-surface); color: var(--color-ink); font-size: 0.8125rem; line-height: 1.35; text-align: left; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); cursor: pointer; animation: aviso-baja var(--motion-duration-base) var(--motion-ease-enter) calc(var(--motion-duration-slow) * 2) backwards; }
-.hero-aviso img { flex: none; border-radius: 9px; }
+/* ---- The hero's phone: Luca's own Inicio; an alert lands and becomes a movement, once. Nothing sits on the screen but Luca. ---- */
+.demo { display: grid; gap: 18px; justify-items: center; width: min(320px, 100%); }
+/* Desktop: the whole phone fits in the first view. */
+@media (min-width: 960px) { .demo { width: min(330px, 100%, calc((100svh - var(--header-h) - 130px) * 390 / 844)); } }
+.demo-frame { position: relative; width: 100%; padding: 9px; border-radius: 50px; background: linear-gradient(145deg, #39433f, #12181a 28%, #0b1011 70%, #2b3431);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 0 0 1.5px rgba(0, 0, 0, 0.55), 0 36px 70px -18px rgba(0, 0, 0, 0.6), 0 12px 24px rgba(0, 0, 0, 0.22); transition: transform var(--motion-duration-base) var(--motion-ease-standard); }
+.demo-frame::after { content: ""; position: absolute; right: -3px; top: 24%; width: 3px; height: 13%; border-radius: 0 3px 3px 0; background: #39433f; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .demo-frame:has(.portada:not([hidden]) button:hover) { transform: translateY(-6px); } }
+.fono { --pt: calc(100cqw / 390); container-type: inline-size; position: relative; aspect-ratio: 390 / 844; border-radius: 41px; overflow: hidden; background: #0b1011; }
+.demo video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--color-brand-deep); }
+.portada { position: absolute; inset: 0; background: #f4f6f5; }
+.portada[hidden] { display: none; }
+.portada > img { display: block; width: 100%; height: 100%; }
+.portada > span { position: absolute; left: calc(100cqw * 20 / 390); width: calc(100cqw * 350 / 390); background: url("/img/hero-antes.webp") 0 0 / 100cqw auto; }
+/* Positions in the phone's points (public/img/hero.json, printed by scripts/hero.mjs). */
+.p-saldo { top: calc(100cqw * 162.1 / 390); height: calc(100cqw * 267.9 / 390); background-position: calc(100cqw * -20 / 390) calc(100cqw * -162.1 / 390) !important; border-radius: calc(100cqw * 28 / 390); }
+.portada > .p-caja { top: calc(100cqw * 610.4 / 390); height: calc(100cqw * 145.6 / 390); /* down to the tab bar (756) */ background: none; overflow: hidden; }
+.p-lista { display: block; height: 100%; background: url("/img/hero-antes.webp") calc(100cqw * -20 / 390) calc(100cqw * -610.4 / 390) / 100cqw auto; }
+.portada > .p-nueva { top: calc(100cqw * 610.4 / 390); height: calc(100cqw * 64 / 390); background: none; border-radius: calc(100cqw * 20 / 390) calc(100cqw * 20 / 390) 0 0; box-shadow: inset 0 0 0 2.5px #1f7a4d; opacity: 0; }
+.p-toca { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: inherit; }
+.p-toca:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -6px; }
+/* The tour's first alert: tapping it is the tour's first step. */
+.hero-aviso { position: absolute; left: calc(100cqw * 10 / 390); right: calc(100cqw * 10 / 390); top: calc(100cqw * 46 / 390); display: flex; align-items: center; gap: calc(100cqw * 12 / 390); min-height: 56px; padding: calc(100cqw * 12 / 390); border: 0; border-radius: calc(100cqw * 24 / 390); background: #fff; color: #1b2022; font-size: calc(100cqw * 15.5 / 390); line-height: 1.35; text-align: left; box-shadow: 0 10px 30px rgba(12, 40, 28, 0.32); cursor: pointer; transform: translateY(-220%); }
+.hero-aviso img { flex: none; width: calc(100cqw * 42 / 390); height: auto; border-radius: 24%; }
 .hero-aviso strong { display: block; }
-.hero-aviso:active { transform: scale(var(--motion-scale-press)); }
-.hero-aviso:focus-visible { outline: 3px solid var(--color-on-brand-deep); outline-offset: 2px; }
-@keyframes aviso-baja { from { transform: translateY(-140%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-aviso, .play::before { animation: none; } }
-.play svg { flex: none; width: 42px; height: 42px; padding: 11px 10px 11px 12px; border-radius: 50%; background: var(--color-accent); color: #1b2022; fill: currentColor; }
-.play:focus-visible { outline: 3px solid var(--color-on-brand-deep); outline-offset: 3px; }
+.hero-aviso:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.portada button[aria-busy="true"], .prueba button[aria-busy="true"] { opacity: 0.75; }
+.viva .hero-aviso { animation: p-baja var(--motion-duration-slow) var(--motion-ease-enter) 0.7s both; }
+.viva .p-lista { animation: p-corre var(--motion-duration-slow) var(--motion-ease-standard) 1.7s both; }
+.viva .p-saldo { animation: p-cede var(--motion-duration-instant) var(--motion-ease-standard) 1.8s both; }
+.viva .p-nueva { animation: p-senala 2.4s var(--motion-ease-standard) 2s both; }
+@keyframes p-baja { from { transform: translateY(-220%); } to { transform: none; } }
+@keyframes p-corre { 0% { transform: none; opacity: 1; } 99% { opacity: 1; } 100% { transform: translateY(calc(100cqw * 64 / 390)); opacity: 0; } }
+@keyframes p-cede { to { opacity: 0; } }
+@keyframes p-senala { 0%, 100% { opacity: 0; } 18%, 65% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .p-saldo, .portada > .p-caja, .p-nueva { display: none; } .hero-aviso { transform: none; animation: none !important; } }
 .demo figcaption { font-size: 0.8125rem; line-height: 1.4; text-align: center; color: var(--color-on-brand-deep-muted); max-width: 30ch; }
 
 /* ---- Waitlist form ---- */

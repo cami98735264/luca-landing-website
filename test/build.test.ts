@@ -116,6 +116,18 @@ describe("site build", () => {
     for (const part of rest) expect(index).not.toContain(part);
   });
 
+  it("the hero's phone animates over the pictures it was measured on (node scripts/hero.mjs)", () => {
+    type Box = [number, number, number, number];
+    const g = JSON.parse(readFileSync(SITE + "public/img/hero.json", "utf8")) as Record<"antes" | "despues", { list: Box; row: Box; balance: Box; tabs: Box }>;
+    const css = readFileSync(SITE + "web/site.css", "utf8"), at = (n: number) => `calc(100cqw * ${Math.round(n * 10) / 10} / 390)`;
+    const rule = (sel: string) => css.slice(css.indexOf(sel + " {"), css.indexOf("}", css.indexOf(sel + " {")));
+    expect(g.antes.balance).toEqual(g.despues.balance);
+    expect(rule(".p-saldo")).toContain(`top: ${at(g.antes.balance[1])}; height: ${at(g.antes.balance[3])}`);
+    expect(rule(".portada > .p-caja")).toContain(`top: ${at(g.antes.list[1])}; height: ${at(g.antes.tabs[1] - g.antes.list[1])}`);
+    expect(rule(".portada > .p-nueva")).toContain(`top: ${at(g.despues.row[1])}; height: ${at(g.despues.row[3])}`);
+    expect(css).toContain(`translateY(${at(g.antes.row[3])})`);
+  });
+
   it("shows the real-app video: self-hosted, within budget, never autoplays, captions track, no-JS stills", () => {
     const video = index.match(/<video [^>]*>/)?.[0] ?? "";
     expect(video).toMatch(/preload="none"/);

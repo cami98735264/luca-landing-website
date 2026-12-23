@@ -42,6 +42,7 @@ function initVideo() {
   const reveal = () => {
     v.controls = true;
     openers.forEach((b) => { b.hidden = true; });
+    $(".invita")!.hidden = true;
     $("[data-pie-demo]")!.hidden = true;
     $("[data-pie-video]")!.classList.remove("no-js-only");
   };
@@ -60,14 +61,17 @@ function initVideo() {
     if (failed) { otherwise(); return; }
     if (from.getAttribute("aria-busy") === "true") return;
     from.setAttribute("aria-busy", "true");
-    const label = $("span", openers.at(-1)!)!, was = label.textContent;
+    const label = $("span", from.dataset.abre === "inicio" ? from : openers.at(-1)!)!, was = label.textContent;
     label.textContent = "Abriendo…";
     void fetch(fig.dataset.manifiesto!).catch(() => {}); // asked for together with the script: one round trip less
     try { await (await load()).open(fig.dataset.manifiesto!, from, step, tapped); } catch { failed = true; otherwise(); }
     label.textContent = was;
     from.removeAttribute("aria-busy");
   };
-  for (const b of openers) b.addEventListener("click", () => void open(b, -1, b.dataset.abre === "aviso", () => start()));
+  for (const b of openers) b.addEventListener("click", () => void open(b, -1, b.dataset.abre === "aviso", () => {
+    start();
+    if (!fig.contains(b)) v.scrollIntoView({ block: "center", behavior: reduced.matches ? "auto" : "smooth" }); // the button near the title, on phones
+  }));
   v.addEventListener("play", reveal);
   for (const b of $$<HTMLButtonElement>("[data-seek]")) {
     b.addEventListener("click", () => void open(b, Number(b.closest<HTMLElement>("[data-step]")!.dataset.step) - 1, false, () => {

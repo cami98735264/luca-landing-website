@@ -53,7 +53,7 @@ function demoVideo(h: Helpers, v: VideoMeta, d: DemoOpen): string {
       <p>Tu navegador no reproduce el video. <a href="/video/${v.mp4.file}">Descárgalo (MP4)</a>.</p>
     </video>
     <button type="button" class="hero-aviso js-only" data-abre="aviso"><img src="/favicon.svg" width="36" height="36" alt=""><span><strong>${esc(d.aviso.title)}</strong> ${esc(d.aviso.text)}</span></button>
-    <button type="button" class="play js-only" data-abre="inicio">${h.icon("play")}<span>Prueba Luca aquí</span></button>
+    <div class="invita js-only"><p>Prueba Luca sin instalar nada</p><button type="button" class="play" data-abre="inicio">${h.icon("play")}<span>Empezar la demo</span></button></div>
   </div>
   <figcaption id="video-titulo"><span class="js-only" data-pie-demo>Demo interactiva: tocas y Luca responde. Con datos de ejemplo.</span><span class="no-js-only" data-pie-video>Así funciona Luca: la app real, ${secs} segundos, con subtítulos y sin sonido.</span></figcaption>
 </figure>`;
@@ -115,6 +115,7 @@ ${["400Regular", "500Medium", "700Bold", "800ExtraBold"].map((w) => `<link rel="
         <li>${h.icon("key-round")}Sin claves de tu banco</li>
         <li>${h.icon("lock")}Tus movimientos solo los ves tú</li>
       </ul>
+      <button type="button" class="btn prueba js-only" data-abre="inicio">${h.icon("play")}<span>Prueba Luca ahora</span></button>
       ${waitlistForm("avisame", h)}
     </div>
     <div class="hero-visual" id="video">

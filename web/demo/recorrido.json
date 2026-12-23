@@ -20,132 +20,126 @@
   "steps": [
     {"id": "aviso", "chapter": 0, "at": "02-inicio/notificaciones#recorrido-compra", "tap": ".notif[data-aviso=\"luca\"]", "to": "03-movimientos/detalle-movimiento/editar-movimiento#default", "reloj": "1:24", "avisos": [".notif[data-aviso=\"banco\"]", ".notif[data-aviso=\"luca\"]"], "say": "Pagaste en Rappi con Nequi. Toca el aviso de Luca.",
       "voz": [
-        {"t": "Hola, soy Luca.", "pausa": 600},
-        {"t": "Acabas de pagar cuarenta y dos mil novecientos pesos en Rappi.", "pausa": 600, "con": "aviso"},
-        {"t": "Nequi te avisó, y yo leí esa alerta.", "pausa": 600, "con": "aviso"},
-        {"t": "Toca mi aviso para ver qué hice con ella.", "pausa": 0, "con": "toca"}
+        { "t": "¡Hola! Soy Luca, y te voy a mostrar todo lo que hago por ti.", "pausa": 250 },
+        { "t": "Imagina que acabas de pedir un domicilio en Rappi.", "pausa": 0, "con": "aviso" },
+        { "t": "¡Y mira, ya te llegó el aviso!", "pausa": 250, "con": "aviso" },
+        { "t": "Tócalo, y descubre lo que hice con él.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Bien, ya estás dentro de Luca.", "pausa": 700},
-      "ayuda": {"t": "Cuando quieras, toca el aviso resaltado.", "pausa": 0} },
+      "hecho": { "t": "¡Eso es! Ya estás adentro.", "pausa": 700 },
+      "ayuda": { "t": "Cuando quieras, toca el aviso que está resaltado.", "pausa": 0 } },
     {"id": "guardado", "chapter": 0, "at": "03-movimientos/detalle-movimiento/editar-movimiento#default", "tap": "[aria-label=\"Cerrar\"]", "to": "03-movimientos#recorrido-correo", "reloj": "1:24", "say": "El gasto ya está guardado y no escribiste nada. Ciérralo.",
       "voz": [
-        {"t": "Este gasto ya quedó guardado.", "pausa": 600},
-        {"t": "Yo puse el monto y la categoría.", "pausa": 500},
-        {"t": "Tú no tuviste que escribir nada.", "pausa": 700},
-        {"t": "Toca la equis para cerrarlo.", "pausa": 0, "con": "toca"}
+        { "t": "¿Ves? El gasto ya quedó guardado, con su valor y su categoría, ¡y tú no tuviste que escribir nada!", "pausa": 250 },
+        { "t": "Ahora cierra aquí arriba, que viene una de mis partes favoritas.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Ahora estás en tus movimientos.", "pausa": 700},
-      "ayuda": {"t": "La equis está arriba, junto al título.", "pausa": 0} },
+      "hecho": { "t": "Estos son tus movimientos.", "pausa": 700 },
+      "ayuda": { "t": "La equis está arriba, junto al título.", "pausa": 0 } },
     {"id": "correo", "chapter": 1, "at": "03-movimientos#recorrido-correo", "tap": ".notif", "to": "03-movimientos#recorrido-lista", "reloj": "1:26", "avisos": [".notif"], "say": "Davivienda ya te avisó por SMS de la compra en D1. Ahora llega el correo. Quítalo con un toque.",
       "voz": [
-        {"t": "Hace un momento también pagaste en D1.", "pausa": 500, "dicho": "Hace un momento también pagaste en De Uno."},
-        {"t": "Davivienda ya te había avisado por mensaje.", "pausa": 600},
-        {"t": "Ahora te llega un correo de la misma compra.", "pausa": 700, "con": "aviso"},
-        {"t": "Toca el aviso para quitarlo.", "pausa": 0, "con": "toca"}
+        { "t": "¿Te ha pasado que pagas una sola vez, y el banco te avisa dos veces?", "pausa": 250 },
+        { "t": "Primero llega un mensaje, y después un correo de la misma compra.", "pausa": 250, "con": "aviso" },
+        { "t": "Pues no te preocupes, porque yo me doy cuenta, ¡y la cuento una sola vez!", "pausa": 250 },
+        { "t": "Toca el correo para quitarlo, y te lo muestro.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Listo, el aviso se fue.", "pausa": 700},
-      "ayuda": {"t": "Toca el correo que está arriba.", "pausa": 0} },
+      "hecho": { "t": "¡Listo! Ahora mira tu lista.", "pausa": 700 },
+      "ayuda": { "t": "Toca el correo que está arriba.", "pausa": 0 } },
     {"id": "lista", "chapter": 2, "at": "03-movimientos#recorrido-lista", "tap": ".voice-btn", "to": "04-cuentale#escribiendo-vacio", "reloj": "1:26", "mira": ".list .tx:first-child", "say": "D1 sigue una sola vez. ¿Y lo que pagas en efectivo? Toca el botón coral.",
       "voz": [
-        {"t": "La compra de D1 aparece una sola vez.", "pausa": 500, "dicho": "La compra de De Uno aparece una sola vez.", "con": "mira"},
-        {"t": "Llegaron dos alertas y yo conté una compra.", "pausa": 800},
-        {"t": "El efectivo es distinto, porque ningún banco me avisa.", "pausa": 600},
-        {"t": "Cuéntamelo tú con el botón coral.", "pausa": 0, "con": "toca"}
+        { "t": "Aquí está tu compra en De Uno, ¡una sola vez, aunque llegaron dos avisos!", "pausa": 250, "con": "mira" },
+        { "t": "¿Y cuando pagas en efectivo? Ahí ningún banco me avisa, así que me lo cuentas tú.", "pausa": 250 },
+        { "t": "Toca el botón coral, y vas a ver qué fácil es.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Aquí me cuentas lo que quieras anotar.", "pausa": 700},
-      "ayuda": {"t": "El botón coral está abajo, en el centro.", "pausa": 0} },
+      "hecho": { "t": "Aquí me cuentas lo que quieras anotar.", "pausa": 700 },
+      "ayuda": { "t": "El botón coral está abajo, en el centro.", "pausa": 0 } },
     {"id": "escribir", "chapter": 2, "at": "04-cuentale#escribiendo-vacio", "tap": ".textbox .sendbtn", "to": "04-cuentale/revision#recorrido-efectivo", "reloj": "1:27", "escribe": {"caja": ".textbox", "ejemplo": "pagué 12 mil de taxi en efectivo", "boton": "Escribir el ejemplo", "enviar": "04-cuentale#escribiendo", "pregunta": "04-cuentale/revision#con-pregunta", "efectivo": 80000}, "say": "Escribe un gasto como se lo dirías a un amigo.", "hint": "Lo lee el lector de Luca aquí, en tu navegador. No se envía nada.",
       "voz": [
-        {"t": "Escríbeme un gasto con tus palabras.", "pausa": 500, "con": "mira"},
-        {"t": "Dime cuánto fue y con qué pagaste.", "pausa": 700},
-        {"t": "Lo que escribas se queda en tu navegador.", "pausa": 600},
-        {"t": "También puedes usar el ejemplo.", "pausa": 0}
+        { "t": "Escríbeme un gasto, como si se lo contaras a un amigo.", "pausa": 250, "con": "mira" },
+        { "t": "Dime cuánto fue y con qué pagaste, y yo me encargo del resto.", "pausa": 250 },
+        { "t": "Y no te preocupes, porque lo que escribas aquí se queda en tu navegador.", "pausa": 250 },
+        { "t": "¿No se te ocurre nada? Usa el ejemplo.", "pausa": 0 }
       ],
-      "hecho": {"t": "Ya lo leí.", "pausa": 700},
-      "ayuda": {"t": "Si no se te ocurre nada, usa el ejemplo.", "pausa": 0} },
+      "hecho": { "t": "¡Perfecto! Ya lo leí.", "pausa": 700 },
+      "ayuda": { "t": "Si no se te ocurre nada, usa el ejemplo.", "pausa": 0 } },
     {"id": "revisar", "chapter": 2, "at": "04-cuentale/revision#recorrido-efectivo", "tap": ".bottom-bar .btn-primary", "to": "04-cuentale/revision#recorrido-guardado", "reloj": "1:27", "guarda": true, "say": "Esto entendió Luca. Nada se guarda sin tu OK: toca Guardar.",
       "voz": [
-        {"t": "Esto fue lo que entendí.", "pausa": 600},
-        {"t": "Revísalo con calma.", "pausa": 600},
-        {"t": "Sin tu permiso no guardo nada.", "pausa": 700},
-        {"t": "Si está bien, toca Guardar.", "pausa": 0, "con": "toca"}
+        { "t": "¡Mira! Esto fue lo que entendí.", "pausa": 250 },
+        { "t": "Revísalo con calma, porque lo que me cuentas solo lo guardo cuando tú me digas.", "pausa": 250 },
+        { "t": "Si todo está bien, toca Guardar.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Quedó guardado.", "pausa": 700},
-      "ayuda": {"t": "El botón Guardar está debajo del gasto.", "pausa": 0} },
+      "hecho": { "t": "¡Quedó guardado!", "pausa": 700 },
+      "ayuda": { "t": "El botón Guardar está debajo del gasto.", "pausa": 0 } },
     {"id": "listo", "chapter": 2, "at": "04-cuentale/revision#recorrido-guardado", "tap": ".bottom-bar .btn-text", "to": "03-movimientos#recorrido-efectivo", "reloj": "1:27", "say": "Guardado. Búscalo en tus movimientos.",
       "voz": [
-        {"t": "Tu gasto ya está con los demás.", "pausa": 600},
-        {"t": "Toca Ver mis movimientos.", "pausa": 0, "con": "toca"}
+        { "t": "¡Así de fácil! Tu gasto ya está con los demás.", "pausa": 250 },
+        { "t": "Toca Ver mis movimientos, y lo buscamos juntos.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Volvimos a tu lista.", "pausa": 700},
-      "ayuda": {"t": "Sigue con el botón Ver mis movimientos.", "pausa": 0} },
+      "hecho": { "t": "Aquí estamos, de vuelta en tu lista.", "pausa": 700 },
+      "ayuda": { "t": "Sigue con el botón Ver mis movimientos.", "pausa": 0 } },
     {"id": "movimientos", "chapter": 3, "at": "03-movimientos#recorrido-efectivo", "tap": ".tabbar .tab:first-child", "to": "02-inicio#recorrido-por-revisar", "reloj": "1:28", "entra": "[data-fila=\"efectivo\"]", "say": "Ahí está, de primero. Toca Inicio para ver cuánto tienes.",
       "voz": [
-        {"t": "Aquí está lo que me contaste.", "pausa": 600, "con": "entra"},
-        {"t": "Quedó en la misma lista que las compras del banco.", "pausa": 700},
-        {"t": "Toca Inicio para ver cuánto tienes.", "pausa": 0, "con": "toca"}
+        { "t": "¡Míralo! Aquí está lo que me contaste.", "pausa": 250, "con": "entra" },
+        { "t": "Quedó junto a las compras que leí de tus bancos, todo en un solo lugar.", "pausa": 250 },
+        { "t": "¿Y cuánta plata te queda? Toca Inicio, y te lo muestro.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Este es tu Inicio.", "pausa": 700},
-      "ayuda": {"t": "Inicio está abajo, a la izquierda.", "pausa": 0} },
+      "hecho": { "t": "Este es tu Inicio.", "pausa": 700 },
+      "ayuda": { "t": "El botón de Inicio está abajo, a la izquierda.", "pausa": 0 } },
     {"id": "por-revisar", "chapter": 3, "at": "02-inicio#recorrido-por-revisar", "tap": ".menu .mi:first-child", "to": "02-inicio/por-revisar#recorrido-envio", "reloj": "1:28", "say": "Enviaste plata por Nequi y el aviso no dice a quién. Luca te pregunta: toca «1 movimiento por revisar».",
       "voz": [
-        {"t": "Aquí ves cuánto tienes hoy.", "pausa": 700},
-        {"t": "También enviaste cincuenta mil pesos desde Nequi.", "pausa": 500},
-        {"t": "Esa alerta no dice para quién fue.", "pausa": 600},
-        {"t": "Yo no adivino, te pregunto.", "pausa": 700},
-        {"t": "Toca el movimiento por revisar.", "pausa": 0, "con": "toca"}
+        { "t": "Aquí ves cuánto tienes hoy.", "pausa": 250 },
+        { "t": "Pero mira, también enviaste cincuenta mil pesos desde Nequi, y el aviso no dice para quién fue.", "pausa": 250 },
+        { "t": "En vez de adivinar, prefiero preguntarte.", "pausa": 250 },
+        { "t": "Toca el movimiento que está por revisar.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Esta es mi pregunta.", "pausa": 700},
-      "ayuda": {"t": "Toca la tarjeta resaltada.", "pausa": 0} },
+      "hecho": { "t": "Esta es mi pregunta.", "pausa": 700 },
+      "ayuda": { "t": "Toca la tarjeta resaltada.", "pausa": 0 } },
     {"id": "pregunta", "chapter": 3, "at": "02-inicio/por-revisar#recorrido-envio", "tap": ".question .chip:first-child", "to": "02-inicio/por-revisar#recorrido-categoria", "reloj": "1:28", "say": "Respóndele con un toque: «A otra persona».",
       "voz": [
-        {"t": "El dinero pudo ser para otra persona.", "pausa": 500},
-        {"t": "También pudo pasar a otra cuenta tuya.", "pausa": 700},
-        {"t": "En este ejemplo fue para otra persona.", "pausa": 500},
-        {"t": "Elige esa respuesta.", "pausa": 0, "con": "toca"}
+        { "t": "¿Le enviaste esa plata a otra persona, o la pasaste a otra cuenta tuya?", "pausa": 250 },
+        { "t": "Parece un detalle, pero importa mucho, porque mover plata entre tus cuentas no es un gasto.", "pausa": 250 },
+        { "t": "Digamos que esta vez fue para otra persona.", "pausa": 250 },
+        { "t": "Elige esa respuesta.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Entonces sí cuenta como gasto.", "pausa": 700},
-      "ayuda": {"t": "Toca la respuesta resaltada.", "pausa": 0} },
+      "hecho": { "t": "¡Gracias! Entonces sí cuenta como gasto.", "pausa": 700 },
+      "ayuda": { "t": "Toca la respuesta resaltada.", "pausa": 0 } },
     {"id": "categoria", "chapter": 3, "at": "02-inicio/por-revisar#recorrido-categoria", "tap": ".alert + .chips .chip", "foco": ".alert + .chips .chip:nth-child(5)", "to": "02-inicio/por-revisar#vacio", "reloj": "1:28", "categoria": true, "guarda": true, "say": "Quedó como gasto. Elige en qué fue, por ejemplo Regalos.",
       "voz": [
-        {"t": "Ahora dime en qué fue.", "pausa": 700},
-        {"t": "Si fue un regalo, toca Regalos.", "pausa": 0, "con": "toca"}
+        { "t": "Y ahora cuéntame, ¿en qué fue?", "pausa": 250 },
+        { "t": "Si fue un regalo, toca Regalos.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Gracias, ya lo anoté.", "pausa": 700},
-      "ayuda": {"t": "Cualquier categoría sirve.", "pausa": 0} },
+      "hecho": { "t": "¡Listo! Ya lo anoté.", "pausa": 700 },
+      "ayuda": { "t": "Cualquier categoría sirve.", "pausa": 0 } },
     {"id": "al-dia", "chapter": 3, "at": "02-inicio/por-revisar#vacio", "tap": "[aria-label=\"Volver\"]", "to": "02-inicio#recorrido-al-dia", "reloj": "1:29", "say": "Todo al día. Vuelve a Inicio y mira tu saldo.",
       "voz": [
-        {"t": "Ya no tengo más preguntas.", "pausa": 700},
-        {"t": "Toca la flecha para volver a Inicio.", "pausa": 0, "con": "toca"}
+        { "t": "¡Y ya está! No tengo más preguntas.", "pausa": 250 },
+        { "t": "Toca la flecha para volver a Inicio, y mira lo que cambió.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Estamos de vuelta en Inicio.", "pausa": 700},
-      "ayuda": {"t": "La flecha está arriba, a la izquierda.", "pausa": 0} },
+      "hecho": { "t": "Estamos de vuelta en Inicio.", "pausa": 700 },
+      "ayuda": { "t": "La flecha está arriba, a la izquierda.", "pausa": 0 } },
     {"id": "saldo", "chapter": 4, "at": "02-inicio#recorrido-al-dia", "tap": ".tabbar .tab:nth-child(4)", "to": "05-estadisticas#recorrido", "reloj": "1:29", "via": "cargando", "mira": "[data-cifra=\"saldo\"]", "say": "Tu saldo pasó de {saldoAntes} a {saldo}. Toca Estadísticas.", "cambia": "02-inicio#recorrido-por-revisar",
       "voz": [
-        {"t": "Mira tu saldo.", "pausa": 500, "con": "mira"},
-        {"t": "Ya descuenta los cincuenta mil pesos que enviaste.", "pausa": 800, "con": "saldo"},
-        {"t": "Ahora veamos en qué se va tu plata.", "pausa": 500},
-        {"t": "Toca Estadísticas.", "pausa": 0, "con": "toca"}
+        { "t": "¡Fíjate en tu saldo!", "pausa": 250, "con": "mira" },
+        { "t": "Ya tiene en cuenta los cincuenta mil pesos que enviaste.", "pausa": 250, "con": "saldo" },
+        { "t": "Y ahora, la pregunta que todos nos hacemos, ¿en qué se me va la plata?", "pausa": 250 },
+        { "t": "Toca Estadísticas, y lo descubrimos.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Estas son tus estadísticas.", "pausa": 700},
-      "ayuda": {"t": "Estadísticas está abajo, junto al botón coral.", "pausa": 0} },
+      "hecho": { "t": "Estas son tus estadísticas.", "pausa": 700 },
+      "ayuda": { "t": "Estadísticas está abajo, junto al botón coral.", "pausa": 0 } },
     {"id": "estadisticas", "chapter": 4, "at": "05-estadisticas#recorrido", "tap": ".hbar[data-categoria=\"Domicilios\"]", "to": "05-estadisticas/detalle-categoria#recorrido-domicilios", "reloj": "1:29", "say": "En esto se te fue la plata este mes. Toca Domicilios.",
       "voz": [
-        {"t": "Este es tu mes por categorías.", "pausa": 600},
-        {"t": "La más grande aparece primero.", "pausa": 700},
-        {"t": "La compra de Rappi está en Domicilios.", "pausa": 600},
-        {"t": "Toca Domicilios para ver el detalle.", "pausa": 0, "con": "toca"}
+        { "t": "Aquí está tu mes, ordenado por categorías.", "pausa": 250 },
+        { "t": "La que más pesa aparece primero, para que la encuentres de inmediato.", "pausa": 250 },
+        { "t": "¿Te acuerdas del domicilio de Rappi? Está aquí, en Domicilios.", "pausa": 250 },
+        { "t": "Tócalo, y mira el detalle.", "pausa": 0, "con": "toca" }
       ],
-      "hecho": {"t": "Este es el detalle de Domicilios.", "pausa": 700},
-      "ayuda": {"t": "Domicilios es la barra resaltada.", "pausa": 0} },
+      "hecho": { "t": "Este es el detalle de Domicilios.", "pausa": 700 },
+      "ayuda": { "t": "Domicilios es la barra resaltada.", "pausa": 0 } },
     {"id": "presupuesto", "chapter": 4, "at": "05-estadisticas/detalle-categoria#recorrido-domicilios", "tap": null, "to": null, "reloj": "1:29", "mira": ".budget", "say": "Te pusiste un límite para domicilios y la compra en Rappi ya está contada.",
       "voz": [
-        {"t": "Te pusiste un límite de doscientos mil pesos para domicilios.", "pausa": 600, "con": "mira"},
-        {"t": "La compra de Rappi ya está sumada.", "pausa": 900},
-        {"t": "Así funciona Luca.", "pausa": 600},
-        {"t": "Llega la alerta y yo la anoto.", "pausa": 900},
-        {"t": "Déjame tu correo y te aviso cuando salga.", "pausa": 0}
+        { "t": "Te pusiste un límite de doscientos mil pesos para domicilios, y yo ya sumé la compra de Rappi.", "pausa": 250, "con": "mira" },
+        { "t": "Así sabes cómo vas, antes de que se acabe el mes.", "pausa": 250 },
+        { "t": "Y eso es lo que hago por ti. Tú vives tu vida, ¡y yo llevo las cuentas!", "pausa": 250 },
+        { "t": "¿Te gustaría probarme? Déjame tu correo, y te aviso cuando salga.", "pausa": 0 }
       ],
-      "ayuda": {"t": "Cuando quieras, déjame tu correo.", "pausa": 0} }
+      "ayuda": { "t": "Cuando quieras, déjame tu correo.", "pausa": 0 } }
   ]
 }

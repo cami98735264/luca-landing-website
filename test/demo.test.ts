@@ -60,12 +60,13 @@ describe("voice", () => {
     expect(voiceProblems(v({ placeholder: true, license: "placeholder, not licensed for publishing" }), true, text).join()).toContain("not licensed for publishing");
     expect(voiceProblems({ voice: null, lines: {} }, true, text)).toEqual([]);
   });
-  it("says one short idea per sentence, with nothing a voice stumbles on", () => {
+  it("talks like a person (questions and an exclamation are welcome), with nothing a voice stumbles on", () => {
     for (const s of demo.tour.steps) for (const x of [...s.voz, s.hecho, s.ayuda]) {
       if (!x) continue;
       const spoken = x.dicho ?? x.t;
-      expect(x.t.length, x.t).toBeLessThanOrEqual(65);
-      expect(spoken, x.t).toMatch(/^[^.:;…()¿?¡!"«»\d$%-]+\.$/);
+      expect(x.t.length, x.t).toBeLessThanOrEqual(105); // two or three caption lines
+      expect(spoken, x.t).not.toMatch(/[:;…()"«»\d$%]| - /);
+      expect(spoken, x.t).toMatch(/[.?!]$/);
       expect(x.pausa).toBeGreaterThanOrEqual(0);
       expect(x.pausa).toBeLessThanOrEqual(1500);
     }

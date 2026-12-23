@@ -1,431 +1,401 @@
 {
   "voice": {
-    "name": "es-CO-SalomeNeural",
-    "model": "edge-tts",
-    "license": "placeholder, not licensed for publishing",
-    "placeholder": true,
+    "name": "Luca",
+    "model": "Qwen3-TTS",
+    "license": "Apache 2.0",
+    "placeholder": false,
     "ai": true
   },
   "lines": {
     "aviso-1": {
-      "text": "a0b792b195ffec34",
-      "audio": "a5876705809b9efb",
-      "seconds": 1.52
+      "text": "bd8ab73260ce61a2",
+      "audio": "9b45e74175426789",
+      "seconds": 3.48
     },
     "aviso-2": {
-      "text": "543ef82e239bbcf2",
-      "audio": "366a927b89b22cd9",
-      "seconds": 3.77
+      "text": "681215f78aaab614",
+      "audio": "16462a5c42ad6ae9",
+      "seconds": 2.43
     },
     "aviso-3": {
-      "text": "92473d9ff8eb6259",
-      "audio": "10ff1eb6dea92ec1",
-      "seconds": 2.67
+      "text": "166bb4a152af298e",
+      "audio": "4e45f8c7ea7197cd",
+      "seconds": 1.82
     },
     "aviso-4": {
-      "text": "c9a5c0cd045f565e",
-      "audio": "16e61f88b5883add",
-      "seconds": 2.22
+      "text": "4bfc5bd067b5168e",
+      "audio": "e43c23f9937b3c94",
+      "seconds": 1.92
     },
     "aviso-hecho": {
-      "text": "05053c61ed285c7c",
-      "audio": "9de761b5d6e6652a",
-      "seconds": 2.31
+      "text": "406bf947332b8229",
+      "audio": "c58db0c9457d3635",
+      "seconds": 2.1
     },
     "aviso-ayuda": {
-      "text": "b3f83ad0516f9495",
-      "audio": "29511860fd6a5a41",
-      "seconds": 2.71
+      "text": "4b20321222d7ed6e",
+      "audio": "3b64993a56ac2dd5",
+      "seconds": 2.54
     },
     "guardado-1": {
-      "text": "c400d0519076ca59",
-      "audio": "3afd6a233240ae64",
-      "seconds": 1.87
+      "text": "8a0c0ef402fc254f",
+      "audio": "0d11ff0fe2d44379",
+      "seconds": 5.5
     },
     "guardado-2": {
-      "text": "231e02b8b0c5404f",
-      "audio": "e6685935fa2093e0",
-      "seconds": 1.93
-    },
-    "guardado-3": {
-      "text": "d3c84485c7a94eeb",
-      "audio": "a6d06d48788f1df2",
-      "seconds": 1.81
-    },
-    "guardado-4": {
-      "text": "9526b583694beee0",
-      "audio": "efbc8f1bc126ae34",
-      "seconds": 1.69
+      "text": "79e46d964f0fb91e",
+      "audio": "4e2669f7e7003bd1",
+      "seconds": 3.25
     },
     "guardado-hecho": {
-      "text": "0b41333bc05917a3",
-      "audio": "60068844054e6f56",
-      "seconds": 2.1
+      "text": "6563ed18d79bf07c",
+      "audio": "e844e4bc4ddf62bd",
+      "seconds": 1.29
     },
     "guardado-ayuda": {
       "text": "1dac0f7064dca259",
-      "audio": "97c2b5fd1ad82787",
-      "seconds": 2.7
+      "audio": "dd96f7ccd2a6bb5d",
+      "seconds": 1.96
     },
     "correo-1": {
-      "text": "6097baf736fb0e1e",
-      "audio": "23d2a4d7341c45d0",
-      "seconds": 2.33
+      "text": "7b402bac266e5ca7",
+      "audio": "e0b5d2daf86a90ea",
+      "seconds": 3.32
     },
     "correo-2": {
-      "text": "44d550babb5be26c",
-      "audio": "3f8fb900347f26a2",
-      "seconds": 2.49
+      "text": "7b0ef6f8797bf76f",
+      "audio": "05601972a01df5b1",
+      "seconds": 3.34
     },
     "correo-3": {
-      "text": "b473dd27aabeeb2b",
-      "audio": "d0855ba17422c75e",
-      "seconds": 2.43
+      "text": "45578b3ec39fb353",
+      "audio": "6e35db3e7443b60a",
+      "seconds": 3.35
     },
     "correo-4": {
-      "text": "9d0d83cfa92f4188",
-      "audio": "ab45b305ce6f2c67",
-      "seconds": 1.58
+      "text": "c736dbb0f24c2f82",
+      "audio": "1846ba6d5413219b",
+      "seconds": 2.3
     },
     "correo-hecho": {
-      "text": "b955e57711da502e",
-      "audio": "6bc0013c3a3ab433",
-      "seconds": 1.94
+      "text": "1064e701a0021bd1",
+      "audio": "e96201d3e5c97194",
+      "seconds": 1.65
     },
     "correo-ayuda": {
       "text": "62e37306738ba3b9",
-      "audio": "0637763d562c9b2f",
-      "seconds": 1.51
+      "audio": "07f4464120d76143",
+      "seconds": 1.39
     },
     "lista-1": {
-      "text": "6852242e88d42c9a",
-      "audio": "fc340810eeafb14f",
-      "seconds": 2.56
+      "text": "0599e7dbc2f55d28",
+      "audio": "057cd979260fbc7a",
+      "seconds": 3.99
     },
     "lista-2": {
-      "text": "ee593257cf9a48f0",
-      "audio": "a81b32dada45fa4a",
-      "seconds": 2.68
+      "text": "abcb29b8a4331ec4",
+      "audio": "fe082b5c43def2c8",
+      "seconds": 4.32
     },
     "lista-3": {
-      "text": "5d05bb0928488348",
-      "audio": "548a11ed4336d987",
-      "seconds": 3.56
-    },
-    "lista-4": {
-      "text": "6634804d83f143c2",
-      "audio": "2cac6072699c4db9",
-      "seconds": 2.07
+      "text": "f7d32c32070ab564",
+      "audio": "975090fedcd22505",
+      "seconds": 2.25
     },
     "lista-hecho": {
       "text": "e26be44163e7cdc1",
-      "audio": "cec3f74bc81ca47e",
-      "seconds": 2.25
+      "audio": "0074b5e971adbae2",
+      "seconds": 1.76
     },
     "lista-ayuda": {
       "text": "ca0af53feda25ff2",
-      "audio": "35b748e5fe1a1808",
-      "seconds": 2.83
+      "audio": "22d6f80c88a6cf9e",
+      "seconds": 2.59
     },
     "escribir-1": {
-      "text": "5bed2345064d623a",
-      "audio": "d480451d052e5a60",
-      "seconds": 2.41
+      "text": "101d6c453b1d7f8e",
+      "audio": "9007202caaa8ac35",
+      "seconds": 2.72
     },
     "escribir-2": {
-      "text": "64406f8fc23e6e31",
-      "audio": "f8e35c7a3fe99a32",
-      "seconds": 2.08
+      "text": "af927dc9c0b2a88b",
+      "audio": "b47bf03fb1ccb655",
+      "seconds": 3.55
     },
     "escribir-3": {
-      "text": "717f07c9669c98d4",
-      "audio": "be581f3cfdb81aa7",
-      "seconds": 2.18
+      "text": "ca44575c41377271",
+      "audio": "e678f1359c42ba3d",
+      "seconds": 3.4
     },
     "escribir-4": {
-      "text": "7a64af5329ba8f46",
-      "audio": "85f8fee47e12911a",
-      "seconds": 1.85
+      "text": "eb3eb41fc25ba664",
+      "audio": "bcb9e6caa4a1fb95",
+      "seconds": 2.23
     },
     "escribir-hecho": {
-      "text": "d233b3a31746aaf5",
-      "audio": "854be03296fa2d96",
-      "seconds": 0.76
+      "text": "adfe344cefcb7a62",
+      "audio": "9c7b6fbc1118ea34",
+      "seconds": 1.49
     },
     "escribir-ayuda": {
       "text": "85423734ec2dff18",
-      "audio": "ab6fde5e46556de0",
-      "seconds": 2.66
+      "audio": "6c08e1052b838871",
+      "seconds": 2.11
     },
     "revisar-1": {
-      "text": "996d38ec657a8670",
-      "audio": "0a07615e5752b3a3",
-      "seconds": 1.41
+      "text": "810e6cf0552434ab",
+      "audio": "944fc339e3e63a59",
+      "seconds": 1.81
     },
     "revisar-2": {
-      "text": "ab4dab79b1938eaa",
-      "audio": "d0d95c609a704174",
-      "seconds": 1.48
+      "text": "224b317c71799b5d",
+      "audio": "641a774e1eac1ea4",
+      "seconds": 3.78
     },
     "revisar-3": {
-      "text": "cdce43cee8496ca8",
-      "audio": "38c5ecd9427e50e8",
-      "seconds": 1.86
-    },
-    "revisar-4": {
-      "text": "8bb185c6a1044e59",
-      "audio": "d5f30892ac816c74",
-      "seconds": 2.18
+      "text": "e3ad1aa1a61c5f04",
+      "audio": "45e93baf6240d85b",
+      "seconds": 1.68
     },
     "revisar-hecho": {
-      "text": "94bb70331a03fc26",
-      "audio": "56673db48d8ea427",
-      "seconds": 0.98
+      "text": "007f50a607ea8394",
+      "audio": "ee2a718df701da45",
+      "seconds": 0.66
     },
     "revisar-ayuda": {
       "text": "9358f8602eba0126",
-      "audio": "17d8ac1621aa2b14",
-      "seconds": 2.41
+      "audio": "0ff5ca6800f08300",
+      "seconds": 2.16
     },
     "listo-1": {
-      "text": "10fe2ea1c8b1eda1",
-      "audio": "40791f9991bd697b",
-      "seconds": 1.9
+      "text": "1a31824975bbccc1",
+      "audio": "7203efe88d3ac5e0",
+      "seconds": 2.57
     },
     "listo-2": {
-      "text": "77f97485a60d0c49",
-      "audio": "5f86630d275c8911",
-      "seconds": 1.71
+      "text": "c3b4a7e46f6cdce2",
+      "audio": "720c4843f3f8bec9",
+      "seconds": 2.4
     },
     "listo-hecho": {
-      "text": "c62838f3c6c747fb",
-      "audio": "c5ee67e8676f0d27",
-      "seconds": 1.34
+      "text": "345201d9b581b948",
+      "audio": "7465ab9d2a6757fc",
+      "seconds": 1.85
     },
     "listo-ayuda": {
       "text": "889c4a6258666d0c",
-      "audio": "0df235eabdc74c48",
-      "seconds": 2.46
+      "audio": "e94fa7013c5fa2eb",
+      "seconds": 1.86
     },
     "movimientos-1": {
-      "text": "c619135e0071ff10",
-      "audio": "e24688022478a7b3",
-      "seconds": 1.74
+      "text": "91383ada1a18d97c",
+      "audio": "bc1257ae0163859f",
+      "seconds": 2.15
     },
     "movimientos-2": {
-      "text": "894e4730b5ab038c",
-      "audio": "59345cfd2f93939d",
-      "seconds": 2.64
+      "text": "bc0942021aa595a2",
+      "audio": "199ddf9b1189ceef",
+      "seconds": 3.55
     },
     "movimientos-3": {
-      "text": "0e7c06514fb3a6f3",
-      "audio": "40d21902df7a0ea1",
-      "seconds": 2.09
+      "text": "5464b4057bb11150",
+      "audio": "a5835ffa1e47c302",
+      "seconds": 3.39
     },
     "movimientos-hecho": {
       "text": "3b398f17d710ec40",
-      "audio": "838658bfbf8a848d",
-      "seconds": 1.2
+      "audio": "bd1d4cf928942cf4",
+      "seconds": 1.04
     },
     "movimientos-ayuda": {
-      "text": "7c6f6fc4db9dc650",
-      "audio": "975580d29be24870",
-      "seconds": 2.34
+      "text": "3487d6796392cc91",
+      "audio": "3e6d973364f9af2b",
+      "seconds": 2.53
     },
     "por-revisar-1": {
       "text": "7d24d0c604fec209",
-      "audio": "f7b1ccec170a4d52",
-      "seconds": 1.64
+      "audio": "8825fd621f44362f",
+      "seconds": 1.31
     },
     "por-revisar-2": {
-      "text": "fba0ce6d7631cf1f",
-      "audio": "db15362e2abb2f84",
-      "seconds": 2.98
+      "text": "5501cfcb65e52d18",
+      "audio": "69d746e5f626e5d4",
+      "seconds": 4.97
     },
     "por-revisar-3": {
-      "text": "30b7390b5d74ff09",
-      "audio": "9b9aaebee93bec69",
-      "seconds": 2.02
+      "text": "db61bb5067c96b00",
+      "audio": "ec59b9993cbf7ac0",
+      "seconds": 2.15
     },
     "por-revisar-4": {
-      "text": "ee6fa0b1fe4fe213",
-      "audio": "db5c6d922a2c64fd",
-      "seconds": 2.02
-    },
-    "por-revisar-5": {
-      "text": "5b4ec0529d3326ac",
-      "audio": "7412ca03cd184ee6",
-      "seconds": 1.89
+      "text": "ec59f8d2ccd829c6",
+      "audio": "f52fd1ab9a6e3f78",
+      "seconds": 1.84
     },
     "por-revisar-hecho": {
       "text": "d113411d6da48da5",
-      "audio": "8ac800512c4ff52b",
-      "seconds": 1.39
+      "audio": "25909d6b72ae18b4",
+      "seconds": 0.95
     },
     "por-revisar-ayuda": {
       "text": "604ba36e528e39e5",
-      "audio": "ebdd4d763779b920",
-      "seconds": 1.72
+      "audio": "b8fd4fd2cac1b6e3",
+      "seconds": 1.36
     },
     "pregunta-1": {
-      "text": "16769f069a504065",
-      "audio": "bf9a93cc59911383",
-      "seconds": 2.26
+      "text": "95d11ae28fa29594",
+      "audio": "800aa1b667227d55",
+      "seconds": 3.66
     },
     "pregunta-2": {
-      "text": "c417116940835227",
-      "audio": "e60c9c81bfef911c",
-      "seconds": 2.31
+      "text": "3d33a8b971f3d396",
+      "audio": "a434c6f6c313799e",
+      "seconds": 4.73
     },
     "pregunta-3": {
-      "text": "bf42b866dc2ca32c",
-      "audio": "ab0f772da0982753",
-      "seconds": 2.21
+      "text": "c8469127fd8537b7",
+      "audio": "6e54415888355080",
+      "seconds": 2.1
     },
     "pregunta-4": {
       "text": "af997268f51bb5fd",
-      "audio": "96c638ac9088f6f2",
-      "seconds": 1.48
+      "audio": "5a3a3a7acfd98c16",
+      "seconds": 1.25
     },
     "pregunta-hecho": {
-      "text": "a6f91db19ea9abfe",
-      "audio": "6a446a112cecc6a5",
-      "seconds": 1.97
+      "text": "be51b6fda6212999",
+      "audio": "b9a1c2ac752a3616",
+      "seconds": 2.65
     },
     "pregunta-ayuda": {
       "text": "4327ed1fff03d498",
-      "audio": "515a0579b8b27136",
-      "seconds": 1.84
+      "audio": "603810d381628555",
+      "seconds": 1.52
     },
     "categoria-1": {
-      "text": "e9c6a44a0d6f845a",
-      "audio": "0ae6eecf2bf210d2",
-      "seconds": 1.32
+      "text": "d17fad641bc2bf4f",
+      "audio": "2222fa7b4e445094",
+      "seconds": 1.56
     },
     "categoria-2": {
       "text": "58eb6655fbb3fcb4",
-      "audio": "a2634d4116c34a0d",
-      "seconds": 2.43
+      "audio": "25b7e87bb9775c33",
+      "seconds": 1.75
     },
     "categoria-hecho": {
-      "text": "20065d184249d00b",
-      "audio": "f640bf38db1ab795",
-      "seconds": 2.06
+      "text": "8680444b304204d1",
+      "audio": "afceb06905bfcf09",
+      "seconds": 1.35
     },
     "categoria-ayuda": {
       "text": "180375ec8eef831f",
-      "audio": "e9bb784c198d80fe",
-      "seconds": 1.69
+      "audio": "7dc1ced23000070b",
+      "seconds": 1.42
     },
     "al-dia-1": {
-      "text": "a779e805203258ae",
-      "audio": "878d97ff2abd0ebe",
-      "seconds": 1.81
+      "text": "5c320e74e26102c6",
+      "audio": "ee6f8fa3eeecda7e",
+      "seconds": 2.34
     },
     "al-dia-2": {
-      "text": "d6c8b526f2b87712",
-      "audio": "645b71e81d8eac2a",
-      "seconds": 2.16
+      "text": "ef2f1fdfee1edd38",
+      "audio": "56e6f368094345f3",
+      "seconds": 2.76
     },
     "al-dia-hecho": {
       "text": "85f303694c6954f7",
-      "audio": "4f638b6314f01008",
-      "seconds": 1.78
+      "audio": "fa7e6ce38b93fa4f",
+      "seconds": 1.28
     },
     "al-dia-ayuda": {
       "text": "87fddd5d95039cad",
-      "audio": "12de1d4fbf1487e3",
-      "seconds": 2.47
+      "audio": "d2b9d57b0101de8a",
+      "seconds": 2.27
     },
     "saldo-1": {
-      "text": "c1ce92d9bd4df680",
-      "audio": "de7f253793a3e63c",
-      "seconds": 1
+      "text": "b0d655b6c75432ae",
+      "audio": "91ceb525742a19c1",
+      "seconds": 0.99
     },
     "saldo-2": {
-      "text": "51b6b117bee5ac39",
-      "audio": "d26798244b188cf5",
-      "seconds": 2.76
+      "text": "69c3d709a3a4e5b8",
+      "audio": "4acf499b06e9eebc",
+      "seconds": 2.57
     },
     "saldo-3": {
-      "text": "6796438c8ef69e9c",
-      "audio": "0b3dc169d29b6b5b",
-      "seconds": 2.02
+      "text": "473992c6a571e45f",
+      "audio": "bddcec370f8306d9",
+      "seconds": 3.4
     },
     "saldo-4": {
-      "text": "78c0b6ec67f3b6cd",
-      "audio": "defd8e917d6f0f43",
-      "seconds": 1.34
+      "text": "55fcfc6c197e6dbe",
+      "audio": "8452cb5c1a8524d9",
+      "seconds": 3.06
     },
     "saldo-hecho": {
       "text": "3fb9ebd7da58bc28",
-      "audio": "4d9f314a2a470790",
-      "seconds": 1.99
+      "audio": "096f7ee1690f2e03",
+      "seconds": 1.45
     },
     "saldo-ayuda": {
       "text": "51cff1ed8b73a7dd",
-      "audio": "461363397aa7329c",
-      "seconds": 3.44
+      "audio": "86679fc6288ab809",
+      "seconds": 2.61
     },
     "estadisticas-1": {
-      "text": "b7f3a4a5a87b1df4",
-      "audio": "1715503edada67be",
-      "seconds": 2.01
+      "text": "f02bc0e25ec45b13",
+      "audio": "973d175e152b945d",
+      "seconds": 2.28
     },
     "estadisticas-2": {
-      "text": "ad94e7f79d0c113e",
-      "audio": "1b3e9ecf6e5bf6cd",
-      "seconds": 1.87
+      "text": "e505c9a54db4eb9a",
+      "audio": "8603bb19437be681",
+      "seconds": 3.33
     },
     "estadisticas-3": {
-      "text": "867a843d6c46adeb",
-      "audio": "0e96cfd5b0f0e208",
-      "seconds": 2.39
+      "text": "5909c69e593c7a74",
+      "audio": "b468dd12535f8ef9",
+      "seconds": 3.77
     },
     "estadisticas-4": {
-      "text": "c2728ea4470c6a8a",
-      "audio": "a474b956c3c1fe94",
-      "seconds": 2.07
+      "text": "d1b857ad10d4ebcc",
+      "audio": "a26ff95c70489bf0",
+      "seconds": 1.71
     },
     "estadisticas-hecho": {
       "text": "59db8a229a5d1113",
-      "audio": "33b70fe71554af33",
-      "seconds": 2.1
+      "audio": "ea528845c1fb7179",
+      "seconds": 1.77
     },
     "estadisticas-ayuda": {
       "text": "014990be5ed24972",
-      "audio": "2d998cdb3a437b7f",
-      "seconds": 2.21
+      "audio": "ca268018b1a5ce11",
+      "seconds": 2.11
     },
     "presupuesto-1": {
-      "text": "ae60fd9eee04f246",
-      "audio": "7760bbf27f382e46",
-      "seconds": 3.76
+      "text": "5481149a8b5e0ebd",
+      "audio": "b3bfe97b221e5795",
+      "seconds": 4.85
     },
     "presupuesto-2": {
-      "text": "3ec3887bd5f3d378",
-      "audio": "fc56aa87473db37f",
-      "seconds": 2.2
+      "text": "43274383fb3e22f3",
+      "audio": "773e2a25eaa16ccc",
+      "seconds": 2.56
     },
     "presupuesto-3": {
-      "text": "e79541635824fb3d",
-      "audio": "ddf3b630bd72d4e7",
-      "seconds": 1.4
+      "text": "4fd62fd2e6cc3283",
+      "audio": "c26db7dfc5aeac5b",
+      "seconds": 3.26
     },
     "presupuesto-4": {
-      "text": "77b331e668899767",
-      "audio": "f0e3a78790c49b72",
-      "seconds": 1.74
-    },
-    "presupuesto-5": {
-      "text": "defce637281b6a2c",
-      "audio": "1c7a6a0abf723b59",
-      "seconds": 2.64
+      "text": "1ca6d3cda9b24b28",
+      "audio": "549a803785284417",
+      "seconds": 3.91
     },
     "presupuesto-ayuda": {
       "text": "9b18cec83a898cea",
-      "audio": "3418cfd0f6f82dc7",
-      "seconds": 2.36
+      "audio": "08b09f6c43ed9f51",
+      "seconds": 1.71
     }
   }
 }

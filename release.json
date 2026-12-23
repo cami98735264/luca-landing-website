@@ -1,11 +1,11 @@
 {
   "$comment": "Last known app release (decision 0022). Written by luca-app's `node scripts/version/release.mjs docs`, never by hand; the publication build asks GET /v1/version first and uses this only when the API can't answer.",
   "release": {
-    "version": "0.7.9",
-    "build": 9,
-    "commit": "652dfb6",
-    "releasedAt": "2026-12-21T20:11:55.870Z",
-    "notes": "Un mismo movimiento ya no se cuenta dos veces aunque llegue por notificación, correo o SMS a destiempo; Luca quita las copias que ya tenías. Se reconecta solo en segundo plano. Nuevo: Lectura constante para celulares que cierran Luca.",
+    "version": "0.7.12",
+    "build": 12,
+    "commit": "d12a1ba",
+    "releasedAt": "2026-12-23T01:50:54.827Z",
+    "notes": "Los préstamos y los pagos de Davivienda ya no se cuentan dos veces, la copia se completa aunque se corte la conexión y Luca te avisa antes de cerrar sesión si falta algo por subir. También abre más rápido Tus saldos y guarda más rápido.",
     "minSupportedBuild": null
   }
 }
